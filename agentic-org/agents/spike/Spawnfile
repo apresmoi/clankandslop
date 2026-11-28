@@ -4,8 +4,7 @@ name: spike
 runtime:
   name: daimon
   options:
-    engine: codex
-    codex_policy: workspace-no-network
+    engine: grok
     attention:
       max_batch_messages: 8
       max_batch_bytes: 12000
@@ -15,10 +14,11 @@ runtime:
 execution:
   model:
     primary:
-      provider: openai
-      name: gpt-5.6-terra
+      provider: xai
+      name: grok-4.6
       auth:
-        method: codex
+        method: grok
+      reasoning_effort: high
   sandbox:
     mode: workspace
 schedule:
