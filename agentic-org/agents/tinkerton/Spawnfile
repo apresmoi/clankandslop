@@ -5,9 +5,11 @@ runtime:
   name: daimon
   options:
     engine: grok
-    # one filing turn needs more than Daimon's 240 s Codex default: baseline turns already run 230 to 270 s
+    # the Grok broker registers these per agent; a per-wake ceiling may only lower them
     turn_limits:
-      timeout_ms: 600000
+      max_tokens: 2500000
+      timeout_ms: 1800000
+      max_requests: 48
     attention:
       max_batch_messages: 8
       max_batch_bytes: 12000
