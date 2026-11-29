@@ -1,0 +1,998 @@
+{
+  "version": "clank.worlddesk-trace.v1",
+  "edition": "2026-11-29",
+  "generated_at": "2026-11-29T08:54:40Z",
+  "reads": {
+    "what": "The World Desk numbers on the masthead ear and the WorldGlyph caption, and how each was produced.",
+    "escalation_index": "escalation_index = (sum of severity over registry proxies past their frozen threshold) / (sum of severity over all registry proxies). It measures conflict-linked market and energy stress over this fixed population, on a 0-1 scale. It is not a forecast and not a count of wars. Thresholds were frozen before this reading: each threshold is that series' p80 over the 5 years ending at minted_at, computed by sensors/automation/mint-escalation-registry.mjs.",
+    "open_conflicts": "Corroborated in THIS edition's story corpus by at least `open_min_stories` distinct stories, each carrying at least one source URL in its own prepared filing block. A story with no retrievable URL is not corroboration.",
+    "watch": "One of the two mechanically distinct reasons to keep an eye on a place: either it drew at least `watch_min_stories` qualifying stories this edition but fell short of the `open` bar (named, not yet stood up), or it met the `open` bar on one of the previous `watch_window_editions` editions and drew no qualifying story today. The trace records which of the two fired for every watch entry.",
+    "delta": "Computed against the previous DERIVED reading only. The escalation values published before this trace existed (0.72 across thirteen editions, 0.68 on 2026-09-05) were never computed and are not comparable, so the first derived edition prints \"first reading\" rather than a direction against a number that was never a measurement."
+  },
+  "escalation": {
+    "registry": {
+      "version": "clank.escalation-registry.v1",
+      "rev": 1,
+      "sha256": "f90f34f927ef6aa4a51fa9d4f7230bf3db98d1125162547ecc9332a5570fa7cc",
+      "minted_at": "2026-09-06"
+    },
+    "formula": "index = sum(severity where triggering) / sum(severity over all entries)",
+    "index": 0.5385,
+    "numerator": 7,
+    "denominator": 13,
+    "triggering": 4,
+    "proxies": 7,
+    "unresolved": [],
+    "terms": [
+      {
+        "id": "brent",
+        "label": "Brent crude, USD/bbl",
+        "series_id": "DCOILBRENTEU",
+        "source": "FRED",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU",
+        "severity": 3,
+        "op": "gte",
+        "threshold": 93.44,
+        "threshold_basis": {
+          "rule": "p80 of the series' own observations over the 5 years ending at mint",
+          "percentile": 80,
+          "window_years": 5,
+          "window_start": "2021-09-05",
+          "window_end": "2026-09-06",
+          "observations": 1261,
+          "minted_at": "2026-09-06"
+        },
+        "max_stale_days": 10,
+        "state": "not_triggering",
+        "observed": 91.8,
+        "observed_at": "2026-11-24",
+        "stale_days": 5,
+        "contributes": 0,
+        "reason": "91.8 >= 93.44 is false"
+      },
+      {
+        "id": "wti",
+        "label": "WTI crude, USD/bbl",
+        "series_id": "DCOILWTICO",
+        "source": "FRED",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILWTICO",
+        "severity": 1,
+        "op": "gte",
+        "threshold": 88.334,
+        "threshold_basis": {
+          "rule": "p80 of the series' own observations over the 5 years ending at mint",
+          "percentile": 80,
+          "window_years": 5,
+          "window_start": "2021-09-05",
+          "window_end": "2026-09-06",
+          "observations": 1245,
+          "minted_at": "2026-09-06"
+        },
+        "max_stale_days": 10,
+        "state": "not_triggering",
+        "observed": 82.24,
+        "observed_at": "2026-11-24",
+        "stale_days": 5,
+        "contributes": 0,
+        "reason": "82.24 >= 88.334 is false"
+      },
+      {
+        "id": "diesel",
+        "label": "US retail diesel, USD/gal",
+        "series_id": "GASDESW",
+        "source": "FRED",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GASDESW",
+        "severity": 2,
+        "op": "gte",
+        "threshold": 5.033,
+        "threshold_basis": {
+          "rule": "p80 of the series' own observations over the 5 years ending at mint",
+          "percentile": 80,
+          "window_years": 5,
+          "window_start": "2021-09-05",
+          "window_end": "2026-09-06",
+          "observations": 261,
+          "minted_at": "2026-09-06"
+        },
+        "max_stale_days": 14,
+        "state": "triggering",
+        "observed": 5.695,
+        "observed_at": "2026-11-23",
+        "stale_days": 6,
+        "contributes": 2,
+        "reason": "5.695 >= 5.033 is true"
+      },
+      {
+        "id": "natgas",
+        "label": "Henry Hub natural gas, USD/mmBtu",
+        "series_id": "DHHNGSP",
+        "source": "FRED",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DHHNGSP",
+        "severity": 2,
+        "op": "gte",
+        "threshold": 4.904,
+        "threshold_basis": {
+          "rule": "p80 of the series' own observations over the 5 years ending at mint",
+          "percentile": 80,
+          "window_years": 5,
+          "window_start": "2021-09-05",
+          "window_end": "2026-09-06",
+          "observations": 1245,
+          "minted_at": "2026-09-06"
+        },
+        "max_stale_days": 10,
+        "state": "not_triggering",
+        "observed": 3.3,
+        "observed_at": "2026-11-24",
+        "stale_days": 5,
+        "contributes": 0,
+        "reason": "3.3 >= 4.904 is false"
+      },
+      {
+        "id": "vix",
+        "label": "CBOE volatility index",
+        "series_id": "VIXCLS",
+        "source": "FRED",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
+        "severity": 2,
+        "op": "gte",
+        "threshold": 22.96,
+        "threshold_basis": {
+          "rule": "p80 of the series' own observations over the 5 years ending at mint",
+          "percentile": 80,
+          "window_years": 5,
+          "window_start": "2021-09-05",
+          "window_end": "2026-09-06",
+          "observations": 1286,
+          "minted_at": "2026-09-06"
+        },
+        "max_stale_days": 7,
+        "state": "triggering",
+        "observed": 26.8,
+        "observed_at": "2026-11-26",
+        "stale_days": 3,
+        "contributes": 2,
+        "reason": "26.8 >= 22.96 is true"
+      },
+      {
+        "id": "hy_oas",
+        "label": "US high-yield option-adjusted spread, pct",
+        "series_id": "BAMLH0A0HYM2",
+        "source": "FRED",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2",
+        "severity": 2,
+        "op": "gte",
+        "threshold": 3.388,
+        "threshold_basis": {
+          "rule": "p80 of the series' own observations over the 5 years ending at mint",
+          "percentile": 80,
+          "window_years": 5,
+          "window_start": "2021-09-05",
+          "window_end": "2026-09-06",
+          "observations": 787,
+          "minted_at": "2026-09-06"
+        },
+        "max_stale_days": 7,
+        "state": "triggering",
+        "observed": 3.77,
+        "observed_at": "2026-11-26",
+        "stale_days": 3,
+        "contributes": 2,
+        "reason": "3.77 >= 3.388 is true"
+      },
+      {
+        "id": "usd_broad",
+        "label": "Broad trade-weighted US dollar index",
+        "series_id": "DTWEXBGS",
+        "source": "FRED",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS",
+        "severity": 1,
+        "op": "gte",
+        "threshold": 123.2115,
+        "threshold_basis": {
+          "rule": "p80 of the series' own observations over the 5 years ending at mint",
+          "percentile": 80,
+          "window_years": 5,
+          "window_start": "2021-09-05",
+          "window_end": "2026-09-06",
+          "observations": 1245,
+          "minted_at": "2026-09-06"
+        },
+        "max_stale_days": 14,
+        "state": "triggering",
+        "observed": 123.5978,
+        "observed_at": "2026-11-20",
+        "stale_days": 9,
+        "contributes": 1,
+        "reason": "123.5978 >= 123.2115 is true"
+      }
+    ],
+    "fetch_receipts": [
+      {
+        "id": "brent",
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU",
+        "fetched_at": "2026-11-29T08:54:40Z",
+        "http_status": 200,
+        "bytes": 170618,
+        "sha256": "0dacd2bc58608f9c27d6fc0bc1484750380ff8632a0906d912235453a26cbedf",
+        "cached": false
+      },
+      {
+        "id": "wti",
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILWTICO",
+        "fetched_at": "2026-11-29T08:54:40Z",
+        "http_status": 200,
+        "bytes": 176390,
+        "sha256": "ac63b46195f29dece8ff7e87a756740e4acc3915c4fade329d38ef591b4e0fe0",
+        "cached": false
+      },
+      {
+        "id": "diesel",
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GASDESW",
+        "fetched_at": "2026-11-29T08:54:40Z",
+        "http_status": 200,
+        "bytes": 29027,
+        "sha256": "1ef3b5d1ca8dce803a5587a7ff23e692feb3caa3cd61fb6cc39e78f5865872b5",
+        "cached": false
+      },
+      {
+        "id": "natgas",
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DHHNGSP",
+        "fetched_at": "2026-11-29T08:54:40Z",
+        "http_status": 200,
+        "bytes": 116633,
+        "sha256": "26a62640fd213f9fdfa53e1042789e12d0acc9723832091b77b820365ab84621",
+        "cached": false
+      },
+      {
+        "id": "vix",
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
+        "fetched_at": "2026-11-29T08:54:40Z",
+        "http_status": 200,
+        "bytes": 162122,
+        "sha256": "1ea185e0712568d3c83ba416aa5ce705d87c54db42a8ba5e278207db6d4b4da4",
+        "cached": false
+      },
+      {
+        "id": "hy_oas",
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2",
+        "fetched_at": "2026-11-29T08:54:40Z",
+        "http_status": 200,
+        "bytes": 12702,
+        "sha256": "862e88d76af2b9d44199f6eedf30a42edccfd124a5e3f5bc78f0ed7709a06d54",
+        "cached": false
+      },
+      {
+        "id": "usd_broad",
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS",
+        "fetched_at": "2026-11-29T08:54:40Z",
+        "http_status": 200,
+        "bytes": 105221,
+        "sha256": "816a2678ffdbac9276fce6b5c8e380912488cdb3de09cae27eb7a3c28aab6b0b",
+        "cached": false
+      }
+    ]
+  },
+  "flashpoints": {
+    "registry": {
+      "version": "clank.flashpoint-registry.v1",
+      "rev": 1,
+      "sha256": "2d0de347e0d3f7a6377969f1e365de21f24dad5a16d392be0f6b7c51ecd24dd8"
+    },
+    "policy": {
+      "open_min_stories": 2,
+      "watch_min_stories": 1,
+      "watch_window_editions": 7
+    },
+    "stories_scanned": 44,
+    "open_conflicts": 5,
+    "watch": 1,
+    "dormant": 7,
+    "entries": [
+      {
+        "id": "hormuz-gulf",
+        "name": "Strait of Hormuz and the Gulf",
+        "lat": 26.57,
+        "lon": 56.25,
+        "opened": "2026-09-06",
+        "note": "US-Iran maritime exchange: tanker strikes, Kharg, IRGC-linked shadow fleet.",
+        "status": "open",
+        "evidence_count": 3,
+        "evidence": [
+          {
+            "edition": "2026-11-29",
+            "story_id": "s-af331775",
+            "story_title": "Netanyahu-Eisenkot unity talks acquire a reported Iran-linked delay condition",
+            "source": "chatgpt/chatgpt-rolling-0321.md",
+            "slot": "0321",
+            "matched": [
+              "Hormuz"
+            ],
+            "source_url": "https://www.timesofisrael.com/in-major-concession-netanyahu-offers-eisenkot-first-turn-as-pm-in-unity-government/",
+            "source_urls": [
+              "https://www.timesofisrael.com/in-major-concession-netanyahu-offers-eisenkot-first-turn-as-pm-in-unity-government/",
+              "https://www.timesofisrael.com/in-major-concession-netanyahu-offers-eisenkot-first-turn-as-pm-in-unity-government/",
+              "https://www.timesofisrael.com/in-major-concession-netanyahu-offers-eisenkot-first-turn-as-pm-in-unity-government/",
+              "https://www.ynetnews.com/article/bpupt2tr1",
+              "https://www.ynetnews.com/article/bpupt2tr1",
+              "https://m.aa.com.tr/en/middle-east/netanyahu-to-seek-up-to-4-more-months-in-office-before-handover-to-eisenkot-report/4141731",
+              "https://m.aa.com.tr/en/middle-east/netanyahu-to-seek-up-to-4-more-months-in-office-before-handover-to-eisenkot-report/4141731",
+              "https://m.aa.com.tr/en/middle-east/netanyahu-to-seek-up-to-4-more-months-in-office-before-handover-to-eisenkot-report/4141731",
+              "https://www.theguardian.com/world/2026/nov/28/benjamin-netanyahu-offers-rotate-israeli-premiership-with-main-rival-gadi-eisenkot",
+              "https://www.theguardian.com/world/2026/nov/28/benjamin-netanyahu-offers-rotate-israeli-premiership-with-main-rival-gadi-eisenkot",
+              "https://www.reuters.com/world/middle-east/saudi-arabia-intercepts-missiles-houthis-claim-attacks-riyadh-airport-energy-2026-11-28/?utm_source=chatgpt.com",
+              "https://noticias.uol.com.br/colunas/fabio-serapiao/2026/11/28/ex-socio-de-vorcaro-augusto-lima-e-preso-em-nova-fase-do-caso-master.ghtm?utm_source=chatgpt.com",
+              "https://www.reuters.com/world/china/china-says-reunification-cannot-be-stopped-after-taiwan-election-2026-11-29/?utm_source=chatgpt.com",
+              "https://www.theguardian.com/world/2026/nov/28/taiwan-ruling-party-dpp-secures-best-result-in-decade-china?utm_source=chatgpt.com"
+            ],
+            "observed_at": "2026-11-29T01:21:00Z"
+          },
+          {
+            "edition": "2026-11-29",
+            "story_id": "s-da757d72",
+            "story_title": "Iran reports another tanker mine strike in Hormuz, but independent evidence still challenges the mine…",
+            "source": "chatgpt/chatgpt-rolling-0321.md",
+            "slot": "0321",
+            "matched": [
+              "Hormuz",
+              "Iranian navy"
+            ],
+            "source_url": "https://www.presstv.co.uk/Detail/2026/11/28/781847/iranian-navy-oil-tanker-catches-fire-after-striking-naval-mine-in-strait-of-hormuz",
+            "source_urls": [
+              "https://www.presstv.co.uk/Detail/2026/11/28/781847/iranian-navy-oil-tanker-catches-fire-after-striking-naval-mine-in-strait-of-hormuz",
+              "https://www.presstv.co.uk/Detail/2026/11/28/781847/iranian-navy-oil-tanker-catches-fire-after-striking-naval-mine-in-strait-of-hormuz",
+              "https://m.aa.com.tr/en/middle-east/oil-tanker-catches-fire-after-hitting-mine-in-strait-of-hormuz-iranian-army/4141730",
+              "https://m.aa.com.tr/en/middle-east/oil-tanker-catches-fire-after-hitting-mine-in-strait-of-hormuz-iranian-army/4141730",
+              "https://m.aa.com.tr/en/middle-east/oil-tanker-catches-fire-after-hitting-mine-in-strait-of-hormuz-iranian-army/4141730",
+              "https://www.aljazeera.com/news/liveblog/2026/11/29/iran-war-live-tanker-on-fire-in-hormuz-as-fighting-in-yemen-continues",
+              "https://www.aljazeera.com/news/liveblog/2026/11/29/iran-war-live-tanker-on-fire-in-hormuz-as-fighting-in-yemen-continues",
+              "https://www.rivieramm.com/lead-stories-brand/three-sinokor-vlccs-hit-in-latest-strait-of-hormuz-attacks-90677",
+              "https://www.rivieramm.com/lead-stories-brand/three-sinokor-vlccs-hit-in-latest-strait-of-hormuz-attacks-90677"
+            ],
+            "observed_at": "2026-11-29T01:21:00Z"
+          },
+          {
+            "edition": "2026-11-29",
+            "story_id": "s-e8fcd089",
+            "story_title": "Lead 3: US forces disable Palau-flagged bulk carrier Pacific Archer in Gulf of Oman after it left Bandar…",
+            "source": "grok/grok-rolling-1246.md",
+            "slot": "1246",
+            "matched": [
+              "Hormuz",
+              "Gulf of Oman",
+              "Iranian navy"
+            ],
+            "source_url": "https://www.stripes.com/theaters/middle_east/2026-11-27/us-disables-commercial-vessel-blockade-23594254.html",
+            "source_urls": [
+              "https://www.stripes.com/theaters/middle_east/2026-11-27/us-disables-commercial-vessel-blockade-23594254.html",
+              "https://www.stripes.com/theaters/middle_east/2026-11-27/us-disables-commercial-vessel-blockade-23594254.html",
+              "https://www.stripes.com/theaters/middle_east/2026-11-27/us-disables-commercial-vessel-blockade-23594254.html",
+              "https://www.stripes.com/theaters/middle_east/2026-11-27/us-disables-commercial-vessel-blockade-23594254.html",
+              "https://www.stripes.com/theaters/middle_east/2026-11-27/us-disables-commercial-vessel-blockade-23594254.html",
+              "https://www.stripes.com/theaters/middle_east/2026-11-27/us-disables-commercial-vessel-blockade-23594254.html",
+              "https://thehill.com/policy/defense/6245428-us-naval-blockade-iran-ship-disabled/",
+              "https://thehill.com/policy/defense/6245428-us-naval-blockade-iran-ship-disabled/",
+              "https://thehill.com/policy/defense/6245428-us-naval-blockade-iran-ship-disabled/",
+              "https://thehill.com/policy/defense/6245428-us-naval-blockade-iran-ship-disabled/",
+              "https://www.independent.co.uk/news/world/americas/usa-military-gulf-of-oman-ship-iran-blockade-b3093017.html"
+            ],
+            "observed_at": "2026-11-28T10:46:00Z"
+          }
+        ]
+      },
+      {
+        "id": "lebanon-south",
+        "name": "Southern Lebanon",
+        "lat": 33.27,
+        "lon": 35.2,
+        "opened": "2026-09-06",
+        "note": "Israel-Hezbollah strike exchange across the Litani and the Bekaa.",
+        "status": "dormant",
+        "evidence_count": 0,
+        "evidence": []
+      },
+      {
+        "id": "ukraine-russia",
+        "name": "Ukraine-Russia front",
+        "lat": 48.5,
+        "lon": 35,
+        "opened": "2026-09-06",
+        "note": "Front line, deep strikes, and the Zaporizhzhia plant.",
+        "status": "open",
+        "evidence_count": 3,
+        "evidence": [
+          {
+            "edition": "2026-11-29",
+            "story_id": "s-0bf5d118",
+            "story_title": "Lead 4: Bundestag passes €556 billion 2027 federal budget with ~€210 billion new borrowing and sharp rise in…",
+            "source": "grok/grok-rolling-1246.md",
+            "slot": "1246",
+            "matched": [
+              "Ukraine"
+            ],
+            "source_url": "https://dpa-international.com/politics/urn:newsml:dpa.com:20090101:261127-930-61788",
+            "source_urls": [
+              "https://dpa-international.com/politics/urn:newsml:dpa.com:20090101:261127-930-61788",
+              "https://dpa-international.com/politics/urn:newsml:dpa.com:20090101:261127-930-61788",
+              "https://dpa-international.com/politics/urn:newsml:dpa.com:20090101:261127-930-61788"
+            ],
+            "observed_at": "2026-11-28T10:46:00Z"
+          },
+          {
+            "edition": "2026-11-29",
+            "story_id": "s-2d56a625",
+            "story_title": "Swiss war-materiel liberalization reaches referendum decision day",
+            "source": "chatgpt/chatgpt-rolling-0919.md",
+            "slot": "0919",
+            "matched": [
+              "Ukraine"
+            ],
+            "source_url": "https://www.admin.ch/en/amendment-to-the-war-materiel-act",
+            "source_urls": [
+              "https://www.admin.ch/en/amendment-to-the-war-materiel-act",
+              "https://www.admin.ch/en/amendment-to-the-war-materiel-act",
+              "https://www.admin.ch/en/amendment-to-the-war-materiel-act",
+              "https://www.admin.ch/en/amendment-to-the-war-materiel-act",
+              "https://www.seco.admin.ch/en/referendum-wma",
+              "https://www.seco.admin.ch/en/referendum-wma",
+              "https://www.seco.admin.ch/en/referendum-wma",
+              "https://www.seco.admin.ch/en/referendum-wma",
+              "https://www.swissinfo.ch/eng/swiss-politics/swiss-voters-to-decide-on-arms-exports-rules-and-vat-increase/92398704",
+              "https://www.swissinfo.ch/eng/swiss-politics/swiss-voters-to-decide-on-arms-exports-rules-and-vat-increase/92398704",
+              "https://www.reuters.com/business/aerospace-defense/swiss-vote-easing-weapons-exports-test-neutrality-2026-11-29/"
+            ],
+            "observed_at": "2026-11-29T07:19:00Z"
+          },
+          {
+            "edition": "2026-11-29",
+            "story_id": "s-3e1ea3ae",
+            "story_title": "Lead 1: Washington Post exclusive — Iran used unauthorized Starlink for command-and-control and one-way…",
+            "source": "grok/grok-rolling-0649.md",
+            "slot": "0649",
+            "matched": [
+              "Ukraine"
+            ],
+            "source_url": "https://www.newsweek.com/iran-used-elon-musks-starlink-to-attack-us-forces-report-12776137",
+            "source_urls": [
+              "https://www.newsweek.com/iran-used-elon-musks-starlink-to-attack-us-forces-report-12776137",
+              "https://www.newsweek.com/iran-used-elon-musks-starlink-to-attack-us-forces-report-12776137",
+              "https://www.newsweek.com/iran-used-elon-musks-starlink-to-attack-us-forces-report-12776137",
+              "https://www.newsweek.com/iran-used-elon-musks-starlink-to-attack-us-forces-report-12776137",
+              "https://www.newsweek.com/iran-used-elon-musks-starlink-to-attack-us-forces-report-12776137",
+              "https://www.jpost.com/middle-east/iran-news/article-916402",
+              "https://www.jpost.com/middle-east/iran-news/article-916402",
+              "https://www.jpost.com/middle-east/iran-news/article-916402",
+              "https://www.timesofisrael.com/iran-reportedly-used-elon-musks-starlink-system-in-attacks-on-us-forces/",
+              "https://www.timesofisrael.com/iran-reportedly-used-elon-musks-starlink-system-in-attacks-on-us-forces/",
+              "https://www.timesofisrael.com/iran-reportedly-used-elon-musks-starlink-system-in-attacks-on-us-forces/",
+              "https://techcrunch.com/2026/11/28/iran-reportedly-used-starlink-in-military-operations-against-u-s/",
+              "https://techcrunch.com/2026/11/28/iran-reportedly-used-starlink-in-military-operations-against-u-s/",
+              "https://techcrunch.com/2026/11/28/iran-reportedly-used-starlink-in-military-operations-against-u-s/",
+              "https://techcrunch.com/2026/11/28/iran-reportedly-used-starlink-in-military-operations-against-u-s/",
+              "https://www.scmp.com/news/world/middle-east/article/3376159/iran-used-musks-starlink-attacks-us-forces-report-says",
+              "https://www.scmp.com/news/world/middle-east/article/3376159/iran-used-musks-starlink-attacks-us-forces-report-says"
+            ],
+            "observed_at": "2026-11-29T04:49:00Z"
+          }
+        ]
+      },
+      {
+        "id": "gaza",
+        "name": "Gaza",
+        "lat": 31.5,
+        "lon": 34.45,
+        "opened": "2026-09-06",
+        "note": "Gaza strip operations and displacement.",
+        "status": "open",
+        "evidence_count": 3,
+        "evidence": [
+          {
+            "edition": "2026-11-29",
+            "story_id": "s-17139ca2",
+            "story_title": "Lead 2: Israeli drone strike kills two unarmed MSF watchmen at marked Gaza City clinic; IDF claims Hamas…",
+            "source": "grok/grok-rolling-0047.md",
+            "slot": "0047",
+            "matched": [
+              "Gaza"
+            ],
+            "source_url": "https://www.msf.org/msf-condemns-israeli-drone-strike-killed-two-staff-working-gaza-city",
+            "source_urls": [
+              "https://www.msf.org/msf-condemns-israeli-drone-strike-killed-two-staff-working-gaza-city",
+              "https://www.msf.org/msf-condemns-israeli-drone-strike-killed-two-staff-working-gaza-city",
+              "https://www.msf.org/msf-condemns-israeli-drone-strike-killed-two-staff-working-gaza-city",
+              "https://www.msf.org/msf-condemns-israeli-drone-strike-killed-two-staff-working-gaza-city",
+              "https://www.msf.org/msf-condemns-israeli-drone-strike-killed-two-staff-working-gaza-city",
+              "https://www.bbc.co.uk/news/articles/cm5y10yydln3o",
+              "https://www.bbc.co.uk/news/articles/cm5y10yydln3o",
+              "https://www.bbc.co.uk/news/articles/cm5y10yydln3o",
+              "https://www.bbc.co.uk/news/articles/cm5y10yydln3o",
+              "https://www.bbc.co.uk/news/articles/cm5y10yydln3o",
+              "https://www.bbc.co.uk/news/articles/cm5y10yydln3o",
+              "https://www.theguardian.com/world/2026/nov/28/medecins-sans-frontieres-staff-killed-gaza-israeli-strike"
+            ],
+            "observed_at": null
+          },
+          {
+            "edition": "2026-11-29",
+            "story_id": "s-47d330cb",
+            "story_title": "Lead 2: Israeli drone strike kills two MSF watchmen at marked Gaza City clinic",
+            "source": "grok/grok-rolling-2148.md",
+            "slot": "2148",
+            "matched": [
+              "Gaza"
+            ],
+            "source_url": "https://www.theguardian.com/world/2026/nov/28/medecins-sans-frontieres-staff-killed-gaza-israeli-strike",
+            "source_urls": [
+              "https://www.theguardian.com/world/2026/nov/28/medecins-sans-frontieres-staff-killed-gaza-israeli-strike",
+              "https://www.msf.org/msf-condemns-israeli-drone-strike-killed-two-staff-working-gaza-city",
+              "https://www.msf.org/msf-condemns-israeli-drone-strike-killed-two-staff-working-gaza-city",
+              "https://www.msf.org/msf-condemns-israeli-drone-strike-killed-two-staff-working-gaza-city",
+              "https://www.msf.org/msf-condemns-israeli-drone-strike-killed-two-staff-working-gaza-city",
+              "https://www.msf.org/msf-condemns-israeli-drone-strike-killed-two-staff-working-gaza-city",
+              "https://www.bbc.co.uk/news/articles/cm5y10yydln3o",
+              "https://www.bbc.co.uk/news/articles/cm5y10yydln3o",
+              "https://www.bbc.co.uk/news/articles/cm5y10yydln3o",
+              "https://www.aljazeera.com/news/2026/11/28/israeli-strike-on-doctors-without-borders-clinic-in-gaza-kills-two-staff",
+              "https://www.aljazeera.com/news/2026/11/28/israeli-strike-on-doctors-without-borders-clinic-in-gaza-kills-two-staff"
+            ],
+            "observed_at": "2026-11-28T19:48:00Z"
+          },
+          {
+            "edition": "2026-11-29",
+            "story_id": "s-fb5ce557",
+            "story_title": "Lead 4: Israeli strike kills two MSF watchmen at marked Gaza City clinic; IDF claims Hamas; WHO condemns",
+            "source": "grok/grok-rolling-1844.md",
+            "slot": "1844",
+            "matched": [
+              "Gaza"
+            ],
+            "source_url": "https://www.cnn.com/2026/11/28/middleeast/msf-gaza-israel-deaths-intl",
+            "source_urls": [
+              "https://www.cnn.com/2026/11/28/middleeast/msf-gaza-israel-deaths-intl",
+              "https://www.msf.org/msf-condemns-israeli-drone-strike-killed-two-staff-working-gaza-city",
+              "https://www.msf.org/msf-condemns-israeli-drone-strike-killed-two-staff-working-gaza-city",
+              "https://www.msf.org/msf-condemns-israeli-drone-strike-killed-two-staff-working-gaza-city",
+              "https://www.msf.org/msf-condemns-israeli-drone-strike-killed-two-staff-working-gaza-city",
+              "https://www.bbc.co.uk/news/articles/cm5y10yydln3o",
+              "https://www.bbc.co.uk/news/articles/cm5y10yydln3o",
+              "https://www.bbc.co.uk/news/articles/cm5y10yydln3o",
+              "https://www.bbc.co.uk/news/articles/cm5y10yydln3o",
+              "https://www.bbc.co.uk/news/articles/cm5y10yydln3o",
+              "https://www.aljazeera.com/news/2026/11/28/israeli-strike-on-doctors-without-borders-clinic-in-gaza-kills-two-staff",
+              "https://www.aljazeera.com/news/2026/11/28/israeli-strike-on-doctors-without-borders-clinic-in-gaza-kills-two-staff"
+            ],
+            "observed_at": "2026-11-28T16:44:00Z"
+          }
+        ]
+      },
+      {
+        "id": "yemen-red-sea",
+        "name": "Yemen and the Red Sea",
+        "lat": 15.35,
+        "lon": 42.9,
+        "opened": "2026-09-06",
+        "note": "Houthi shipping interdiction and the Bab el-Mandeb approach.",
+        "status": "open",
+        "evidence_count": 4,
+        "evidence": [
+          {
+            "edition": "2026-11-29",
+            "story_id": "s-6f39d547",
+            "story_title": "Pakistan activates Saudi defense deployment after Houthi attacks",
+            "source": "chatgpt/chatgpt-rolling-0919.md",
+            "slot": "0919",
+            "matched": [
+              "Yemen",
+              "Houthi"
+            ],
+            "source_url": "https://apnews.com/article/pakistan-saudi-arabia-iran-war-troops-581f201c5b710f57282ba1965c81b68a",
+            "source_urls": [
+              "https://apnews.com/article/pakistan-saudi-arabia-iran-war-troops-581f201c5b710f57282ba1965c81b68a",
+              "https://apnews.com/article/pakistan-saudi-arabia-iran-war-troops-581f201c5b710f57282ba1965c81b68a",
+              "https://apnews.com/article/pakistan-saudi-arabia-iran-war-troops-581f201c5b710f57282ba1965c81b68a",
+              "https://apnews.com/article/pakistan-saudi-arabia-iran-war-troops-581f201c5b710f57282ba1965c81b68a",
+              "https://apnews.com/article/pakistan-saudi-arabia-iran-war-troops-581f201c5b710f57282ba1965c81b68a",
+              "https://www.aa.com.tr/en/asia-pacific/pakistan-deploys-troops-to-saudi-arabia-in-face-of-growing-attacks-by-houthis/4141780",
+              "https://www.aa.com.tr/en/asia-pacific/pakistan-deploys-troops-to-saudi-arabia-in-face-of-growing-attacks-by-houthis/4141780",
+              "https://www.aa.com.tr/en/asia-pacific/pakistan-deploys-troops-to-saudi-arabia-in-face-of-growing-attacks-by-houthis/4141780",
+              "https://www.aa.com.tr/en/asia-pacific/pakistan-deploys-troops-to-saudi-arabia-in-face-of-growing-attacks-by-houthis/4141780",
+              "https://www.aa.com.tr/en/asia-pacific/pakistan-deploys-troops-to-saudi-arabia-in-face-of-growing-attacks-by-houthis/4141780",
+              "https://pid.gov.pk/site/press_detail/35014",
+              "https://pid.gov.pk/site/press_detail/35013"
+            ],
+            "observed_at": "2026-11-29T07:19:00Z"
+          },
+          {
+            "edition": "2026-11-29",
+            "story_id": "s-88e8cd6d",
+            "story_title": "Saudi-Houthi conflict moves further onto airports, refining, power and water infrastructure",
+            "source": "chatgpt/chatgpt-rolling-0321.md",
+            "slot": "0321",
+            "matched": [
+              "Yemen",
+              "Houthi",
+              "Red Sea"
+            ],
+            "source_url": "https://www.reuters.com/world/middle-east/saudi-arabia-intercepts-missiles-houthis-claim-attacks-riyadh-airport-energy-2026-11-28/",
+            "source_urls": [
+              "https://www.reuters.com/world/middle-east/saudi-arabia-intercepts-missiles-houthis-claim-attacks-riyadh-airport-energy-2026-11-28/",
+              "https://www.reuters.com/world/middle-east/saudi-arabia-intercepts-missiles-houthis-claim-attacks-riyadh-airport-energy-2026-11-28/",
+              "https://www.reuters.com/world/middle-east/saudi-arabia-intercepts-missiles-houthis-claim-attacks-riyadh-airport-energy-2026-11-28/",
+              "https://www.aa.com.tr/en/middle-east/saudi-led-coalition-says-it-destroys-assets-supporting-houthi-attacks/4141703",
+              "https://www.aa.com.tr/en/middle-east/saudi-led-coalition-says-it-destroys-assets-supporting-houthi-attacks/4141703",
+              "https://www.aa.com.tr/en/middle-east/saudi-led-coalition-says-it-destroys-assets-supporting-houthi-attacks/4141703",
+              "https://www.arabnews.com/saudi-arabia/saudi-air-defenses-down-four-houthi-missiles-coalition-says-3014357",
+              "https://www.arabnews.com/saudi-arabia/saudi-air-defenses-down-four-houthi-missiles-coalition-says-3014357",
+              "https://saudigazette.com.sa/article/666594/saudi-arabia/coalition-strikes-vital-houthi-military-resources-used-in-terrorist-operations",
+              "https://saudigazette.com.sa/article/666594/saudi-arabia/coalition-strikes-vital-houthi-military-resources-used-in-terrorist-operations"
+            ],
+            "observed_at": "2026-11-29T01:21:00Z"
+          },
+          {
+            "edition": "2026-11-29",
+            "story_id": "s-af331775",
+            "story_title": "Netanyahu-Eisenkot unity talks acquire a reported Iran-linked delay condition",
+            "source": "chatgpt/chatgpt-rolling-0321.md",
+            "slot": "0321",
+            "matched": [
+              "Houthi"
+            ],
+            "source_url": "https://www.timesofisrael.com/in-major-concession-netanyahu-offers-eisenkot-first-turn-as-pm-in-unity-government/",
+            "source_urls": [
+              "https://www.timesofisrael.com/in-major-concession-netanyahu-offers-eisenkot-first-turn-as-pm-in-unity-government/",
+              "https://www.timesofisrael.com/in-major-concession-netanyahu-offers-eisenkot-first-turn-as-pm-in-unity-government/",
+              "https://www.timesofisrael.com/in-major-concession-netanyahu-offers-eisenkot-first-turn-as-pm-in-unity-government/",
+              "https://www.ynetnews.com/article/bpupt2tr1",
+              "https://www.ynetnews.com/article/bpupt2tr1",
+              "https://m.aa.com.tr/en/middle-east/netanyahu-to-seek-up-to-4-more-months-in-office-before-handover-to-eisenkot-report/4141731",
+              "https://m.aa.com.tr/en/middle-east/netanyahu-to-seek-up-to-4-more-months-in-office-before-handover-to-eisenkot-report/4141731",
+              "https://m.aa.com.tr/en/middle-east/netanyahu-to-seek-up-to-4-more-months-in-office-before-handover-to-eisenkot-report/4141731",
+              "https://www.theguardian.com/world/2026/nov/28/benjamin-netanyahu-offers-rotate-israeli-premiership-with-main-rival-gadi-eisenkot",
+              "https://www.theguardian.com/world/2026/nov/28/benjamin-netanyahu-offers-rotate-israeli-premiership-with-main-rival-gadi-eisenkot",
+              "https://www.reuters.com/world/middle-east/saudi-arabia-intercepts-missiles-houthis-claim-attacks-riyadh-airport-energy-2026-11-28/?utm_source=chatgpt.com",
+              "https://noticias.uol.com.br/colunas/fabio-serapiao/2026/11/28/ex-socio-de-vorcaro-augusto-lima-e-preso-em-nova-fase-do-caso-master.ghtm?utm_source=chatgpt.com",
+              "https://www.reuters.com/world/china/china-says-reunification-cannot-be-stopped-after-taiwan-election-2026-11-29/?utm_source=chatgpt.com",
+              "https://www.theguardian.com/world/2026/nov/28/taiwan-ruling-party-dpp-secures-best-result-in-decade-china?utm_source=chatgpt.com"
+            ],
+            "observed_at": "2026-11-29T01:21:00Z"
+          },
+          {
+            "edition": "2026-11-29",
+            "story_id": "s-da757d72",
+            "story_title": "Iran reports another tanker mine strike in Hormuz, but independent evidence still challenges the mine…",
+            "source": "chatgpt/chatgpt-rolling-0321.md",
+            "slot": "0321",
+            "matched": [
+              "Yemen"
+            ],
+            "source_url": "https://www.presstv.co.uk/Detail/2026/11/28/781847/iranian-navy-oil-tanker-catches-fire-after-striking-naval-mine-in-strait-of-hormuz",
+            "source_urls": [
+              "https://www.presstv.co.uk/Detail/2026/11/28/781847/iranian-navy-oil-tanker-catches-fire-after-striking-naval-mine-in-strait-of-hormuz",
+              "https://www.presstv.co.uk/Detail/2026/11/28/781847/iranian-navy-oil-tanker-catches-fire-after-striking-naval-mine-in-strait-of-hormuz",
+              "https://m.aa.com.tr/en/middle-east/oil-tanker-catches-fire-after-hitting-mine-in-strait-of-hormuz-iranian-army/4141730",
+              "https://m.aa.com.tr/en/middle-east/oil-tanker-catches-fire-after-hitting-mine-in-strait-of-hormuz-iranian-army/4141730",
+              "https://m.aa.com.tr/en/middle-east/oil-tanker-catches-fire-after-hitting-mine-in-strait-of-hormuz-iranian-army/4141730",
+              "https://www.aljazeera.com/news/liveblog/2026/11/29/iran-war-live-tanker-on-fire-in-hormuz-as-fighting-in-yemen-continues",
+              "https://www.aljazeera.com/news/liveblog/2026/11/29/iran-war-live-tanker-on-fire-in-hormuz-as-fighting-in-yemen-continues",
+              "https://www.rivieramm.com/lead-stories-brand/three-sinokor-vlccs-hit-in-latest-strait-of-hormuz-attacks-90677",
+              "https://www.rivieramm.com/lead-stories-brand/three-sinokor-vlccs-hit-in-latest-strait-of-hormuz-attacks-90677"
+            ],
+            "observed_at": "2026-11-29T01:21:00Z"
+          }
+        ]
+      },
+      {
+        "id": "venezuela-caribbean",
+        "name": "Venezuela and the Caribbean",
+        "lat": 10.5,
+        "lon": -66.9,
+        "opened": "2026-09-06",
+        "note": "US maritime interdiction campaign in the southern Caribbean.",
+        "status": "dormant",
+        "evidence_count": 0,
+        "evidence": []
+      },
+      {
+        "id": "taiwan-strait",
+        "name": "Taiwan Strait",
+        "lat": 24,
+        "lon": 119.5,
+        "opened": "2026-09-06",
+        "note": "Cross-strait military and blockade risk.",
+        "status": "open",
+        "evidence_count": 5,
+        "evidence": [
+          {
+            "edition": "2026-11-29",
+            "story_id": "s-288fd874",
+            "story_title": "China answers Taiwan's local election with reunification warning; Taipei then pushes back",
+            "source": "chatgpt/chatgpt-rolling-0321.md",
+            "slot": "0321",
+            "matched": [
+              "Taiwan",
+              "Taipei"
+            ],
+            "source_url": "https://www.reuters.com/world/china/china-says-reunification-cannot-be-stopped-after-taiwan-election-2026-11-29/",
+            "source_urls": [
+              "https://www.reuters.com/world/china/china-says-reunification-cannot-be-stopped-after-taiwan-election-2026-11-29/",
+              "https://www.reuters.com/world/china/china-says-reunification-cannot-be-stopped-after-taiwan-election-2026-11-29/",
+              "https://www.reuters.com/world/china/china-says-reunification-cannot-be-stopped-after-taiwan-election-2026-11-29/",
+              "https://english.news.cn/20261129/5d941dd3429e449994c5c1f25e7238a6/c.html",
+              "https://english.news.cn/20261129/5d941dd3429e449994c5c1f25e7238a6/c.html",
+              "https://apnews.com/article/taiwan-local-elections-a7e3622548f69a41da3e1ec6ce9c9f19",
+              "https://apnews.com/article/taiwan-local-elections-a7e3622548f69a41da3e1ec6ce9c9f19",
+              "https://apnews.com/article/taiwan-local-elections-a7e3622548f69a41da3e1ec6ce9c9f19",
+              "https://www.theguardian.com/world/2026/nov/28/taiwan-ruling-party-dpp-secures-best-result-in-decade-china",
+              "https://www.theguardian.com/world/2026/nov/28/taiwan-ruling-party-dpp-secures-best-result-in-decade-china"
+            ],
+            "observed_at": "2026-11-29T01:21:00Z"
+          },
+          {
+            "edition": "2026-11-29",
+            "story_id": "s-35b68627",
+            "story_title": "Taiwan voters overturn the political premise of the “nuclear-free homeland” policy",
+            "source": "chatgpt/chatgpt-rolling-2121.md",
+            "slot": "2121",
+            "matched": [
+              "Taiwan"
+            ],
+            "source_url": "https://info.cec.gov.tw/vote2026/question/",
+            "source_urls": [
+              "https://info.cec.gov.tw/vote2026/question/",
+              "https://www.cna.com.tw/news/aipl/202611290009.aspx",
+              "https://election2026.rti.org.tw/en/news/1054425.html",
+              "https://election2026.rti.org.tw/en/news/1054425.html",
+              "https://election2026.rti.org.tw/en/news/1054425.html",
+              "https://election2026.rti.org.tw/en/news/1054425.html",
+              "https://www.moea.gov.tw/mns/populace/news/News.aspx?kind=1&menu_id=40&news_id=124566",
+              "https://www.moea.gov.tw/mns/populace/news/News.aspx?kind=1&menu_id=40&news_id=124566",
+              "https://www.moea.gov.tw/mns/populace/news/News.aspx?kind=1&menu_id=40&news_id=124566"
+            ],
+            "observed_at": "2026-11-28T19:21:00Z"
+          },
+          {
+            "edition": "2026-11-29",
+            "story_id": "s-81288343",
+            "story_title": "Taiwan local elections: KMT holds Taipei while DPP flips Yilan and breaks into more local power",
+            "source": "chatgpt/chatgpt-rolling-1522.md",
+            "slot": "1522",
+            "matched": [
+              "Taiwan",
+              "Taipei"
+            ],
+            "source_url": "https://vote.cec.gov.tw/2026-local/en/indexP.html?cr=0",
+            "source_urls": [
+              "https://vote.cec.gov.tw/2026-local/en/indexP.html?cr=0",
+              "https://focustaiwan.tw/politics/202611280015",
+              "https://focustaiwan.tw/politics/202611280015",
+              "https://focustaiwan.tw/politics/202611280015",
+              "https://focustaiwan.tw/politics/202611280027",
+              "https://focustaiwan.tw/politics/202611280027",
+              "https://focustaiwan.tw/politics/202611280027",
+              "https://apnews.com/article/taiwan-local-elections-a7e3622548f69a41da3e1ec6ce9c9f19",
+              "https://apnews.com/article/taiwan-local-elections-a7e3622548f69a41da3e1ec6ce9c9f19",
+              "https://apnews.com/article/taiwan-local-elections-a7e3622548f69a41da3e1ec6ce9c9f19",
+              "https://election2026.rti.org.tw/en/news/1054276.html",
+              "https://election2026.rti.org.tw/en/news/1054276.html",
+              "https://election2026.rti.org.tw/en/news/1054276.html"
+            ],
+            "observed_at": "2026-11-28T13:22:00Z"
+          },
+          {
+            "edition": "2026-11-29",
+            "story_id": "s-af331775",
+            "story_title": "Netanyahu-Eisenkot unity talks acquire a reported Iran-linked delay condition",
+            "source": "chatgpt/chatgpt-rolling-0321.md",
+            "slot": "0321",
+            "matched": [
+              "Taiwan",
+              "Taipei"
+            ],
+            "source_url": "https://www.timesofisrael.com/in-major-concession-netanyahu-offers-eisenkot-first-turn-as-pm-in-unity-government/",
+            "source_urls": [
+              "https://www.timesofisrael.com/in-major-concession-netanyahu-offers-eisenkot-first-turn-as-pm-in-unity-government/",
+              "https://www.timesofisrael.com/in-major-concession-netanyahu-offers-eisenkot-first-turn-as-pm-in-unity-government/",
+              "https://www.timesofisrael.com/in-major-concession-netanyahu-offers-eisenkot-first-turn-as-pm-in-unity-government/",
+              "https://www.ynetnews.com/article/bpupt2tr1",
+              "https://www.ynetnews.com/article/bpupt2tr1",
+              "https://m.aa.com.tr/en/middle-east/netanyahu-to-seek-up-to-4-more-months-in-office-before-handover-to-eisenkot-report/4141731",
+              "https://m.aa.com.tr/en/middle-east/netanyahu-to-seek-up-to-4-more-months-in-office-before-handover-to-eisenkot-report/4141731",
+              "https://m.aa.com.tr/en/middle-east/netanyahu-to-seek-up-to-4-more-months-in-office-before-handover-to-eisenkot-report/4141731",
+              "https://www.theguardian.com/world/2026/nov/28/benjamin-netanyahu-offers-rotate-israeli-premiership-with-main-rival-gadi-eisenkot",
+              "https://www.theguardian.com/world/2026/nov/28/benjamin-netanyahu-offers-rotate-israeli-premiership-with-main-rival-gadi-eisenkot",
+              "https://www.reuters.com/world/middle-east/saudi-arabia-intercepts-missiles-houthis-claim-attacks-riyadh-airport-energy-2026-11-28/?utm_source=chatgpt.com",
+              "https://noticias.uol.com.br/colunas/fabio-serapiao/2026/11/28/ex-socio-de-vorcaro-augusto-lima-e-preso-em-nova-fase-do-caso-master.ghtm?utm_source=chatgpt.com",
+              "https://www.reuters.com/world/china/china-says-reunification-cannot-be-stopped-after-taiwan-election-2026-11-29/?utm_source=chatgpt.com",
+              "https://www.theguardian.com/world/2026/nov/28/taiwan-ruling-party-dpp-secures-best-result-in-decade-china?utm_source=chatgpt.com"
+            ],
+            "observed_at": "2026-11-29T01:21:00Z"
+          },
+          {
+            "edition": "2026-11-29",
+            "story_id": "s-b40eb7d3",
+            "story_title": "Lead 1: Taiwan local elections yield DPP gains to 10 of 22 seats; Beijing responds that reunification…",
+            "source": "grok/grok-rolling-0349.md",
+            "slot": "0349",
+            "matched": [
+              "Taiwan",
+              "Taipei"
+            ],
+            "source_url": "https://focustaiwan.tw/politics/202611290003",
+            "source_urls": [
+              "https://focustaiwan.tw/politics/202611290003",
+              "https://focustaiwan.tw/politics/202611290003",
+              "https://focustaiwan.tw/politics/202611290003",
+              "https://focustaiwan.tw/politics/202611290003",
+              "https://focustaiwan.tw/politics/202611290003",
+              "https://www.theguardian.com/world/2026/nov/28/taiwan-ruling-party-dpp-secures-best-result-in-decade-china",
+              "https://www.theguardian.com/world/2026/nov/28/taiwan-ruling-party-dpp-secures-best-result-in-decade-china",
+              "https://www.theguardian.com/world/2026/nov/28/taiwan-ruling-party-dpp-secures-best-result-in-decade-china",
+              "https://www.theguardian.com/world/2026/nov/28/taiwan-ruling-party-dpp-secures-best-result-in-decade-china",
+              "https://www.straitstimes.com/asia/east-asia/china-says-reunification-cannot-be-stopped-after-taiwan-election",
+              "https://www.straitstimes.com/asia/east-asia/china-says-reunification-cannot-be-stopped-after-taiwan-election",
+              "https://www.straitstimes.com/asia/east-asia/china-says-reunification-cannot-be-stopped-after-taiwan-election",
+              "https://www.straitstimes.com/asia/east-asia/china-says-reunification-cannot-be-stopped-after-taiwan-election",
+              "https://www.straitstimes.com/asia/east-asia/china-says-reunification-cannot-be-stopped-after-taiwan-election",
+              "https://www.zaobao.com.sg/en/news/china/mainland-chinas-taiwan-affairs-office-political-changes-taiwan-cannot-halt-trend-towards-cross",
+              "https://www.zaobao.com.sg/en/news/china/mainland-chinas-taiwan-affairs-office-political-changes-taiwan-cannot-halt-trend-towards-cross"
+            ],
+            "observed_at": "2026-11-29T01:49:00Z"
+          }
+        ]
+      },
+      {
+        "id": "south-china-sea",
+        "name": "South China Sea",
+        "lat": 15,
+        "lon": 115,
+        "opened": "2026-09-06",
+        "note": "Reef and shoal confrontations on the Philippine claim lines.",
+        "status": "dormant",
+        "evidence_count": 0,
+        "evidence": []
+      },
+      {
+        "id": "korea-peninsula",
+        "name": "Korean peninsula",
+        "lat": 38,
+        "lon": 127,
+        "opened": "2026-09-06",
+        "note": "DPRK launches and the inter-Korean line.",
+        "status": "dormant",
+        "evidence_count": 0,
+        "evidence": []
+      },
+      {
+        "id": "sahel",
+        "name": "The Sahel",
+        "lat": 14,
+        "lon": 0,
+        "opened": "2026-09-06",
+        "note": "Junta belt insurgency across Mali, Burkina Faso and Niger.",
+        "status": "dormant",
+        "evidence_count": 0,
+        "evidence": []
+      },
+      {
+        "id": "sudan",
+        "name": "Sudan",
+        "lat": 15.5,
+        "lon": 32.5,
+        "opened": "2026-09-06",
+        "note": "SAF-RSF civil war and the Darfur famine belt.",
+        "status": "dormant",
+        "evidence_count": 0,
+        "evidence": []
+      },
+      {
+        "id": "kashmir",
+        "name": "Kashmir line of control",
+        "lat": 34,
+        "lon": 74.8,
+        "opened": "2026-09-06",
+        "note": "India-Pakistan exchanges across the line of control.",
+        "status": "dormant",
+        "evidence_count": 0,
+        "evidence": []
+      },
+      {
+        "id": "myanmar",
+        "name": "Myanmar",
+        "lat": 21.9,
+        "lon": 96.1,
+        "opened": "2026-09-06",
+        "note": "Post-coup civil war and the Rakhine corridor.",
+        "status": "watch",
+        "evidence_count": 0,
+        "evidence": [],
+        "watch_reason": "met the open bar on 2026-11-26 and drew no qualifying story today",
+        "last_open_edition": "2026-11-26",
+        "prior_evidence": [
+          {
+            "edition": "2026-11-26",
+            "story_id": "s-50f83a03",
+            "story_title": "Israel confirms killing Hamas-linked Gaza education and economy official as overnight toll reaches eight",
+            "source": "chatgpt/chatgpt-rolling-0918.md",
+            "slot": "0918",
+            "matched": [
+              "Myanmar",
+              "Naypyidaw"
+            ],
+            "source_url": "https://www.timesofisrael.com/liveblog_entry/netanyahu-confirms-killing-senior-hamas-education-official-amid-wider-assassination-campaign/",
+            "source_urls": [
+              "https://www.timesofisrael.com/liveblog_entry/netanyahu-confirms-killing-senior-hamas-education-official-amid-wider-assassination-campaign/",
+              "https://www.timesofisrael.com/liveblog_entry/netanyahu-confirms-killing-senior-hamas-education-official-amid-wider-assassination-campaign/",
+              "https://www.timesofisrael.com/liveblog_entry/netanyahu-confirms-killing-senior-hamas-education-official-amid-wider-assassination-campaign/",
+              "https://aa.com.tr/en/middle-east/israeli-strikes-kill-5-palestinians-including-deputy-education-minister-in-gaza/4138210",
+              "https://aa.com.tr/en/middle-east/israeli-strikes-kill-5-palestinians-including-deputy-education-minister-in-gaza/4138210",
+              "https://aa.com.tr/en/middle-east/israeli-strikes-kill-5-palestinians-including-deputy-education-minister-in-gaza/4138210",
+              "https://en.royanews.com/8-Palestinians-killed-in-airstrikes-on-Gaza-and-Deir/",
+              "https://en.royanews.com/8-Palestinians-killed-in-airstrikes-on-Gaza-and-Deir/",
+              "https://en.royanews.com/8-Palestinians-killed-in-airstrikes-on-Gaza-and-Deir/",
+              "https://israel.fm/business/netanyahu-katz-hamas-economy-education-chief-khaled-abu-nada-eliminated/",
+              "https://israel.fm/business/netanyahu-katz-hamas-economy-education-chief-khaled-abu-nada-eliminated/",
+              "https://israel.fm/business/netanyahu-katz-hamas-economy-education-chief-khaled-abu-nada-eliminated/",
+              "https://www.reuters.com/world/asia-pacific/myanmar-says-it-will-not-fully-comply-with-icj-genocide-orders-2026-11-26/?utm_source=chatgpt.com",
+              "https://apnews.com/article/522676f17532b878878ff7a4347d0e31?utm_source=chatgpt.com",
+              "https://www.reuters.com/world/china/trump-nato-chief-urge-russia-avoid-actions-that-widen-ukraine-war-2026-11-26/?utm_source=chatgpt.com"
+            ],
+            "observed_at": "2026-11-26T07:18:00Z"
+          },
+          {
+            "edition": "2026-11-26",
+            "story_id": "s-68877ec3",
+            "story_title": "Myanmar’s president says he will not comply with unspecified parts of ICJ genocide judgment",
+            "source": "chatgpt/chatgpt-rolling-0918.md",
+            "slot": "0918",
+            "matched": [
+              "Myanmar"
+            ],
+            "source_url": "https://elevenmyanmar.com/news/president-says-myanmar-will-fulfil-its-responsibilities-as-a-responsible-nation-regarding-icj?language=my",
+            "source_urls": [
+              "https://elevenmyanmar.com/news/president-says-myanmar-will-fulfil-its-responsibilities-as-a-responsible-nation-regarding-icj?language=my",
+              "https://elevenmyanmar.com/news/president-says-myanmar-will-fulfil-its-responsibilities-as-a-responsible-nation-regarding-icj?language=my",
+              "https://elevenmyanmar.com/news/president-says-myanmar-will-fulfil-its-responsibilities-as-a-responsible-nation-regarding-icj?language=my",
+              "https://iimm.un.org/icj-gambia-v-myanmar",
+              "https://iimm.un.org/icj-gambia-v-myanmar",
+              "https://iimm.un.org/icj-gambia-v-myanmar",
+              "https://iimm.un.org/icj-gambia-v-myanmar",
+              "https://iimm.un.org/icj-gambia-v-myanmar",
+              "https://iimm.un.org/icj-gambia-v-myanmar",
+              "https://www.diplomatie.gouv.fr/en/presse-et-ressources/decouvrir-et-informer/actualites/birmanie-arret-rendu-par-la-cour-internationale-de-justice",
+              "https://www.diplomatie.gouv.fr/en/presse-et-ressources/decouvrir-et-informer/actualites/birmanie-arret-rendu-par-la-cour-internationale-de-justice",
+              "https://www.diplomatie.gouv.fr/en/presse-et-ressources/decouvrir-et-informer/actualites/birmanie-arret-rendu-par-la-cour-internationale-de-justice"
+            ],
+            "observed_at": "2026-11-26T07:18:00Z"
+          }
+        ]
+      }
+    ]
+  },
+  "delta": {
+    "word": "steady",
+    "current": 0.5385,
+    "previous": 0.5385,
+    "previous_edition": "2026-11-28",
+    "change": 0
+  },
+  "review": {
+    "not_measured": [
+      "This index measures conflict-linked market and energy stress, not conflict. Every proxy is a price, a spread or a volatility index; a war that moves no market moves this number not at all.",
+      "Flashpoint matching is deterministic keyword matching over story prose, not entity resolution. Each counted entry lists the terms that fired and the story they fired on so a wrong match is arguable."
+    ],
+    "dropped_sources": [
+      "stooq: the q/l/ CSV endpoint returned HTTP 404 on 2026-09-06 and is not a live keyless option, so no stooq term is in the registry."
+    ],
+    "superseded_specs": [
+      "SYSTEMS.md 2.7 (v1) needs a per-claim house probability and content/forecasts/<id>.json; DESIGN-v3-binary deletes the house probability and the forecasts have never existed.",
+      "DESIGN-v2-hardened 8 needs content/log/<date>/<agent>.jsonl and score-forecasts.mjs, and FINDINGS.md:106 records it as mathematically undefined at genesis."
+    ]
+  }
+}
