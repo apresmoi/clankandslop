@@ -12,6 +12,7 @@
       standalone map-desk panels. */
 import type { RegionMap } from '../lib/edition.ts';
 import { mapLabel } from '../lib/artLabel.ts';
+import { sideMapWidthPercent } from '../lib/mapFrame.ts';
 
 interface Spot { name: string; lat: number; lon: number; label_side?: 'left' | 'right'; label_dy?: number; }
 interface Overlay { name?: string; color?: 'red' | 'accent' | 'green'; ring: Array<[number, number]>; }
@@ -265,7 +266,7 @@ if (!interactive) {
       <div class="mapglyph-host is-interactive" data-mapglyph data-config={config} aria-hidden="true"></div>
     </div>
   ) : (
-    <div class="mapglyph-print" style={`--map-cols: ${m.cols};`} role="img" aria-label={artLabel}>
+    <div class="mapglyph-print" style={`--map-cols: ${m.cols}; --map-side-width: ${sideMapWidthPercent(m.cols, m.rows)}%;`} role="img" aria-label={artLabel}>
       <pre aria-hidden="true" set:html={printHtml} />
       {printSpots.map((s) => (
         <span aria-hidden="true" class:list={['mg-label', `side-${s.labelSide}`]} style={`left: ${s.leftPct}%; top: calc(${s.topPct}% + ${s.labelDy}px);`}>{s.name}</span>
@@ -502,6 +503,13 @@ if (!interactive) {
   }
   .mapglyph-print {
     overflow-x: clip;
+  }
+  /* Beside a story the frame is narrowed so a tall raster cannot outgrow the
+     teaser it illustrates (lib/mapFrame.ts). The lead slot is not a grid
+     column and keeps the full frame. */
+  :global(.cns-grid-col) .mapglyph-print {
+    max-width: var(--map-side-width, 100%);
+    margin-inline: auto;
   }
   .mapglyph-print pre {
     font-family: var(--font-mono);
