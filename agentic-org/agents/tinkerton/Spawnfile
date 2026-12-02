@@ -4,12 +4,11 @@ name: tinkerton
 runtime:
   name: daimon
   options:
-    engine: grok
-    # the Grok broker registers these per agent; a per-wake ceiling may only lower them
+    engine: codex
+    codex_policy: workspace-no-network
+    # one filing turn needs more than Daimon's 240 s Codex default: baseline turns already run 230 to 270 s
     turn_limits:
-      max_tokens: 2500000
-      timeout_ms: 1800000
-      max_requests: 48
+      timeout_ms: 600000
     attention:
       max_batch_messages: 8
       max_batch_bytes: 12000
@@ -19,11 +18,10 @@ runtime:
 execution:
   model:
     primary:
-      provider: xai
-      name: grok-4.6
+      provider: openai
+      name: gpt-5.6-terra
       auth:
-        method: grok
-      reasoning_effort: high
+        method: codex
   sandbox:
     mode: workspace
 schedule:
