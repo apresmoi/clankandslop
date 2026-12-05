@@ -39,4 +39,4 @@ export const frontVisualsMinimum = (passed) => Math.min(2, passed);
 // always filed the Flashpoint Index and a map; on Codex (2026-12-02 onward) it
 // filed neither, because both were optional, and four fronts shipped with no
 // globe and no map. Earlier editions stay as they shipped.
-export const FRONT_GEOGRAPHY_EPOCH = '2026-12-06';
+export const FRONT_GEOGRAPHY_EPOCH = '2026-12-05';
