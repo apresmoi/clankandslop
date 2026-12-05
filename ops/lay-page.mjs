@@ -4,7 +4,7 @@ import { dirname, resolve, basename } from 'node:path';
 import { layoutArtifacts } from './layout-artifacts.mjs';
 import { mapPresentationProps } from './map-presentation.mjs';
 import { GLYPH_ROLLS, GLYPH_SHAPES, glyphSelectionFindings } from './glyph-format.mjs';
-import { FRONT_VISUALS_MAXIMUM, PASSED_ARTICLES_MINIMUM, frontVisualsMinimum } from './edition-floor.mjs';
+import { FRONT_GEOGRAPHY_EPOCH, FRONT_VISUALS_MAXIMUM, PASSED_ARTICLES_MINIMUM, frontVisualsMinimum } from './edition-floor.mjs';
 import { publicContentRoot } from '../agentic-org/scripts/public-content.mjs';
 import { decisionSummaryFindings } from './summary-fidelity.mjs';
 import { LEDGER_EPOCH, carriedCalls, carryTape, followUps, ledgerHistory, ledgerSnapshot } from './open-clocks.mjs';
@@ -164,6 +164,14 @@ function flashpoints(order, articles, decisions, agents) {
   });
 }
 
+// The globe and at least one map are the front's geography, not decoration.
+function requireGeography(order, points, head) {
+  if (points.length === 0)
+    fail('front geography', 'the front has no Flashpoint Index, so no globe is drawn. Add decisions.flashpoints: one row {place, lat, lon, note, article} for each place today\'s stories happen, in page order; the note restates only its own article.');
+  const illustrated = order.slice(0, 3);
+  if (!JSON.stringify(head).includes('"block":"MapGlyph"'))
+    fail('front geography', `the front carries no map. Give one of the illustrated stories (${illustrated.join(', ')}) map art: reuse an archived region from list_art_catalogue or call bake_map for the story's crop, then set decisions.art[slug].artifact with a caption, locator_context and at least one named spot. Prefer the lead.`);
+}
 
 function frontPage(edition, order, articles, decisions, maps, agents) {
   const [lead, featureA, featureB, ...rest] = order;
@@ -187,6 +195,7 @@ function frontPage(edition, order, articles, decisions, maps, agents) {
   if (single) head.push(grid([1], [[teaser(single, 'feature')]], { rule: false, align: 'start' }));
 
   const points = flashpoints(order, articles, decisions, agents);
+  if (edition >= FRONT_GEOGRAPHY_EPOCH) requireGeography(order, points, head);
   if (points.length > 0) {
     head.push({ block: 'SectionHeader', props: { text: SECTION_HEADER } });
     head.push(grid([1, 1], [

@@ -35,3 +35,8 @@ export const ASSIGNMENTS_MINIMUM = FULL_EDITION_ARTICLES + 1;
 // lead's art to show, and the globe beside it is not counted.
 export const FRONT_VISUALS_MAXIMUM = 3;
 export const frontVisualsMinimum = (passed) => Math.min(2, passed);
+// The front's geography is required from this edition on. Grok-era Caslon
+// always filed the Flashpoint Index and a map; on Codex (2026-12-02 onward) it
+// filed neither, because both were optional, and four fronts shipped with no
+// globe and no map. Earlier editions stay as they shipped.
+export const FRONT_GEOGRAPHY_EPOCH = '2026-12-06';
