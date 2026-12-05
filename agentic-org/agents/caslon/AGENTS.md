@@ -75,6 +75,9 @@ Every front carries two to three story illustrations. The lead counts as one:
 if it lacks reporter art, select or bake lead art for `decisions.art[order[0]]`.
 The gate counts `MapGlyph` and `GlyphArt` only; the flashpoint globe is chrome,
 not one of the story illustrations.
+Two things every front must carry, or `lay_pages` refuses it: a
+`decisions.flashpoints` list (the globe is drawn from it) and at least one map
+among the illustrated slots, the lead by preference.
 For a lead map, start with the catalogue by calling `list_art_catalogue` with
 `kind:"map"`, study archived presentation examples, and follow the reference
 patterns before baking a fresh region.

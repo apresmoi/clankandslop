@@ -35,7 +35,9 @@ than accepted twice.
 
   // 2. Lead art plus up to two feature illustrations, keyed by slug.
   //    order[0] is the lead. Use reporter art when it is already approved;
-  //    otherwise choose generated lead art. For a generated map, first inspect
+  //    otherwise choose generated lead art. At least one of these slots must be
+  //    a map, the lead by preference; a front with no map is refused. For a
+  //    generated map, first inspect
   //    the archived map catalogue, then bake source terrain at the story crop.
   //    Generated map choices carry caption, non-empty labelled spots and
   //    locator_context; title, routes, overlays and tone are optional only when
@@ -51,7 +53,8 @@ than accepted twice.
       "caption": "NT$921.8bn in August. The build chain sits on this coast." }
   },
 
-  // 3. The Flashpoint Index. One row per place worth a marker, in order. The
+  // 3. The Flashpoint Index. Required: a front with no rows is refused, because
+  //    the globe is drawn from it. One row per place worth a marker, in order. The
   //    globe's circled markers are built from this same list, so they can
   //    never fall out of register with it. `agent` comes off the article's
   //    byline when `article` is set; a running thread with no story today

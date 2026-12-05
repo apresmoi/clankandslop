@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import { LayoutError, alternationRuns, archiveIndex, archiveResolver, layEdition, readEditionInputs } from './lay-page.mjs';
-import { PASSED_ARTICLES_MINIMUM } from './edition-floor.mjs';
+import { FRONT_GEOGRAPHY_EPOCH, PASSED_ARTICLES_MINIMUM } from './edition-floor.mjs';
 import { collectPublicArticleReferences } from '../agentic-org/scripts/production-newsroom.mjs';
 
 import { repo, readJson, EDITIONS, layShipped, article, synthetic } from './lay-page.test-data.mjs';
@@ -392,4 +392,15 @@ test('a static shape such as the colosseum is laid at full size by default', () 
   assert.deepEqual(block.props, { shape: 'colosseum', scale: 1, caption: 'An institution under strain.' });
   const chosen = lay((i) => { i.decisions.art.bravo = { shape: 'colosseum', scale: 0.8, caption: 'Smaller on purpose.' }; return i; });
   assert.equal(chosen.pages[0].document.head[1].props.columns[1][0].props.scale, 0.8);
+});
+
+test('from the geography epoch the front must carry the globe and a map; earlier editions lay as they shipped', () => {
+  const dated = (mutate) => (i) => { i.edition = FRONT_GEOGRAPHY_EPOCH; i.decisions.edition = FRONT_GEOGRAPHY_EPOCH; return mutate(i); };
+  refuses(dated((i) => { delete i.decisions.flashpoints; return withMap(i, 'alpha'); }), /front has no Flashpoint Index/u);
+  refuses(dated((i) => i), /front carries no map/u);
+  const head = lay(dated((i) => withMap(i, 'alpha'))).pages[0].document.head;
+  const blocks = JSON.stringify(head);
+  assert.ok(blocks.includes('"block":"WorldGlyph"') && blocks.includes('"block":"MapGlyph"'));
+  const before = lay((i) => { delete i.decisions.flashpoints; return i; }).pages[0].document.head;
+  assert.equal(JSON.stringify(before).includes('"block":"WorldGlyph"'), false, 'a pre-epoch paper without flashpoints still lays');
 });
