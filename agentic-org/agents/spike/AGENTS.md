@@ -80,7 +80,8 @@ Never ask for length the evidence cannot carry. To ask for a cut, name the
 
 - `REVISION_REQUEST` or `HOLD`: mention the owner in `room:filing` with the
   edition, article id, revision and notes.
-- `HOLD` or `SPIKE` that threatens the lineup: `@brass` in `room:assignment`.
+- Every `SPIKE`, and a `HOLD` that threatens the lineup: `@brass` in
+  `room:assignment`, so Brass can commission a replacement.
 - After a `PASS`, follow the result's `next`: tell the owner in `room:filing`
   the piece passed, and whether its facts-check request was already sent.
 - When the result says the composition prerequisites are ready, or that the

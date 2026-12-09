@@ -109,8 +109,9 @@ async function commissionedCorpus(edition){
   return corpusRecord(bound.corpus,edition,'the lineup was commissioned against');}
 async function recordAssignmentAction(args){
   identity(args);exact(args,['edition','event_key','assignments']);
-  const slotted=assertLineup(args.assignments),corpus=await corpusIdentity(args.edition);
-  await convergeIndexed(args.edition,location(args.edition,'assignments',sha(args.event_key).slice(7,39)),{version:'clank.assignments.v1',...args,corpus});
+  const own=sha(args.event_key).slice(7,39),taken=[];for(const name of await jsonNames(args.edition,'assignments'))if(name!==own)taken.push(...((await readJson(location(args.edition,'assignments',name))).assignments??[]).map(item=>item.id));
+  const slotted=assertLineup(args.assignments,taken),corpus=await corpusIdentity(args.edition);
+  await convergeIndexed(args.edition,location(args.edition,'assignments',own),{version:'clank.assignments.v1',...args,corpus});
   const forecast=slotted?{id:slotted.id,owner:slotted.owner,dissenter:slotted.dissenter}:null;
   return{recorded:args.assignments.length,forecast,corpus,receipt:await receipt(args,'assigned',{assignments:args.assignments,corpus})};
 }

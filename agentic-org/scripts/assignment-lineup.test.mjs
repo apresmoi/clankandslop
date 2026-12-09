@@ -44,3 +44,13 @@ test('an amendment names one recorded piece and one change', () => {
   assert.throws(() => assertAmendment({ ...base, change: 'promote' }), /change must be "recast"/u);
   assert.throws(() => assertAmendment({ ...base, change: 'withdraw', slot: 'forecast' }), /unexpected: \[slot\]/u);
 });
+
+test('after conference, an addition may be one story, with a new id and no forecast', () => {
+  const taken = lineup([]).map(item => item.id);
+  const extra = { id: 'breaking-1', owner: 'vesta', brief: 'BRIEF: the breaking story the afternoon brought.', evidence_refs: ['https://breaking.example/a'] };
+  assert.equal(assertLineup([extra], taken), undefined);
+  assert.throws(() => assertLineup([], taken), /at least 1 item/u);
+  assert.throws(() => assertLineup([{ ...extra, id: 'story-2' }], taken), /already in this edition's lineup: story-2/u);
+  assert.throws(() => assertLineup([{ ...extra, slot: 'forecast', dissenter: 'graves' }], taken), /carries no slot/u);
+  assert.throws(() => assertLineup([extra]), /at least 5 items/u);
+});
