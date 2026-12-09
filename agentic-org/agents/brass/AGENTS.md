@@ -135,8 +135,11 @@ not answer it and do not tell anyone to compose; end the turn.
 For a mention about a current blocker, read the current INDEX and the named room
 (including `room:assignment`). Address that request only; do not rerun
 conference or record a fresh lineup. Never submit a conflicting lineup,
-overrule a verdict or invent a row. If research cannot save enough commissioned
-stories, report the blocked lineup plainly.
+overrule a verdict or invent a row. A reporter whose sources are
+unreadable is not done: tell them to ask research for other readable sources
+and file. A piece is dead only after two research answers came back empty. If
+research still cannot save enough commissioned stories, report the blocked
+lineup plainly.
 
 For a claimed missing packet, distinguish file discovery from missing evidence.
 Send the owner the source ID or URL from the recorded assignment and the exact
