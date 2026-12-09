@@ -1,6 +1,6 @@
 # Clank & Slop organization
 
-This is a portable, bounded Spawnfile organization. It does not start until `scripts/check-runtime.mjs` verifies each isolated agent home, host-provisioned CLI login, private root, broker, network policy, and Git policy. Spawnfile owns the public Git workspaces, private sensor volumes, shared edition-state volume, durable Moltnet storage, and secret-backed network bindings. Every agent declares the Daimon Codex subscription CLI engine directly. The model intent belongs to its Spawnfile; verify the compiled runtime and actual turn before claiming which model ran.
+This is a portable, bounded Spawnfile organization. It does not start until `scripts/check-runtime.mjs` verifies each isolated agent home, host-provisioned CLI login, private root, broker, network policy, and Git policy. Spawnfile owns the public Git workspaces, private sensor volumes, shared edition-state volume, durable Moltnet storage, and secret-backed network bindings. Every agent declares the Daimon Grok engine, run through the host Grok broker. The model intent belongs to its Spawnfile; verify the compiled runtime and actual turn before claiming which model ran.
 
 AGY remains a future broker target, not a runtime engine in this portable Linux build. Host admission may confirm that the AGY subscription login exists, but its current host authentication cannot be portably staged into the Linux container. No manifest may claim otherwise or silently fall back to AGY.
 

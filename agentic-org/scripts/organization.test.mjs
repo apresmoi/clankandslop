@@ -162,9 +162,10 @@ test('Daimon engine declarations preserve their real model-auth boundary', () =>
     }
   }
   const brass = readFileSync(resolve(import.meta.dirname, '../agents/brass/Spawnfile'), 'utf8');
-  assert.throws(() => validateAgentDeclaration('brass', brass.replace('method: codex', 'method: api_key')), /Codex subscription intent invalid/u);
-  assert.throws(() => validateAgentDeclaration('brass', brass.replace(`name: ${CODEX_ACCOUNT_MODEL}`, 'name: gpt-5.4-mini')), /Codex account model invalid/u);
-  assert.throws(() => validateAgentDeclaration('brass', brass.replace('codex_policy: workspace-no-network', 'codex_policy: danger-full-access')), /codex_policy must be workspace-no-network/u);
+  assert.throws(() => validateAgentDeclaration('brass', brass.replace('method: grok', 'method: api_key')), /Grok broker auth invalid/u);
+  // Derived, not typed: mutate whatever effort and model are actually declared.
+  assert.throws(() => validateAgentDeclaration('brass', brass.replace(/reasoning_effort: \w+/u, 'reasoning_effort: xhigh')), /Grok reasoning_effort invalid/u);
+  assert.throws(() => validateAgentDeclaration('brass', brass.replace(/name: grok-[\w.]+/u, 'name: grok-9')), /Grok broker model invalid/u);
 });
 test('workspace resources enforce public modes and private corpus least privilege', () => {
   const scout = readFileSync(resolve(import.meta.dirname, '../agents/klaxon/Spawnfile'), 'utf8');
