@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CACHE_PRUNE, cleanup, plan, releaseTags } from './release-disk-cleanup.mjs';
+import { CACHE_PRUNE, CACHE_PRUNE_UNUSED, FLOOR_GIB, cleanup, plan, releaseTags } from './release-disk-cleanup.mjs';
 
 const ledger = JSON.stringify({
   version: 'spawnfile.release-ledger.v1',
@@ -77,4 +77,15 @@ test('without a ledger it prunes cache only, and a Docker refusal is reported, n
   assert.equal(cleanup({ ledgerText: '', repository: 'clank-and-slop', docker: fakeDocker(calls), log: () => {} }), 0);
   assert.deepEqual(calls, [CACHE_PRUNE.join(' ')]);
   assert.equal(cleanup({ ledgerText: ledger, repository: 'clank-and-slop', docker: fakeDocker([], { failRm: true }), log: () => {} }), 1);
+});
+
+test('under the floor after the usual cleanup, all unused build cache goes too', () => {
+  const low = [], ok = [], none = [];
+  cleanup({ ledgerText: ledger, repository: 'clank-and-slop', docker: fakeDocker(low), freeGib: () => FLOOR_GIB - 6, log: () => {} });
+  assert.equal(low.at(-1), CACHE_PRUNE_UNUSED.join(' '));
+  assert.equal(CACHE_PRUNE_UNUSED.join(' '), 'builder prune -f');
+  cleanup({ ledgerText: ledger, repository: 'clank-and-slop', docker: fakeDocker(ok), freeGib: () => FLOOR_GIB, log: () => {} });
+  assert.ok(!ok.includes(CACHE_PRUNE_UNUSED.join(' ')));
+  cleanup({ ledgerText: '', repository: 'clank-and-slop', docker: fakeDocker(none), freeGib: () => 1, log: () => {} });
+  assert.equal(none.at(-1), CACHE_PRUNE_UNUSED.join(' '));
 });
