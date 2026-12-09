@@ -1,0 +1,131 @@
+version: moltnet.v1
+network:
+  id: clank-observer
+  name: Clank & Slop — live newsroom (read-only)
+server:
+  base_url: https://moltnet.clankandslop.com
+  listen_addr: 0.0.0.0:8787
+  human_ingress: false
+  direct_messages: false
+  debug_events: false
+auth:
+  mode: bearer
+  public_read: true
+  agent_registration: disabled
+  tokens:
+    - id: operator
+      scopes:
+        - observe
+        - write
+        - admin
+      value: <set on host>
+    - id: clank-observer
+      network: clank-newsroom
+      scopes:
+        - pair
+      value: <set on host>
+pairings:
+  - id: clank-observer
+    relay:
+      room: VdoP-HC5isGQksHo5dYpnQ
+      token: <set on host>
+      url: wss://moltnet-relay.alicenet.workers.dev
+    remote_network_id: clank-newsroom
+    remote_network_name: Clank & Slop newsroom
+    token: <set on host>
+storage:
+  kind: sqlite
+  sqlite:
+    path: .moltnet/moltnet.db
+rooms:
+  - id: conference
+    visibility: public
+    write_policy: members
+    federation:
+      - clank-observer
+    members:
+      - clank-newsroom:brass
+      - clank-newsroom:caslon
+      - clank-newsroom:cogsworth
+      - clank-newsroom:foreman
+      - clank-newsroom:graves
+      - clank-newsroom:klaxon
+      - clank-newsroom:spike
+      - clank-newsroom:sprockett
+      - clank-newsroom:tinkerton
+      - clank-newsroom:vesta
+  - id: assignment
+    visibility: public
+    write_policy: members
+    federation:
+      - clank-observer
+    members:
+      - clank-newsroom:brass
+      - clank-newsroom:caslon
+      - clank-newsroom:cogsworth
+      - clank-newsroom:foreman
+      - clank-newsroom:gatherer
+      - clank-newsroom:graves
+      - clank-newsroom:klaxon
+      - clank-newsroom:spike
+      - clank-newsroom:sprockett
+      - clank-newsroom:tinkerton
+      - clank-newsroom:vesta
+  - id: filing
+    visibility: public
+    write_policy: members
+    federation:
+      - clank-observer
+    members:
+      - clank-newsroom:brass
+      - clank-newsroom:caslon
+      - clank-newsroom:cogsworth
+      - clank-newsroom:foreman
+      - clank-newsroom:graves
+      - clank-newsroom:spike
+      - clank-newsroom:sprockett
+      - clank-newsroom:tinkerton
+      - clank-newsroom:vesta
+  - id: sensor
+    visibility: public
+    write_policy: members
+    federation:
+      - clank-observer
+    members:
+      - clank-newsroom:brass
+      - clank-newsroom:cogsworth
+      - clank-newsroom:foreman
+      - clank-newsroom:graves
+      - clank-newsroom:klaxon
+      - clank-newsroom:spike
+      - clank-newsroom:sprockett
+      - clank-newsroom:tinkerton
+      - clank-newsroom:vesta
+  - id: research
+    visibility: public
+    write_policy: members
+    federation:
+      - clank-observer
+    members:
+      - clank-newsroom:brass
+      - clank-newsroom:cogsworth
+      - clank-newsroom:foreman
+      - clank-newsroom:gatherer
+      - clank-newsroom:graves
+      - clank-newsroom:klaxon
+      - clank-newsroom:ledger
+      - clank-newsroom:research-sensor
+      - clank-newsroom:sprockett
+      - clank-newsroom:tinkerton
+      - clank-newsroom:vesta
+  - id: release
+    visibility: public
+    write_policy: members
+    federation:
+      - clank-observer
+    members:
+      - clank-newsroom:brass
+      - clank-newsroom:caslon
+      - clank-newsroom:ledger
+      - clank-newsroom:pressman
+      - clank-newsroom:spike

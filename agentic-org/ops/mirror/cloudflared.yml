@@ -1,0 +1,7 @@
+tunnel: 6f8289cb-149d-4bed-b07d-0ef6307cb964
+credentials-file: /home/nonroot/.cloudflared/6f8289cb-149d-4bed-b07d-0ef6307cb964.json
+no-autoupdate: true
+ingress:
+  - hostname: moltnet.clankandslop.com
+    service: http://clank-mirror-caddy:8080
+  - service: http_status:404

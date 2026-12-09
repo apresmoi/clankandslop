@@ -1,0 +1,49 @@
+{
+	admin off
+	auto_https off
+}
+
+(readonly_mirror) {
+	# No credential from the internet ever reaches Moltnet.
+	request_header -Authorization
+	request_header -Cookie
+	request_header -X-Forwarded-For
+	request_header -X-Real-IP
+
+	# Tokens in the query string are never accepted from outside.
+	@token expression `{http.request.uri.query}.matches("(?i)(^|&)[^&]*token[^&]*=")`
+	handle @token {
+		respond "read-only mirror" 403
+	}
+
+	@read {
+		method GET HEAD
+		path_regexp ^/(console(/.*)?|healthz|llms\.txt|install\.md|skill\.md|v1/(network|rooms|agents|events/stream)|v1/rooms/[A-Za-z0-9._-]+/(messages|threads)|v1/threads/[A-Za-z0-9._-]+(/messages)?)$
+	}
+	handle @read {
+		# Public read-only data: any site may read it (no credentials are ever accepted).
+		header Access-Control-Allow-Origin "*"
+		reverse_proxy clank-mirror-moltnet:8787 {
+			flush_interval -1
+			header_up X-Forwarded-Proto https
+			header_down -Set-Cookie
+		}
+	}
+	handle / {
+		redir * /console/ 302
+	}
+	handle {
+		respond "read-only mirror" 403
+	}
+	header {
+		-Server
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		X-Frame-Options DENY
+	}
+}
+
+# Served only through the Cloudflare tunnel (clank-mirror-cloudflared) and on host loopback for tests.
+http://:8080 {
+	import readonly_mirror
+}
