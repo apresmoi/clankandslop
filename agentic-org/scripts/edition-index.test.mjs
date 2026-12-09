@@ -97,6 +97,10 @@ async function driveEdition(state) {
   const assignments = OWNERS.map((owner, index) => ({ id: `story-${index}`, owner, brief: `Report the verified mechanism and the falsifying fact for story number ${index}.`, evidence_refs: [`https://source${index}.example/evidence`], ...(index === 1 ? { slot: 'forecast', dissenter: 'vesta' } : {}) }));
   const afterAssignment = await step('record_assignment', () => recordAssignment({ edition: EDITION, event_key: 'schedule:conference-1', assignments }));
   assert.equal(rows(afterAssignment, 'A').length, 5);
+  // Retrying conference converges; an addition must not reuse a lineup id.
+  await recordAssignment({ edition: EDITION, event_key: 'schedule:conference-1', assignments });
+  await assert.rejects(recordAssignment({ edition: EDITION, event_key: 'replacement-1', assignments: [{ ...assignments[2], slot: undefined, dissenter: undefined }].map(({ slot, dissenter, ...item }) => item) }), /already in this edition's lineup: story-2/u);
+  assert.equal(rows(await readIndex(state), 'A').length, 5);
   assert.match(afterAssignment, /^A cogsworth story-0 refs=1 +\| Report the verified mechanism/mu);
   // Every compose gate is legible from the first write of the day, not one per
   // failed compose run.

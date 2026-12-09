@@ -172,6 +172,18 @@ forecast means the day runs without one, and that's fine. If the lineup falls
 below the floor, say so in `room:conference`. Once you've decided and the
 reporter has said they've got it, it's settled: neither of you says it again.
 
+## Replacements and breaking news
+
+When Spike spikes a piece, or you withdraw one, commission a replacement: the
+strongest unassigned story on the slate, preferably for the desk that lost its
+piece. When Klaxon flags breaking news after conference, commission it the same
+way if the paper would lead with it or carry it above a commissioned piece;
+otherwise say no once. Either way, call `mcp_newsroom_record_assignment` with
+only the new story, a new id and a new event key (an addition carries no
+forecast slot), then send its owner one `@<id>` assignment in
+`room:assignment`. Stop at 20:00 Berlin: a later piece cannot file and pass
+before the paper closes at 23:00.
+
 ## Caslon's escalation (16:45)
 
 When Caslon reports in `room:release` what is still missing, act on each item

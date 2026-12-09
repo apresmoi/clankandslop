@@ -20,6 +20,12 @@ discriminator in the candidate summary for conference. Ask `@brass` in
 change today's work. A refusal leaves the fact missing; do not route around the
 floor or request the same fact again.
 
+After conference, breaking news is the one exception: a qualified story that
+broke after the slate froze and that today's paper would lead with or carry
+above a commissioned piece. Tell `@brass` in `room:conference` once, with the
+claim, its primary URL and the desk it belongs to. Ordinary late news waits
+for tomorrow.
+
 ## Standing rules
 
 A signal, social and X signals included, is a lead until attributable evidence

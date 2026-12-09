@@ -16,10 +16,21 @@ const assertBrief = (brief, label) => {
   if (typeof brief !== 'string' || brief.length < 20) throw new Error(`${label} must be a string of at least 20 characters, got ${typeof brief === 'string' ? `${brief.length} characters` : typeof brief}`);
 };
 
-/** Validates a lineup and returns its forecast item, or undefined on a day with no forecast. */
-export function assertLineup(assignments) {
+/**
+ * Validates a lineup and returns its forecast item, or undefined on a day with no forecast.
+ * `takenIds` are the ids an earlier lineup of the same edition already holds: a
+ * later call is an addition (a replacement for a spiked piece, or breaking news),
+ * which may be a single story, carries no forecast and reuses no id.
+ */
+export function assertLineup(assignments, takenIds = []) {
   if (!Array.isArray(assignments)) throw new Error('assignments must be an array of {id, owner, brief, evidence_refs} objects');
-  if (assignments.length < ASSIGNMENTS_MINIMUM) throw new Error(`assignments must include at least ${ASSIGNMENTS_MINIMUM} items, got ${assignments.length}: a full paper is ${ASSIGNMENTS_MINIMUM - 1} passed pieces and the extra one is the spare against a spike; it may be a short piece`);
+  const addition = takenIds.length > 0;
+  if (addition) {
+    if (assignments.length < 1) throw new Error('an addition to the lineup must include at least 1 item');
+    const reused = assignments.filter(item => takenIds.includes(item?.id)).map(item => item.id);
+    if (reused.length > 0) throw new Error(`assignments[].id already in this edition's lineup: ${reused.join(', ')}; an addition needs a new id`);
+    if (assignments.some(item => item?.slot !== undefined)) throw new Error('an addition to the lineup carries no slot: the forecast is set at conference only');
+  } else if (assignments.length < ASSIGNMENTS_MINIMUM) throw new Error(`assignments must include at least ${ASSIGNMENTS_MINIMUM} items, got ${assignments.length}: a full paper is ${ASSIGNMENTS_MINIMUM - 1} passed pieces and the extra one is the spare against a spike; it may be a short piece`);
   assignments.forEach((item, index) => {
     try { fields(item, ['id', 'owner', 'brief', 'evidence_refs'], ['slot', 'dissenter']); } catch (error) { throw new Error(`assignments[${index}] ${error.message}`); }
     if (!component.test(item.id)) throw new Error(`assignments[${index}].id ${JSON.stringify(item.id)} must be 1-128 lowercase alphanumeric/hyphen characters, starting with a letter or digit`);
