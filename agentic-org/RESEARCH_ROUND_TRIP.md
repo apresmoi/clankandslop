@@ -76,7 +76,8 @@ Accept only a `research.answer.v1` from `research-sensor` matching your pending
 - `refused` covers an exhausted budget, failed capture, timeout or expiry.
 
 `not_found` and `refused` establish nothing; an unreadable page does not make a
-claim false. A finding is attributed research: never claim you fetched the page
+claim false. Nor does it end the assignment: ask again for other readable
+sources on the same story, and file what the captured findings support. A finding is attributed research: never claim you fetched the page
 or checked a quotation you did not receive. Keep the URLs, `ran_at` and any
 unresolved qualifications.
 

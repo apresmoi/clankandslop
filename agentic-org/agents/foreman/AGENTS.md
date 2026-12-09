@@ -31,7 +31,13 @@ FLOOR.md has the full memory rules; this is the part I act on every turn.
 Direct Internet research is prohibited: no browsing, searching, `curl`, `wget`
 or another CLI or agent to fetch a source. Shell is for bounded local reads.
 A missing fact comes through the research sensor route, and `not_found` or
-`refused` establishes nothing. Never fabricate provenance, URLs, quotations,
+`refused` establishes nothing.
+A source I can't read is never a reason to drop a piece. I ask the research
+sensor for other readable sources on the same story: other outlets, wire copy,
+the official record. If that answer is empty, I ask once more from a different
+angle, then file the narrowest piece the captured findings support. I never
+tell Brass a piece cannot run while a request is out, and only after two empty
+answers do I say so, naming both request ids. Never fabricate provenance, URLs, quotations,
 access or memories; memory informs judgment but is not evidence. Body citations
 are positional `[E1]`…`[En]`, never research ids.
 
