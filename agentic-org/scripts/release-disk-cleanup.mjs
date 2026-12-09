@@ -6,6 +6,9 @@
 // release image on disk. This step frees only what a release can rebuild:
 //
 //   * build cache unused for 24 hours: `docker builder prune --filter until=24h -f`
+//   * all unused build cache, only when the disk is still under the release
+//     floor: several releases in one day each leave ~6 GiB of fresh cache, and
+//     the release refused to start twice on 2026-12-09 at 14 and 18 GiB free
 //   * release images (`<repository>:*`) and untagged, undigested leftovers that
 //     no container uses
 //
@@ -25,6 +28,8 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 
 export const CACHE_PRUNE = ['builder', 'prune', '--filter', 'until=24h', '-f'];
+export const CACHE_PRUNE_UNUSED = ['builder', 'prune', '-f'];
+export const FLOOR_GIB = 20;
 const ROLLBACK_REPOSITORY = 'clank-rollback';
 
 const lines = (text) => text.split('\n').map((line) => line.trim()).filter(Boolean);
@@ -66,7 +71,7 @@ export function plan({ images, containerImageIds, keepTags, repository }) {
 
 const gib = (bytes) => `${(Number(bytes ?? 0) / 2 ** 30).toFixed(2)} GiB`;
 
-export function cleanup({ ledgerText, repository, dryRun = false, docker, log = console.log }) {
+export function cleanup({ ledgerText, repository, dryRun = false, docker, freeGib, log = console.log }) {
   let failed = false;
   const attempt = (args) => {
     try { return docker(args); } catch (error) { failed = true; log(`docker ${args.join(' ')} failed: ${error.message}`); return null; }
@@ -78,9 +83,17 @@ export function cleanup({ ledgerText, repository, dryRun = false, docker, log = 
     if (output !== null) log(lines(output).at(-1) ?? 'build cache pruned');
   }
 
+  const toFloor = () => {
+    const free = freeGib?.();
+    if (dryRun || free === undefined || free >= FLOOR_GIB) return;
+    log(`${free} GiB free is under the ${FLOOR_GIB} GiB floor: pruning all unused build cache`);
+    const output = attempt(CACHE_PRUNE_UNUSED);
+    if (output !== null) log(lines(output).at(-1) ?? 'build cache pruned');
+  };
   const keepTags = releaseTags(ledgerText);
   if (!keepTags) {
     log('no readable release ledger: removing no image');
+    toFloor();
     return failed ? 1 : 0;
   }
   const containers = lines(docker(['ps', '--all', '--quiet', '--no-trunc']));
@@ -95,6 +108,7 @@ export function cleanup({ ledgerText, repository, dryRun = false, docker, log = 
     if (attempt(['image', 'rm', ref]) !== null) log(`removed ${ref} (${id.slice(0, 19)}, ${gib(size)})`);
   }
   if (!remove.length) log('no unused release image to remove');
+  toFloor();
   return failed ? 1 : 0;
 }
 
@@ -114,7 +128,8 @@ if (process.argv[1] && import.meta.url === `file://${process.argv[1]}`) {
   try { ledgerText = readFileSync(ledger, 'utf8'); } catch (error) { console.log(`cannot read ${ledger}: ${error.code ?? error.message}`); }
   const docker = (args) => execFileSync('docker', args, { encoding: 'utf8', maxBuffer: 64 * 2 ** 20 });
   try {
-    process.exitCode = cleanup({ ledgerText, repository, dryRun: argv.includes('--dry-run'), docker });
+    const freeGib = () => Number(lines(execFileSync('df', ['--output=avail', '-B1G', '/var/lib/docker'], { encoding: 'utf8' })).at(-1));
+    process.exitCode = cleanup({ ledgerText, repository, dryRun: argv.includes('--dry-run'), docker, freeGib });
   } catch (error) {
     process.stderr.write(`release-disk-cleanup: ${error.message}\n`);
     process.exitCode = 1;
