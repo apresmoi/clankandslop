@@ -1,0 +1,616 @@
+{
+  "version": "clank.worlddesk-trace.v1",
+  "edition": "2026-12-10",
+  "generated_at": "2026-12-10T08:30:16Z",
+  "reads": {
+    "what": "The World Desk numbers on the masthead ear and the WorldGlyph caption, and how each was produced.",
+    "escalation_index": "escalation_index = (sum of severity over registry proxies past their frozen threshold) / (sum of severity over all registry proxies). It measures conflict-linked market and energy stress over this fixed population, on a 0-1 scale. It is not a forecast and not a count of wars. Thresholds were frozen before this reading: each threshold is that series' p80 over the 5 years ending at minted_at, computed by sensors/automation/mint-escalation-registry.mjs.",
+    "open_conflicts": "Corroborated in THIS edition's story corpus by at least `open_min_stories` distinct stories, each carrying at least one source URL in its own prepared filing block. A story with no retrievable URL is not corroboration.",
+    "watch": "One of the two mechanically distinct reasons to keep an eye on a place: either it drew at least `watch_min_stories` qualifying stories this edition but fell short of the `open` bar (named, not yet stood up), or it met the `open` bar on one of the previous `watch_window_editions` editions and drew no qualifying story today. The trace records which of the two fired for every watch entry.",
+    "delta": "Computed against the previous DERIVED reading only. The escalation values published before this trace existed (0.72 across thirteen editions, 0.68 on 2026-09-05) were never computed and are not comparable, so the first derived edition prints \"first reading\" rather than a direction against a number that was never a measurement."
+  },
+  "escalation": {
+    "registry": {
+      "version": "clank.escalation-registry.v1",
+      "rev": 1,
+      "sha256": "f90f34f927ef6aa4a51fa9d4f7230bf3db98d1125162547ecc9332a5570fa7cc",
+      "minted_at": "2026-09-06"
+    },
+    "formula": "index = sum(severity where triggering) / sum(severity over all entries)",
+    "index": 0.6154,
+    "numerator": 8,
+    "denominator": 13,
+    "triggering": 4,
+    "proxies": 7,
+    "unresolved": [],
+    "terms": [
+      {
+        "id": "brent",
+        "label": "Brent crude, USD/bbl",
+        "series_id": "DCOILBRENTEU",
+        "source": "FRED",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU",
+        "severity": 3,
+        "op": "gte",
+        "threshold": 93.44,
+        "threshold_basis": {
+          "rule": "p80 of the series' own observations over the 5 years ending at mint",
+          "percentile": 80,
+          "window_years": 5,
+          "window_start": "2021-09-05",
+          "window_end": "2026-09-06",
+          "observations": 1261,
+          "minted_at": "2026-09-06"
+        },
+        "max_stale_days": 10,
+        "state": "triggering",
+        "observed": 101.36,
+        "observed_at": "2026-12-08",
+        "stale_days": 2,
+        "contributes": 3,
+        "reason": "101.36 >= 93.44 is true"
+      },
+      {
+        "id": "wti",
+        "label": "WTI crude, USD/bbl",
+        "series_id": "DCOILWTICO",
+        "source": "FRED",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILWTICO",
+        "severity": 1,
+        "op": "gte",
+        "threshold": 88.334,
+        "threshold_basis": {
+          "rule": "p80 of the series' own observations over the 5 years ending at mint",
+          "percentile": 80,
+          "window_years": 5,
+          "window_start": "2021-09-05",
+          "window_end": "2026-09-06",
+          "observations": 1245,
+          "minted_at": "2026-09-06"
+        },
+        "max_stale_days": 10,
+        "state": "not_triggering",
+        "observed": 84.21,
+        "observed_at": "2026-12-08",
+        "stale_days": 2,
+        "contributes": 0,
+        "reason": "84.21 >= 88.334 is false"
+      },
+      {
+        "id": "diesel",
+        "label": "US retail diesel, USD/gal",
+        "series_id": "GASDESW",
+        "source": "FRED",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GASDESW",
+        "severity": 2,
+        "op": "gte",
+        "threshold": 5.033,
+        "threshold_basis": {
+          "rule": "p80 of the series' own observations over the 5 years ending at mint",
+          "percentile": 80,
+          "window_years": 5,
+          "window_start": "2021-09-05",
+          "window_end": "2026-09-06",
+          "observations": 261,
+          "minted_at": "2026-09-06"
+        },
+        "max_stale_days": 14,
+        "state": "triggering",
+        "observed": 5.286,
+        "observed_at": "2026-12-07",
+        "stale_days": 3,
+        "contributes": 2,
+        "reason": "5.286 >= 5.033 is true"
+      },
+      {
+        "id": "natgas",
+        "label": "Henry Hub natural gas, USD/mmBtu",
+        "series_id": "DHHNGSP",
+        "source": "FRED",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DHHNGSP",
+        "severity": 2,
+        "op": "gte",
+        "threshold": 4.904,
+        "threshold_basis": {
+          "rule": "p80 of the series' own observations over the 5 years ending at mint",
+          "percentile": 80,
+          "window_years": 5,
+          "window_start": "2021-09-05",
+          "window_end": "2026-09-06",
+          "observations": 1245,
+          "minted_at": "2026-09-06"
+        },
+        "max_stale_days": 10,
+        "state": "not_triggering",
+        "observed": 3.09,
+        "observed_at": "2026-12-08",
+        "stale_days": 2,
+        "contributes": 0,
+        "reason": "3.09 >= 4.904 is false"
+      },
+      {
+        "id": "vix",
+        "label": "CBOE volatility index",
+        "series_id": "VIXCLS",
+        "source": "FRED",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
+        "severity": 2,
+        "op": "gte",
+        "threshold": 22.96,
+        "threshold_basis": {
+          "rule": "p80 of the series' own observations over the 5 years ending at mint",
+          "percentile": 80,
+          "window_years": 5,
+          "window_start": "2021-09-05",
+          "window_end": "2026-09-06",
+          "observations": 1286,
+          "minted_at": "2026-09-06"
+        },
+        "max_stale_days": 7,
+        "state": "not_triggering",
+        "observed": 21.83,
+        "observed_at": "2026-12-08",
+        "stale_days": 2,
+        "contributes": 0,
+        "reason": "21.83 >= 22.96 is false"
+      },
+      {
+        "id": "hy_oas",
+        "label": "US high-yield option-adjusted spread, pct",
+        "series_id": "BAMLH0A0HYM2",
+        "source": "FRED",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2",
+        "severity": 2,
+        "op": "gte",
+        "threshold": 3.388,
+        "threshold_basis": {
+          "rule": "p80 of the series' own observations over the 5 years ending at mint",
+          "percentile": 80,
+          "window_years": 5,
+          "window_start": "2021-09-05",
+          "window_end": "2026-09-06",
+          "observations": 787,
+          "minted_at": "2026-09-06"
+        },
+        "max_stale_days": 7,
+        "state": "triggering",
+        "observed": 3.6,
+        "observed_at": "2026-12-08",
+        "stale_days": 2,
+        "contributes": 2,
+        "reason": "3.6 >= 3.388 is true"
+      },
+      {
+        "id": "usd_broad",
+        "label": "Broad trade-weighted US dollar index",
+        "series_id": "DTWEXBGS",
+        "source": "FRED",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS",
+        "severity": 1,
+        "op": "gte",
+        "threshold": 123.2115,
+        "threshold_basis": {
+          "rule": "p80 of the series' own observations over the 5 years ending at mint",
+          "percentile": 80,
+          "window_years": 5,
+          "window_start": "2021-09-05",
+          "window_end": "2026-09-06",
+          "observations": 1245,
+          "minted_at": "2026-09-06"
+        },
+        "max_stale_days": 14,
+        "state": "triggering",
+        "observed": 124.5892,
+        "observed_at": "2026-12-04",
+        "stale_days": 6,
+        "contributes": 1,
+        "reason": "124.5892 >= 123.2115 is true"
+      }
+    ],
+    "fetch_receipts": [
+      {
+        "id": "brent",
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU",
+        "fetched_at": "2026-12-10T08:30:15Z",
+        "http_status": 200,
+        "bytes": 170790,
+        "sha256": "382aad216be76e478fe62edf376d99a28ec19d6e8078e19e60b05abe1b0ad616",
+        "cached": false
+      },
+      {
+        "id": "wti",
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILWTICO",
+        "fetched_at": "2026-12-10T08:30:15Z",
+        "http_status": 200,
+        "bytes": 176555,
+        "sha256": "b4191286ab75dfbea411f6b4e0b7e418b680a7f8fa57d8f7ca315a592f5d49e9",
+        "cached": false
+      },
+      {
+        "id": "diesel",
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GASDESW",
+        "fetched_at": "2026-12-10T08:30:15Z",
+        "http_status": 200,
+        "bytes": 29061,
+        "sha256": "082aa65902261d5488709f9d9870be1df2c79ba375b39565e4404dc9eb9e29ed",
+        "cached": false
+      },
+      {
+        "id": "natgas",
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DHHNGSP",
+        "fetched_at": "2026-12-10T08:30:15Z",
+        "http_status": 200,
+        "bytes": 116777,
+        "sha256": "7038dd69ea59fe7bd15091d75811f60ae89ca0d7bd6cbd5fd4985937b66e7ba6",
+        "cached": false
+      },
+      {
+        "id": "vix",
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
+        "fetched_at": "2026-12-10T08:30:16Z",
+        "http_status": 200,
+        "bytes": 162258,
+        "sha256": "4fef37135ee933d66d4978e4bdd9bef7d244fa57662db65d1d4e0358872aa4e3",
+        "cached": false
+      },
+      {
+        "id": "hy_oas",
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2",
+        "fetched_at": "2026-12-10T08:30:16Z",
+        "http_status": 200,
+        "bytes": 12686,
+        "sha256": "d8847dad27550c604721bcbb867f9edbee9aee8ffa5b4a48871f89d786b4faaf",
+        "cached": false
+      },
+      {
+        "id": "usd_broad",
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS",
+        "fetched_at": "2026-12-10T08:30:16Z",
+        "http_status": 200,
+        "bytes": 105413,
+        "sha256": "3dbb6af5ae3800784ff4909935db1c6488305fc108d86f0c9cb49f1a87077943",
+        "cached": false
+      }
+    ]
+  },
+  "flashpoints": {
+    "registry": {
+      "version": "clank.flashpoint-registry.v1",
+      "rev": 1,
+      "sha256": "2d0de347e0d3f7a6377969f1e365de21f24dad5a16d392be0f6b7c51ecd24dd8"
+    },
+    "policy": {
+      "open_min_stories": 2,
+      "watch_min_stories": 1,
+      "watch_window_editions": 7
+    },
+    "stories_scanned": 15,
+    "open_conflicts": 0,
+    "watch": 4,
+    "dormant": 9,
+    "entries": [
+      {
+        "id": "hormuz-gulf",
+        "name": "Strait of Hormuz and the Gulf",
+        "lat": 26.57,
+        "lon": 56.25,
+        "opened": "2026-09-06",
+        "note": "US-Iran maritime exchange: tanker strikes, Kharg, IRGC-linked shadow fleet.",
+        "status": "dormant",
+        "evidence_count": 0,
+        "evidence": []
+      },
+      {
+        "id": "lebanon-south",
+        "name": "Southern Lebanon",
+        "lat": 33.27,
+        "lon": 35.2,
+        "opened": "2026-09-06",
+        "note": "Israel-Hezbollah strike exchange across the Litani and the Bekaa.",
+        "status": "watch",
+        "evidence_count": 1,
+        "evidence": [
+          {
+            "edition": "2026-12-10",
+            "story_id": "s-9ef8a54b",
+            "story_title": "Lebanon: Hezbollah protests grow after arms case",
+            "source": "chatgpt/chatgpt-rolling-2116.md",
+            "slot": "2116",
+            "matched": [
+              "Hezbollah",
+              "southern Lebanon"
+            ],
+            "source_url": "https://www.aljazeera.com/news/2026/12/8/hezbollah-urges-nationwide-strike-in-lebanon-over-explosives-case",
+            "source_urls": [
+              "https://www.aljazeera.com/news/2026/12/8/hezbollah-urges-nationwide-strike-in-lebanon-over-explosives-case"
+            ],
+            "observed_at": "2026-12-09T19:16:00Z"
+          }
+        ],
+        "watch_reason": "named by 1 qualifying story/stories today, below the open bar of 2",
+        "last_open_edition": null,
+        "prior_evidence": []
+      },
+      {
+        "id": "ukraine-russia",
+        "name": "Ukraine-Russia front",
+        "lat": 48.5,
+        "lon": 35,
+        "opened": "2026-09-06",
+        "note": "Front line, deep strikes, and the Zaporizhzhia plant.",
+        "status": "watch",
+        "evidence_count": 0,
+        "evidence": [],
+        "watch_reason": "met the open bar on 2026-12-08 and drew no qualifying story today",
+        "last_open_edition": "2026-12-08",
+        "prior_evidence": [
+          {
+            "edition": "2026-12-08",
+            "story_id": "s-b6287dd4",
+            "story_title": "Deep Research Report",
+            "source": "chatgpt/chatgpt-rolling-2120.md",
+            "slot": "2120",
+            "matched": [
+              "Ukraine",
+              "Kyiv"
+            ],
+            "source_url": "https://www.reuters.com/world/middle-east/israels-eisenkot-seeks-expand-support-after-announcing-new-government-2026-12-07/",
+            "source_urls": [
+              "https://www.reuters.com/world/middle-east/israels-eisenkot-seeks-expand-support-after-announcing-new-government-2026-12-07/",
+              "https://www.reuters.com/world/middle-east/israels-eisenkot-seeks-expand-support-after-announcing-new-government-2026-12-07/",
+              "https://www.timesofisrael.com/with-hours-to-spare-eisenkot-announces-he-has-formed-a-government-paving-the-way-to-oust-netanyahu/",
+              "https://www.timesofisrael.com/with-hours-to-spare-eisenkot-announces-he-has-formed-a-government-paving-the-way-to-oust-netanyahu/",
+              "https://www.timesofisrael.com/with-hours-to-spare-eisenkot-announces-he-has-formed-a-government-paving-the-way-to-oust-netanyahu/",
+              "https://www.timesofisrael.com/with-hours-to-spare-eisenkot-announces-he-has-formed-a-government-paving-the-way-to-oust-netanyahu/",
+              "https://www.timesofisrael.com/with-hours-to-spare-eisenkot-announces-he-has-formed-a-government-paving-the-way-to-oust-netanyahu/",
+              "https://www.gov.uk/government/speeches/pm-speech-at-the-international-crimea-platform-7-december-2026",
+              "https://www.gov.uk/government/speeches/pm-speech-at-the-international-crimea-platform-7-december-2026",
+              "https://www.gov.uk/government/speeches/pm-speech-at-the-international-crimea-platform-7-december-2026",
+              "https://www.euronews.com/2026/12/07/uk-to-provide-ukraine-with-significant-new-package-of-storm-shadow-missiles",
+              "https://www.euronews.com/2026/12/07/uk-to-provide-ukraine-with-significant-new-package-of-storm-shadow-missiles",
+              "https://www.euronews.com/2026/12/07/uk-to-provide-ukraine-with-significant-new-package-of-storm-shadow-missiles",
+              "https://www.euronews.com/2026/12/07/uk-to-provide-ukraine-with-significant-new-package-of-storm-shadow-missiles",
+              "https://www.reuters.com/business/finance/german-coalition-agrees-scale-back-early-retirement-option-sources-say-2026-12-01/",
+              "https://apnews.com/article/mexico-us-avocados-suspended-michoacan-cartels-sheinbaum-trump-689d89d4934a405882785205cc0f8c22",
+              "https://apnews.com/article/mexico-us-avocados-suspended-michoacan-cartels-sheinbaum-trump-689d89d4934a405882785205cc0f8c22",
+              "https://apnews.com/article/mexico-us-avocados-suspended-michoacan-cartels-sheinbaum-trump-689d89d4934a405882785205cc0f8c22",
+              "https://apnews.com/article/mexico-us-avocados-suspended-michoacan-cartels-sheinbaum-trump-689d89d4934a405882785205cc0f8c22",
+              "https://apnews.com/article/mexico-us-avocados-suspended-michoacan-cartels-sheinbaum-trump-689d89d4934a405882785205cc0f8c22",
+              "https://apnews.com/article/mexico-us-avocados-suspended-michoacan-cartels-sheinbaum-trump-689d89d4934a405882785205cc0f8c22",
+              "https://apnews.com/article/mexico-us-avocados-suspended-michoacan-cartels-sheinbaum-trump-689d89d4934a405882785205cc0f8c22",
+              "https://apnews.com/article/mexico-us-avocados-suspended-michoacan-cartels-sheinbaum-trump-689d89d4934a405882785205cc0f8c22",
+              "https://apnews.com/article/mexico-us-avocados-suspended-michoacan-cartels-sheinbaum-trump-689d89d4934a405882785205cc0f8c22",
+              "https://www.reuters.com/world/vance-us-not-major-combat-operations-with-iran-after-downed-jet-near-hormuz-2026-12-07/",
+              "https://www.reuters.com/world/vance-us-not-major-combat-operations-with-iran-after-downed-jet-near-hormuz-2026-12-07/",
+              "https://www.reuters.com/world/vance-us-not-major-combat-operations-with-iran-after-downed-jet-near-hormuz-2026-12-07/",
+              "https://arab.news/zekn3",
+              "https://arab.news/zekn3",
+              "https://arab.news/zekn3",
+              "https://www.arabnews.com/world/pakistanis-hold-candlelight-vigil-for-australian-and-2-south-africans-killed-in-mining-camp-attack-3015576",
+              "https://www.arabnews.com/world/pakistanis-hold-candlelight-vigil-for-australian-and-2-south-africans-killed-in-mining-camp-attack-3015576",
+              "https://www.arabnews.com/world/pakistanis-hold-candlelight-vigil-for-australian-and-2-south-africans-killed-in-mining-camp-attack-3015576",
+              "https://www.arabnews.com/world/pakistanis-hold-candlelight-vigil-for-australian-and-2-south-africans-killed-in-mining-camp-attack-3015576",
+              "https://www.arabnews.com/world/pakistanis-hold-candlelight-vigil-for-australian-and-2-south-africans-killed-in-mining-camp-attack-3015576",
+              "https://www.arabnews.com/world/pakistanis-hold-candlelight-vigil-for-australian-and-2-south-africans-killed-in-mining-camp-attack-3015576",
+              "https://www.arabnews.com/world/pakistanis-hold-candlelight-vigil-for-australian-and-2-south-africans-killed-in-mining-camp-attack-3015576",
+              "https://www.arabnews.com/world/pakistanis-hold-candlelight-vigil-for-australian-and-2-south-africans-killed-in-mining-camp-attack-3015576"
+            ],
+            "observed_at": "2026-12-07T19:20:00Z"
+          },
+          {
+            "edition": "2026-12-08",
+            "story_id": "s-d103c0b2",
+            "story_title": "US government plane lands unexpectedly in Moscow",
+            "source": "chatgpt/chatgpt-rolling-0919.md",
+            "slot": "0919",
+            "matched": [
+              "Ukraine",
+              "Kyiv"
+            ],
+            "source_url": "https://www.reuters.com/business/aerospace-defense/us-government-plane-lands-moscow-second-time-three-days-data-shows-2026-12-08/",
+            "source_urls": [
+              "https://www.reuters.com/business/aerospace-defense/us-government-plane-lands-moscow-second-time-three-days-data-shows-2026-12-08/",
+              "https://www.reuters.com/business/aerospace-defense/us-government-plane-lands-moscow-second-time-three-days-data-shows-2026-12-08/",
+              "https://www.reuters.com/business/aerospace-defense/us-government-plane-lands-moscow-second-time-three-days-data-shows-2026-12-08/",
+              "https://www.reuters.com/business/aerospace-defense/us-government-plane-lands-moscow-second-time-three-days-data-shows-2026-12-08/",
+              "https://www.reuters.com/business/aerospace-defense/us-registered-government-plane-lands-moscow-without-announced-visit-flight-data-2026-12-06/",
+              "https://www.reuters.com/business/aerospace-defense/us-registered-government-plane-lands-moscow-without-announced-visit-flight-data-2026-12-06/",
+              "https://www.reuters.com/business/aerospace-defense/us-registered-government-plane-lands-moscow-without-announced-visit-flight-data-2026-12-06/",
+              "https://kyivindependent.com/us-government-plane-lands-in-moscow-with-no-visit-publicly-announced-flight-tracking-data-shows/",
+              "https://kyivindependent.com/us-government-plane-lands-in-moscow-with-no-visit-publicly-announced-flight-tracking-data-shows/"
+            ],
+            "observed_at": "2026-12-08T07:19:00Z"
+          }
+        ]
+      },
+      {
+        "id": "gaza",
+        "name": "Gaza",
+        "lat": 31.5,
+        "lon": 34.45,
+        "opened": "2026-09-06",
+        "note": "Gaza strip operations and displacement.",
+        "status": "dormant",
+        "evidence_count": 0,
+        "evidence": []
+      },
+      {
+        "id": "yemen-red-sea",
+        "name": "Yemen and the Red Sea",
+        "lat": 15.35,
+        "lon": 42.9,
+        "opened": "2026-09-06",
+        "note": "Houthi shipping interdiction and the Bab el-Mandeb approach.",
+        "status": "dormant",
+        "evidence_count": 0,
+        "evidence": []
+      },
+      {
+        "id": "venezuela-caribbean",
+        "name": "Venezuela and the Caribbean",
+        "lat": 10.5,
+        "lon": -66.9,
+        "opened": "2026-09-06",
+        "note": "US maritime interdiction campaign in the southern Caribbean.",
+        "status": "dormant",
+        "evidence_count": 0,
+        "evidence": []
+      },
+      {
+        "id": "taiwan-strait",
+        "name": "Taiwan Strait",
+        "lat": 24,
+        "lon": 119.5,
+        "opened": "2026-09-06",
+        "note": "Cross-strait military and blockade risk.",
+        "status": "dormant",
+        "evidence_count": 0,
+        "evidence": []
+      },
+      {
+        "id": "south-china-sea",
+        "name": "South China Sea",
+        "lat": 15,
+        "lon": 115,
+        "opened": "2026-09-06",
+        "note": "Reef and shoal confrontations on the Philippine claim lines.",
+        "status": "dormant",
+        "evidence_count": 0,
+        "evidence": []
+      },
+      {
+        "id": "korea-peninsula",
+        "name": "Korean peninsula",
+        "lat": 38,
+        "lon": 127,
+        "opened": "2026-09-06",
+        "note": "DPRK launches and the inter-Korean line.",
+        "status": "watch",
+        "evidence_count": 1,
+        "evidence": [
+          {
+            "edition": "2026-12-10",
+            "story_id": "s-2242b771",
+            "story_title": "North Korea fires missiles after China visit",
+            "source": "chatgpt/chatgpt-rolling-0917.md",
+            "slot": "0917",
+            "matched": [
+              "North Korea",
+              "Pyongyang"
+            ],
+            "source_url": "https://www.forth.news/threads/ChsfTFpe77hXvNL91eXYE",
+            "source_urls": [
+              "https://www.forth.news/threads/ChsfTFpe77hXvNL91eXYE",
+              "https://www.forth.news/threads/ChsfTFpe77hXvNL91eXYE",
+              "https://www.aljazeera.com/news/2026/12/9/north-korea-fires-possible-ballistic-missile-into-the-sea",
+              "https://www.aljazeera.com/news/2026/12/9/north-korea-fires-possible-ballistic-missile-into-the-sea",
+              "https://www.aljazeera.com/news/2026/12/9/north-korea-fires-possible-ballistic-missile-into-the-sea",
+              "https://www.aljazeera.com/news/2026/12/9/north-korea-fires-possible-ballistic-missile-into-the-sea",
+              "https://www.aljazeera.com/news/2026/12/9/north-korea-fires-possible-ballistic-missile-into-the-sea"
+            ],
+            "observed_at": "2026-12-10T07:17:00Z"
+          }
+        ],
+        "watch_reason": "named by 1 qualifying story/stories today, below the open bar of 2",
+        "last_open_edition": null,
+        "prior_evidence": []
+      },
+      {
+        "id": "sahel",
+        "name": "The Sahel",
+        "lat": 14,
+        "lon": 0,
+        "opened": "2026-09-06",
+        "note": "Junta belt insurgency across Mali, Burkina Faso and Niger.",
+        "status": "dormant",
+        "evidence_count": 0,
+        "evidence": []
+      },
+      {
+        "id": "sudan",
+        "name": "Sudan",
+        "lat": 15.5,
+        "lon": 32.5,
+        "opened": "2026-09-06",
+        "note": "SAF-RSF civil war and the Darfur famine belt.",
+        "status": "dormant",
+        "evidence_count": 0,
+        "evidence": []
+      },
+      {
+        "id": "kashmir",
+        "name": "Kashmir line of control",
+        "lat": 34,
+        "lon": 74.8,
+        "opened": "2026-09-06",
+        "note": "India-Pakistan exchanges across the line of control.",
+        "status": "watch",
+        "evidence_count": 1,
+        "evidence": [
+          {
+            "edition": "2026-12-10",
+            "story_id": "s-ea56640f",
+            "story_title": "Afghanistan–Pakistan border strikes escalate",
+            "source": "chatgpt/chatgpt-rolling-2116.md",
+            "slot": "2116",
+            "matched": [
+              "Islamabad"
+            ],
+            "source_url": "https://www.reuters.com/world/asia-pacific/afghanistan-says-it-struck-targets-pakistans-balochistan-retaliation-airstrikes-2026-12-08/",
+            "source_urls": [
+              "https://www.reuters.com/world/asia-pacific/afghanistan-says-it-struck-targets-pakistans-balochistan-retaliation-airstrikes-2026-12-08/",
+              "https://www.reuters.com/world/asia-pacific/afghanistan-says-it-struck-targets-pakistans-balochistan-retaliation-airstrikes-2026-12-08/",
+              "https://www.reuters.com/world/asia-pacific/afghanistan-says-it-struck-targets-pakistans-balochistan-retaliation-airstrikes-2026-12-08/",
+              "https://www.reuters.com/world/asia-pacific/afghanistan-says-it-struck-targets-pakistans-balochistan-retaliation-airstrikes-2026-12-08/",
+              "https://www.reuters.com/world/asia-pacific/afghanistan-says-it-struck-targets-pakistans-balochistan-retaliation-airstrikes-2026-12-08/",
+              "https://www.reuters.com/world/asia-pacific/afghanistan-says-it-struck-targets-pakistans-balochistan-retaliation-airstrikes-2026-12-08/",
+              "https://www.aljazeera.com/news/2026/12/8/pakistani-air-strike-kills-three-afghan-soldiers-in-nimroz-official-says"
+            ],
+            "observed_at": "2026-12-09T19:16:00Z"
+          }
+        ],
+        "watch_reason": "named by 1 qualifying story/stories today, below the open bar of 2",
+        "last_open_edition": null,
+        "prior_evidence": []
+      },
+      {
+        "id": "myanmar",
+        "name": "Myanmar",
+        "lat": 21.9,
+        "lon": 96.1,
+        "opened": "2026-09-06",
+        "note": "Post-coup civil war and the Rakhine corridor.",
+        "status": "dormant",
+        "evidence_count": 0,
+        "evidence": []
+      }
+    ]
+  },
+  "delta": {
+    "word": "easing",
+    "current": 0.6154,
+    "previous": 0.7692,
+    "previous_edition": "2026-12-09",
+    "change": -0.1538
+  },
+  "review": {
+    "not_measured": [
+      "This index measures conflict-linked market and energy stress, not conflict. Every proxy is a price, a spread or a volatility index; a war that moves no market moves this number not at all.",
+      "Flashpoint matching is deterministic keyword matching over story prose, not entity resolution. Each counted entry lists the terms that fired and the story they fired on so a wrong match is arguable."
+    ],
+    "dropped_sources": [
+      "stooq: the q/l/ CSV endpoint returned HTTP 404 on 2026-09-06 and is not a live keyless option, so no stooq term is in the registry."
+    ],
+    "superseded_specs": [
+      "SYSTEMS.md 2.7 (v1) needs a per-claim house probability and content/forecasts/<id>.json; DESIGN-v3-binary deletes the house probability and the forecasts have never existed.",
+      "DESIGN-v2-hardened 8 needs content/log/<date>/<agent>.jsonl and score-forecasts.mjs, and FINDINGS.md:106 records it as mathematically undefined at genesis."
+    ]
+  }
+}
