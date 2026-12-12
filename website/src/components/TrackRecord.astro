@@ -14,7 +14,7 @@ const items = Astro.props.items.map(r => ['hit', 'miss'].includes(r.outcome) ? {
 const settled = (record?.hit ?? 0) + (record?.miss ?? 0);
 // Open calls already sit in the Forecast Ledger above; this block is the record:
 // only what settled (or was cancelled) at this bell.
-const isSettled = (r: TrackItem | Legacy) => ['hit', 'miss', 'cancelled'].includes('state' in r ? r.state : r.outcome);
+const isSettled = (r: TrackItem | Legacy) => ['hit', 'miss', 'cancelled', 'quarantined'].includes('state' in r ? r.state : r.outcome);
 const rows = items.filter(isSettled);
 // The Forecast Ledger's row pattern: state | call (+ Ledger's note) | prior.
 const stateOf = (r: TrackItem | Legacy) => ('state' in r ? r.state : r.outcome);
@@ -23,6 +23,7 @@ const label = (r: TrackItem | Legacy) => {
   if (state === 'hit') return 'Settled · hit';
   if (state === 'miss') return 'Settled · miss';
   if (state === 'cancelled') return 'Cancelled';
+  if (state === 'quarantined') return 'Held · records disagree';
   if (state === 'due') return 'Due · checking';
   if (state === 'pending') return 'Not yet due';
   return 'Open';
@@ -49,6 +50,7 @@ const label = (r: TrackItem | Legacy) => {
           <div class="tr-qcol" role="cell">
             <span class="tr-q">{r.call}</span>
             {'note' in r && r.note && <span class="tr-note">Ledger{r.noted ? `, ${r.noted}` : ''}: {r.note}</span>}
+            {'quarantine' in r && r.quarantine && <span class="tr-note">Not scored: {r.quarantine}.</span>}
           </div>
           <span class="tr-p" role="cell">{r.prior_p.toFixed(2)}</span>
         </div>

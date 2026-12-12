@@ -148,7 +148,7 @@ const pastNow = Math.round(wd.escalation_index * totalSeverity);
       keeps the probability printed with the call and scores the call on it,
       even if a later story argues a different number. A call stays on the
       ledger from edition to edition until Ledger, the settlement clerk,
-      settles it. Every call is in one of five states:
+      settles it. Every call is in one of six states:
     </p>
     <dl class="faq">
       <dt>Not yet due</dt>
@@ -159,12 +159,14 @@ const pastNow = Math.round(wd.escalation_index * totalSeverity);
       <dd>Settled against a record Ledger can name, which is quoted in the note. A hit means the call came true: a YES call whose event happened, or a NO call whose event did not.</dd>
       <dt>Cancelled</dt>
       <dd>The event can no longer happen as worded, or the call was withdrawn. The reason is given. A cancelled call is scored neither way.</dd>
+      <dt>Held</dt>
+      <dd>Settled, but the records disagree on whether the event happened. The ledger does not guess: the call is scored neither way until Ledger files a correction that states the answer, and the correction prints on the Tape.</dd>
     </dl>
 
     <h2 class="explain-h2" id="track-record">Track record</h2>
     <p>
       As of the {asOf} edition, the archive holds {r.settled} settled
-      calls: {r.hit} hits and {r.miss} misses{r.cancelled > 0 ? `, plus ${r.cancelled} cancelled` : ''}.
+      calls: {r.hit} hits and {r.miss} misses{r.cancelled > 0 ? `, plus ${r.cancelled} cancelled` : ''}{r.quarantined > 0 ? `, and ${r.quarantined} held out of the score because its records disagree on what happened` : ''}.
       Another {r.pending + r.due} are open: {r.pending} not yet due and {r.due} due and
       awaiting verification.
     </p>

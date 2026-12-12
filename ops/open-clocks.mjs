@@ -15,7 +15,7 @@
 //
 // Pure: callers read the archive (ops/ledger-archive.mjs) and pass it in.
 
-import { forecastEvent, orientedProbability, directionalOutcome, eventHappened, wordingKey } from './forecast-events.mjs';
+import { forecastEvent, orientedProbability, directionalOutcome, observedAnswer, wordingKey } from './forecast-events.mjs';
 import { CALL_STATES, TERMINAL, callDeadline, callState, hasNote, mustSettle, NOTE_MIN_WORDS, SETTLE_GRACE_DAYS, shortDay } from './ledger-states.mjs';
 
 // Calls published before this date predate the carry-forward contract. Their
@@ -56,9 +56,22 @@ const pool = (article, negated) => ({
  * the deadline its wording states, the opening article's owner and headline,
  * the forecaster's own band and dissent when that article filed them, and
  * Ledger's latest row note with its date.
+ *
+ * A settled entry keeps two things apart: `event_outcome`, whether the event
+ * happened (with `observed_from`: the row's own record, a correction, or read
+ * off a pre-contract hit/miss row), and `outcome`, whether the call was right,
+ * derived from the first publication's probability. Where the records
+ * disagree on what happened the entry is `quarantined` with the reason and
+ * scored neither way; nothing is guessed. A Ledger correction
+ * (`corrections[].settlement`, filed in ledger.corrections) states the answer
+ * and supersedes the earlier record from its own edition on.
+ *
+ * Editions may also carry `calls`: the `{question, call}` directions their
+ * Tape printed, which is the only record of the direction a pre-contract
+ * hit/miss row was settled against.
  */
 export function ledgerHistory(editions, { epoch = LEDGER_EPOCH } = {}) {
-  const calls = new Map(), sources = new Map(), aliases = new Map();
+  const calls = new Map(), sources = new Map(), aliases = new Map(), printed = new Map();
   const ordered = [...(editions ?? [])].filter((e) => isStr(e?.date)).sort(byDate);
   const links = new Map(ordered.flatMap(e => e.settlements?.event_links ?? []).map(link => [callKey(link.call), link]));
   const identity = (call, date, metadata = {}) => {
@@ -98,20 +111,53 @@ export function ledgerHistory(editions, { epoch = LEDGER_EPOCH } = {}) {
       const entry = calls.get(key);
       if (event.deadline && entry.deadline && event.deadline !== entry.deadline) throw new Error('A forecast event cannot change its deadline; publish a distinct event id');
       entry.aliases = [...new Set([...(entry.aliases ?? []), callKey(row.call), callKey(event.call)])];
-      if (entry.outcome !== 'open') continue;
+      if (entry.outcome !== 'open') {
+        // A second record of a settled event that says otherwise is a conflict, not a revision.
+        if ((row.outcome === 'hit' || row.outcome === 'miss') && entry.observed_from !== 'correction') {
+          const again = observedAnswer(row, printed.get(callKey(row.call)));
+          const said = again.event_outcome === undefined ? undefined : event.negated ? !again.event_outcome : again.event_outcome;
+          if (said !== undefined && entry.event_outcome !== undefined && said !== entry.event_outcome) quarantine(entry, `the ${entry.settled_on} and ${edition.date} settlement records disagree on whether the event happened`);
+        }
+        continue;
+      }
       if (isStr(row.note)) Object.assign(entry, { note: row.note.trim(), noted_on: edition.date });
-      if (TERMINAL.has(row.outcome)) {
-        const observed = eventHappened(row);
-        const event_outcome = event.negated ? !observed : observed;
-        // Complementing 50% preserves the number but reverses its YES direction.
-        // Score in the first publication's wording; keep canonical inputs for Brier.
-        const first = entry.first_publication;
-        const publishedOutcome = first.negated ? !event_outcome : event_outcome;
-        Object.assign(entry, { outcome: row.outcome === 'cancelled' ? 'cancelled' : directionalOutcome(first.p, publishedOutcome), event_outcome, settled_on: edition.date });
+      if (row.outcome === 'cancelled') Object.assign(entry, { outcome: 'cancelled', settled_on: edition.date });
+      else if (TERMINAL.has(row.outcome)) {
+        entry.settled_on = edition.date;
+        const seen = observedAnswer(row, printed.get(callKey(row.call)));
+        if (seen.conflict) quarantine(entry, seen.conflict);
+        else answer(entry, event.negated ? !seen.event_outcome : seen.event_outcome, seen.observed_from);
       }
     }
+    for (const correction of Array.isArray(edition.corrections) ? edition.corrections : []) {
+      const settlement = correction?.settlement;
+      if (!isCallLabel(settlement?.call) || typeof settlement.event_outcome !== 'boolean') continue;
+      const entry = [...calls.values()].find((candidate) => matchesEvent(candidate, settlement));
+      if (!entry || entry.outcome === 'open' || entry.outcome === 'cancelled') continue;
+      const was = entry.event_outcome;
+      const negated = aliases.get(callKey(settlement.call))?.negated ?? false;
+      answer(entry, negated ? !settlement.event_outcome : settlement.event_outcome, 'correction');
+      entry.correction = { on: edition.date, ...(typeof was === 'boolean' ? { was } : {}) };
+    }
+    for (const row of Array.isArray(edition.calls) ? edition.calls : [])
+      if (isStr(row?.question) && (row.call === 'YES' || row.call === 'NO')) printed.set(callKey(row.question), row.call);
   }
   return [...calls.values()];
+}
+
+// Complementing 50% preserves the number but reverses its YES direction, so
+// the call is scored in the first publication's wording; event_outcome stays
+// canonical for Brier.
+function answer(entry, event_outcome, observed_from) {
+  const first = entry.first_publication;
+  delete entry.quarantine;
+  Object.assign(entry, { outcome: directionalOutcome(first.p, first.negated ? !event_outcome : event_outcome), event_outcome, observed_from });
+}
+
+function quarantine(entry, reason) {
+  delete entry.event_outcome;
+  delete entry.observed_from;
+  Object.assign(entry, { outcome: 'quarantined', quarantine: reason });
 }
 
 /**

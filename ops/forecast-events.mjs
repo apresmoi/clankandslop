@@ -36,4 +36,31 @@ export function forecastEvent(call, opened, metadata = {}) {
 
 export const orientedProbability = (p, negated) => negated ? Math.round((1 - p) * 1e12) / 1e12 : p;
 export const directionalOutcome = (p, eventOutcome) => (p >= 0.5) === eventOutcome ? 'hit' : 'miss';
+// The legacy reading of a bare hit/miss row: it assumes the paper's direction
+// was the probability's. Row-level displays of what an edition printed use it;
+// the ledger fold uses observedAnswer, which refuses to assume.
 export const eventHappened = (entry) => typeof entry.event_outcome === 'boolean' ? entry.event_outcome : (entry.prior_p >= 0.5) === (entry.outcome === 'hit');
+
+const pct = (p) => `${Math.round(p * 100)}%`;
+
+/**
+ * What a settlement row says happened, kept apart from whether the call was
+ * right. `published` is the direction ('YES'|'NO') the paper last printed
+ * beside the call, when a page recorded one.
+ *
+ * An explicit `event_outcome` is the record. A row from before that field
+ * carries only hit/miss, which is relative to a direction the row never
+ * names. The answer is read off it only when the printed direction and the
+ * probability agree; when they disagree the same row means opposite things
+ * (the GLM licence call printed YES at 48% and was settled NO in words, so
+ * "miss" read against 48% said YES). Then there is no answer to score, only a
+ * conflict: `{conflict}`, and the call is quarantined until a correction
+ * states what happened. Returns `{event_outcome, observed_from}` otherwise.
+ */
+export function observedAnswer(row, published) {
+  if (typeof row?.event_outcome === 'boolean') return { event_outcome: row.event_outcome, observed_from: 'record' };
+  const leaning = row.prior_p >= 0.5 ? 'YES' : 'NO';
+  if ((published === 'YES' || published === 'NO') && published !== leaning)
+    return { conflict: `the page printed the call ${published} at ${pct(row.prior_p)}, which leans ${leaning}, and the "${row.outcome}" row does not say whether the event happened` };
+  return { event_outcome: (leaning === 'YES') === (row.outcome === 'hit'), observed_from: 'inferred' };
+}

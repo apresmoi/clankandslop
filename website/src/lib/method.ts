@@ -3,7 +3,7 @@ import { ledgerHistory, ledgerSnapshot } from '../../../ops/open-clocks.mjs';
 import { eventHappened } from '../../../ops/forecast-events.mjs';
 import { ledgerArchive, forecastSnapshot, type LedgerEdition } from './track-record.ts';
 
-interface Entry { call: string; prior_p: number; outcome: 'hit' | 'miss' | 'open' | 'cancelled'; opened: string; deadline?: string | null }
+interface Entry { call: string; prior_p: number; outcome: 'hit' | 'miss' | 'open' | 'cancelled' | 'quarantined'; event_outcome?: boolean; opened: string; deadline?: string | null }
 
 export interface CalibrationBin {
   /** "0.5–0.6": the confidence the paper put on its own call. */
@@ -23,6 +23,8 @@ export interface MethodRecord {
   hit: number;
   miss: number;
   cancelled: number;
+  /** Settled calls whose records disagree on what happened: scored neither way until corrected. */
+  quarantined: number;
   /** Mean (p − outcome)² over settled calls; 0 is perfect, lower is better. */
   brier: number | null;
   /** The coin flip: p = 0.5 on every call scores 0.25 whatever happens. */
@@ -48,10 +50,11 @@ export function methodRecordFrom(editions: LedgerEdition[], date: string, snapsh
   const upTo = editions.filter((e) => e.date <= date);
   // Every call ever settled, the Track Record's "record to date".
   const all = ledgerHistory(upTo, { epoch: '0000-00-00' }) as Entry[];
-  const settled = all.filter((c): c is Entry & { outcome: 'hit' | 'miss' } => c.outcome === 'hit' || c.outcome === 'miss');
+  const settled = all.filter((c): c is Entry & { outcome: 'hit' | 'miss'; event_outcome: boolean } => c.outcome === 'hit' || c.outcome === 'miss');
 
   const n = settled.length;
-  const ys = settled.map((c) => (happened(c) ? 1 : 0));
+  // The fold's observed answer, never re-inferred from hit/miss here.
+  const ys = settled.map((c) => (c.event_outcome ? 1 : 0));
   const brier = n ? settled.reduce((sum, c, i) => sum + (c.prior_p - ys[i]) ** 2, 0) / n : null;
   const base = n ? ys.reduce((a: number, b) => a + b, 0) / n : null;
 
@@ -74,6 +77,7 @@ export function methodRecordFrom(editions: LedgerEdition[], date: string, snapsh
     hit: settled.filter((c) => c.outcome === 'hit').length,
     miss: settled.filter((c) => c.outcome === 'miss').length,
     cancelled: all.filter((c) => c.outcome === 'cancelled').length,
+    quarantined: all.filter((c) => c.outcome === 'quarantined').length,
     brier: brier === null ? null : round(brier),
     coin_brier: 0.25,
     base_rate: base === null ? null : round(base),
