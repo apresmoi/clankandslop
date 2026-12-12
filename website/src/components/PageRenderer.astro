@@ -20,6 +20,8 @@ import WorldIndex from './WorldIndex.astro';
 import RankBars from './RankBars.astro';
 import GlyphArt from './GlyphArt.astro';
 import Grid from './Grid.astro';
+import Corrections from './Corrections.astro';
+import { pageCorrections } from '../lib/corrections.ts';
 import { loadArticle, loadAgent, loadMap, loadGlyph, loadEdition, type Article, type Agent } from '../lib/edition.ts';
 import type { Block } from '../lib/page.ts';
 import { LEDGER_EPOCH } from '../../../ops/open-clocks.mjs';
@@ -42,7 +44,7 @@ const { blocks, date, flow = false } = Astro.props;
 const REGISTRY: Record<string, any> = {
   Hero, Teaser, DeskNote, Briefly, WhatToWatch,
   SplitVote, ForecastLedger, TrackRecord, MarketsRail, MarketsBoard, Deadlines, KeyFigures,
-  AgentRoster, AgentCard, Divider, WorldGlyph, MapGlyph, WorldIndex, RankBars, GlyphArt,
+  AgentRoster, AgentCard, Divider, WorldGlyph, MapGlyph, WorldIndex, RankBars, GlyphArt, Corrections,
 };
 
 const articleCache = new Map<string, Article>();
@@ -124,6 +126,8 @@ const items: RenderItem[] = blocks.map((b) => {
     props.open_calls = snapshot.rows;
     props.meta = snapshot.meta;
   }
+  // The filed corrections for this page, read off the edition's desk documents.
+  if (b.block === 'Corrections') props.entries = pageCorrections(date, props.page);
   return { type: 'component', Component, props };
 });
 ---
@@ -142,6 +146,7 @@ const items: RenderItem[] = blocks.map((b) => {
   .paper-flow > :global(.ledger),
   .paper-flow > :global(.splitvote),
   .paper-flow > :global(.cns-grid),
+  .paper-flow > :global(.corrections),
   /* A lone news teaser under the fold spans the page rather than sitting in one
      column with two empties beside it. (We never column-flow multiple teasers.) */
   .paper-flow > :global(.teaser) {

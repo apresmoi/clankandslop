@@ -3,29 +3,15 @@
 // Published editions come from the content volume in a container and from
 // content/ in a checkout; publicContentRoot refuses a volume the host has not
 // landed rather than letting the ledger come back silently empty.
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { publicContentRoot } from '../agentic-org/scripts/public-content.mjs';
 import { NOTE_MIN_WORDS, SETTLE_GRACE_DAYS, carriedCalls, dueCallFindings, ledgerHistory, missingLedgerRows, matchesEvent } from './open-clocks.mjs';
 import { callState } from './ledger-states.mjs';
+import { readLedgerArchive } from './ledger-inputs.mjs';
 
-const readJson = (file) => JSON.parse(readFileSync(file, 'utf8'));
-const DATE = /^\d{4}-\d{2}-\d{2}$/u;
-
-/** `[{date, settlements, articles}]` for every published edition before `before` (all, if omitted). */
-export function archiveLedger(contentRoot = publicContentRoot(), { before } = {}) {
-  const dir = resolve(contentRoot, 'editions');
-  if (!existsSync(dir)) return [];
-  const out = [];
-  for (const date of readdirSync(dir).filter((name) => DATE.test(name)).sort()) {
-    if (before !== undefined && date >= before) continue;
-    const settlementsFile = resolve(dir, date, 'desk', 'ledger.settlements.json');
-    const articlesDir = resolve(dir, date, 'articles');
-    const articles = existsSync(articlesDir) ? readdirSync(articlesDir).filter((f) => f.endsWith('.json')).sort().map((f) => readJson(resolve(articlesDir, f))) : [];
-    out.push({ date, settlements: existsSync(settlementsFile) ? readJson(settlementsFile) : { resolved_last_edition: [] }, articles });
-  }
-  return out;
-}
+/** `[{date, settlements, articles, calls, corrections}]` for every published edition before `before` (all, if omitted). */
+export const archiveLedger = (contentRoot = publicContentRoot(), options = {}) => readLedgerArchive(contentRoot, options);
 
 /**
  * Refuses a `ledger.settlements` filing that drops a call still open from an
@@ -57,4 +43,28 @@ export function openDueCalls(edition, document, contentRoot = publicContentRoot(
   const history = ledgerHistory(archiveLedger(contentRoot, { before: edition }));
   const rows = Array.isArray(document?.resolved_last_edition) ? document.resolved_last_edition : [];
   return carriedCalls(history, edition).filter((entry) => callState(entry, edition) === 'due' && (rows.find(row => matchesEvent(entry, row))?.outcome ?? 'open') === 'open').map(({ call, deadline }) => ({ call, deadline: deadline ?? null }));
+}
+
+/**
+ * Refuses a corrections document whose entries point at nothing: an edition
+ * that was never published, an article that edition did not carry, or a
+ * settlement correction naming a call the ledger never settled. Shape and
+ * routing are the desk contract's (ops/corrections.mjs); this is the part only
+ * the published archive can answer.
+ */
+export function assertCorrectionTargets(edition, document, contentRoot = publicContentRoot()) {
+  const editions = resolve(contentRoot, 'editions');
+  const history = ledgerHistory(archiveLedger(contentRoot, { before: edition }), { epoch: '0000-00-00' });
+  const out = [];
+  for (const [i, entry] of (document?.corrections ?? []).entries()) {
+    const record = entry?.record ?? {};
+    if (!existsSync(resolve(editions, String(record.edition), 'pages'))) { out.push(`corrections[${i}].record.edition ${record.edition} is not a published edition`); continue; }
+    if (entry.page === 'article' && !existsSync(resolve(editions, record.edition, 'articles', `${record.article}.json`))) out.push(`corrections[${i}].record.article "${record.article}" is not an article of ${record.edition}`);
+    if (entry.settlement !== undefined) {
+      const settled = history.find((candidate) => matchesEvent(candidate, entry.settlement));
+      if (!settled || settled.outcome === 'open' || settled.outcome === 'cancelled') out.push(`corrections[${i}].settlement.call names no settled call on the ledger; copy the call's published wording from the settlement row it corrects`);
+      else if (settled.settled_on !== record.edition) out.push(`corrections[${i}].record.edition must be ${settled.settled_on}, the edition that settled that call`);
+    }
+  }
+  if (out.length) throw new Error(`corrections refused, nothing was recorded: ${out.join('; ')}`);
 }

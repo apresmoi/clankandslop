@@ -153,8 +153,8 @@ credential denial is not evidence that a declared tool is unavailable.
 | Klaxon | `qualify_signal` |
 | Six reporters | `file_article`, `record_dissent`, `record_freshness_check`; separate `validation` server: `validate_article` |
 | Brass | `record_assignment`, `amend_assignment`; `record_freshness_check` (outcome `unavailable` only) |
-| Spike | `review_article` |
-| Ledger | `file_desk` |
+| Spike | `review_article`; `file_desk` for `spike.corrections` |
+| Ledger | `file_desk`, `ledger.corrections` included |
 | Caslon | `file_desk`, `compose_edition`; `art`: catalogue, baking, inspection, `lay_pages` |
 | Pressman | `stage_release`; separate `visual` server: `prepare_release` with bounded job-status polling |
 

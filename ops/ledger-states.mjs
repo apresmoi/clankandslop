@@ -1,4 +1,4 @@
-// Where a published call stands, in one of five states.
+// Where a published call stands, in one of six states.
 //
 // On 6 October the tape still printed three calls as plain "open" whose
 // windows had closed on 4, 5 and 6 October: the week of US-Iran talks, Alito
@@ -13,6 +13,8 @@
 //              what was checked and why it is still unresolved
 //   hit/miss   settled, from a record Ledger can name
 //   cancelled  withdrawn, with the reason in the row's note
+//   quarantined settled, but the records disagree on whether the event
+//              happened; scored neither way until Ledger files a correction
 //
 // The deadline is read off the call's own published wording, the only place
 // the paper ever stated it. Pure: no I/O.
@@ -26,10 +28,11 @@ export const CALL_STATES = Object.freeze({
   hit: 'settled hit',
   miss: 'settled miss',
   cancelled: 'cancelled',
+  quarantined: 'held, records disagree',
 });
 
 /** Outcomes that take a call off the open ledger. */
-export const TERMINAL = new Set(['hit', 'miss', 'cancelled']);
+export const TERMINAL = new Set(['hit', 'miss', 'cancelled', 'quarantined']);
 
 /**
  * How long a due call may stay `open` with a note. On 8 October the tape

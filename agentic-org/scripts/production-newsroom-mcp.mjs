@@ -2,7 +2,7 @@ import { compositionArtifactSchema } from './composition-contract.mjs';
 import { articleFilingSchema } from '../../ops/article-format.mjs';
 import { createInterface } from 'node:readline';
 import { amendAssignment, composeEdition, fileArticle, fileDesk, qualifySignal, recordAssignment, recordDissent, recordFreshness, reviewArticle, stageRelease } from './production-newsroom.mjs';
-import { deskDocumentKeys } from '../../ops/desk-contract.mjs';
+import { deskDocumentKeys, deskNamesFor } from '../../ops/desk-contract.mjs';
 import { ASSIGNMENTS_MINIMUM, FULL_EDITION_ARTICLES } from '../../ops/edition-floor.mjs';
 import { appendRefusal, withRefusalLog } from './refusal-log.mjs';
 
@@ -18,7 +18,7 @@ const ART_KINDS = ['map', 'ascii'];
 const EPISTEMIC = ['fact', 'forecast', 'inference'];
 const COMPONENT_PATTERN = '^[a-z0-9][a-z0-9-]{0,127}$';
 const DATE_PATTERN = '^\\d{4}-\\d{2}-\\d{2}$';
-const DESK_NAMES_BY_AGENT = { ledger: ['ledger.settlements', 'ledger.worlddesk'], caslon: ['caslon.chrome', 'caslon.weather'] };
+const DESK_NAMES_BY_AGENT = Object.fromEntries(['ledger', 'caslon', 'spike'].map((agent) => [agent, deskNamesFor(agent)]));
 const role = process.env.CLANK_NEWSROOM_AGENT;
 const DESK_NAMES = DESK_NAMES_BY_AGENT[role] ?? Object.values(DESK_NAMES_BY_AGENT).flat();
 // Rendered from ops/desk-contract.mjs, the same module the gate applies, so
@@ -134,7 +134,7 @@ const definitions = {
     execute: reviewArticle
   },
   file_desk: {
-    description: `File one Ledger- or Caslon-owned desk document. Each name carries exactly its own keys and no others: ${DESK_SHAPE_LINE}. The document is checked against that shape here, so a rejection is something to fix and file again, not a filing that half landed.`,
+    description: `File one desk document your agent owns. Each name carries exactly its own keys and no others: ${DESK_SHAPE_LINE}. A corrections document is the whole list for this edition, each entry {page, record:{edition, article?}, wrong, right, found, settlement?}; filing it again replaces the list as a new revision. The document is checked against that shape here, so a rejection is something to fix and file again, not a filing that half landed.`,
     required: ['edition', 'event_key', 'name', 'document'],
     properties: {
       edition, event_key: eventKey,
@@ -175,7 +175,7 @@ const definitions = {
 // A dissent is a reporter's act, so the six desks carry record_dissent and
 // nobody else does — the tool set is the boundary, exactly as it is for
 // review_article and compose_edition.
-const roleTools={klaxon:['qualify_signal'],brass:['record_assignment','amend_assignment','record_freshness_check'],cogsworth:['file_article','record_dissent','record_freshness_check'],sprockett:['file_article','record_dissent','record_freshness_check'],foreman:['file_article','record_dissent','record_freshness_check'],graves:['file_article','record_dissent','record_freshness_check'],tinkerton:['file_article','record_dissent','record_freshness_check'],vesta:['file_article','record_dissent','record_freshness_check'],spike:['review_article'],ledger:['file_desk'],caslon:['file_desk','compose_edition'],pressman:['stage_release']};
+const roleTools={klaxon:['qualify_signal'],brass:['record_assignment','amend_assignment','record_freshness_check'],cogsworth:['file_article','record_dissent','record_freshness_check'],sprockett:['file_article','record_dissent','record_freshness_check'],foreman:['file_article','record_dissent','record_freshness_check'],graves:['file_article','record_dissent','record_freshness_check'],tinkerton:['file_article','record_dissent','record_freshness_check'],vesta:['file_article','record_dissent','record_freshness_check'],spike:['review_article','file_desk'],ledger:['file_desk'],caslon:['file_desk','compose_edition'],pressman:['stage_release']};
 if(process.env.CLANK_STATE_OFFLINE_FIXTURE!=='1'){const definition=definitions.compose_edition;definition.required=['edition','event_key','layout_sha256'];delete definition.oneOf;definition.properties=Object.fromEntries(definition.required.map(key=>[key,definition.properties[key]]));}
 // Every refusal and every filing lint warning lands in the edition's
 // refusals.jsonl (refusal-log.mjs), so a day's friction survives the container.

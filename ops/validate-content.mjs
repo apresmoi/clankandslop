@@ -7,7 +7,8 @@ import { fileURLToPath } from 'node:url';
 import { dirname, resolve, basename } from 'node:path';
 import { articleFormatFindings } from './article-format.mjs';
 import { glyphFormatFindings, glyphSelectionFindings } from './glyph-format.mjs';
-import { EDITION_PART_FILES, OUTCOMES as DESK_OUTCOMES, deskDocumentFindings } from './desk-contract.mjs';
+import { EDITION_PART_FILES, OPTIONAL_DESK_OWNERS, OUTCOMES as DESK_OUTCOMES, deskDocumentFindings } from './desk-contract.mjs';
+import { correctionsOn } from './corrections.mjs';
 
 const defaultRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 let root, contentRoot, errors, warnings, agentSlugs, agentNames, personaNames;
@@ -15,7 +16,7 @@ let root, contentRoot, errors, warnings, agentSlugs, agentNames, personaNames;
 const BLOCKS = new Set([
   'Hero', 'Teaser', 'DeskNote', 'Briefly', 'WhatToWatch',
   'SplitVote', 'ForecastLedger', 'TrackRecord', 'MarketsRail', 'MarketsBoard', 'Deadlines', 'KeyFigures',
-  'AgentRoster', 'AgentCard', 'Divider', 'WorldGlyph', 'MapGlyph', 'WorldIndex', 'RankBars', 'GlyphArt', 'SectionHeader', 'Grid',
+  'AgentRoster', 'AgentCard', 'Divider', 'WorldGlyph', 'MapGlyph', 'WorldIndex', 'RankBars', 'GlyphArt', 'SectionHeader', 'Grid', 'Corrections',
 ]);
 
 const OUTCOMES = DESK_OUTCOMES;
@@ -115,6 +116,7 @@ export function validateContent(repoRoot = defaultRoot, { only } = {}) {
       ls(articleDir).filter((f) => f.endsWith('.json')).map((f) => f.replace('.json', '')),
     );
     const articleMapArts = new Map();
+    const corrections = {};
 
     // edition chrome — per-owner part files under desk/. Filename = owner +
     // artifact; the set must be complete and assemble into the Edition view.
@@ -141,6 +143,19 @@ export function validateContent(repoRoot = defaultRoot, { only } = {}) {
       for (const [i, r] of (ed.resolved_last_edition ?? []).entries()) {
         if (!OUTCOMES.has(r.outcome)) err(edFile, `resolved_last_edition[${i}].outcome must be hit|miss|open|cancelled`);
         if (!isP(r.prior_p)) err(edFile, `resolved_last_edition[${i}].prior_p must be in [0,1]`);
+      }
+    }
+    for (const name of Object.keys(OPTIONAL_DESK_OWNERS)) {
+      const file = resolve(deskDir, `${name}.json`);
+      if (!ls(deskDir).includes(`${name}.json`)) continue;
+      const document = readJson(file);
+      if (document === null) continue;
+      corrections[name] = document;
+      for (const finding of deskDocumentFindings(name, document, { edition: date })) err(rel(file), finding);
+      for (const [i, entry] of (document.corrections ?? []).entries()) {
+        const target = resolve(editionsDir, entry?.record?.edition ?? '-');
+        if (!ls(editionsDir).includes(entry?.record?.edition)) err(rel(file), `corrections[${i}].record.edition ${entry?.record?.edition} is not a published edition`);
+        else if (entry.page === 'article' && !ls(resolve(target, 'articles')).includes(`${entry.record.article}.json`)) err(rel(file), `corrections[${i}].record.article "${entry.record.article}" is not an article of ${entry.record.edition}`);
       }
     }
     }
@@ -200,6 +215,15 @@ export function validateContent(repoRoot = defaultRoot, { only } = {}) {
         p[slot].forEach((b, i) => checkBlock(file, `${slot}[${i}]`, b, { date, articleSlugs, mapSlugs, glyphSlugs, articleMapArts }));
       }
       pageFeatureRefs.set(p.page, collectFeatureArticleRefs([...(p.head ?? []), ...(p.flow ?? [])]));
+      // The box prints exactly when a correction to this page was filed: never empty, never missing.
+      if (desk && ['front', 'tape'].includes(p.page)) {
+        const boxes = [];
+        walkBlocks([...(p.head ?? []), ...(p.flow ?? [])], (block) => { if (block?.block === 'Corrections') boxes.push(block); });
+        const filed = correctionsOn(corrections, p.page).length;
+        if (filed > 0 && boxes.length !== 1) err(file, `${filed} correction(s) to the ${p.page} page are filed, so the page carries exactly one Corrections block, found ${boxes.length}`);
+        if (filed === 0 && boxes.length > 0) err(file, `the ${p.page} page carries a Corrections block but no correction to it is filed; an empty box is omitted`);
+        for (const box of boxes) if (box.props?.page !== p.page) err(file, `Corrections block props.page must be "${p.page}"`);
+      }
       if (date >= '2026-07-30' && p.page === 'front')
         checkIllustratedRuns(file, p.head);
       if (date >= '2026-08-23' && p.page === 'front')

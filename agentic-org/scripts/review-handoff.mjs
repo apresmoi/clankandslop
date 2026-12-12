@@ -1,5 +1,6 @@
 import { COMPOSE_DEADLINE, LATE_ADDITION_CUTOFF, compositionCoverage, composeGateStatus, composeMoment } from './compose-gate.mjs';
 import { FULL_EDITION_ARTICLES } from '../../ops/edition-floor.mjs';
+import { editionPartCount } from '../../ops/desk-contract.mjs';
 import { factsRequestId } from './freshness.mjs';
 
 // `problems` are the facts-check problems that block composition (a recorded
@@ -16,7 +17,7 @@ export function reviewNoticeInstruction(args, owner, { articles = [], desks = []
   // The owner's facts check runs beside composition, not in front of it. The
   // owner sends it themselves; Spike only names the request_id.
   const check = fresh ? '' : `First use moltnet_send on network clank-newsroom to target room:filing: include edition ${args.edition}, article ${args.article_id} revision ${args.revision}, mention @${owner}, say it passed, and tell them their facts check has not gone out yet: they send it to the research room themselves from RESEARCH_ROUND_TRIP.md, request_id ${factsRequestId(owner, args.edition, args.article_id)}. Do not paste the request into the room. `;
-  const moment = composeMoment(composeGateStatus({ edition: args.edition, passed: articles.length, desks: desks.length, coverage: compositionCoverage(articles) }), { composed, published, now });
+  const moment = composeMoment(composeGateStatus({ edition: args.edition, passed: articles.length, desks: editionPartCount(desks), coverage: compositionCoverage(articles) }), { composed, published, now });
   const saved = `PASS was saved for edition ${args.edition}, article ${args.article_id} revision ${args.revision}; no Moltnet message was sent.`;
   if (moment === 'closed') return `${saved} ${check}Edition ${args.edition} is published and its late additions closed at ${LATE_ADDITION_CUTOFF} Berlin, so this piece does not join it. Tell @${owner} in room:filing that it passed after the edition closed; do not mention @caslon. Verify the send succeeded before completing the inbox item or ending the turn.`;
   if (problems.length > 0 && (moment === 'compose' || moment === 'recompose')) return `${saved} ${check}The edition waits only on recorded developments (${problems.length}): ${problems.join('; ')}. Their owner's revision or record hands it to Caslon, so do not mention @caslon. Verify every send succeeded before completing the inbox item or ending the turn.`;

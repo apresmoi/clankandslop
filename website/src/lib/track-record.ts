@@ -1,18 +1,17 @@
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
 import { contentRoot } from './edition.ts';
 // One fold for the tape, Ledger's filing gate and this strip: a call stays
 // open across editions until a settlement row marks it hit or miss.
 import { ledgerHistory, ledgerSnapshot } from '../../../ops/open-clocks.mjs';
 import { CALL_STATES, callState, shortDay } from '../../../ops/ledger-states.mjs';
+import { readLedgerArchive } from '../../../ops/ledger-inputs.mjs';
 
-export type Outcome = 'hit' | 'miss' | 'open' | 'cancelled';
-export type CallState = 'pending' | 'due' | 'hit' | 'miss' | 'cancelled';
+export type Outcome = 'hit' | 'miss' | 'open' | 'cancelled' | 'quarantined';
+export type CallState = 'pending' | 'due' | 'hit' | 'miss' | 'cancelled' | 'quarantined';
 export interface TrackRow { call: string; outcome: Outcome; prior_p: number; note?: string }
-export interface TrackItem { call: string; outcome: Outcome; prior_p: number; state: CallState; state_label: string; deadline?: string; note?: string; noted?: string }
-export interface LedgerEdition { date: string; settlements: { resolved_last_edition?: TrackRow[] }; articles: unknown[] }
+export interface TrackItem { call: string; outcome: Outcome; prior_p: number; state: CallState; state_label: string; deadline?: string; note?: string; noted?: string; quarantine?: string }
+export interface LedgerEdition { date: string; settlements: { resolved_last_edition?: TrackRow[] }; articles: unknown[]; calls?: Array<{ question: string; call?: string }>; corrections?: unknown[] }
 export interface TrackRecordView { items: TrackItem[]; record: { hit: number; miss: number } }
-type Entry = TrackRow & { opened: string; settled_on?: string; deadline?: string | null; noted_on?: string };
+type Entry = TrackRow & { opened: string; settled_on?: string; deadline?: string | null; noted_on?: string; quarantine?: string };
 
 /**
  * The Track Record as of `date`, read from the persistent ledger rather than
@@ -37,6 +36,7 @@ export function trackRecordFrom(editions: LedgerEdition[], date: string): TrackR
       call: c.call, outcome: c.outcome, prior_p: c.prior_p, state, state_label: CALL_STATES[state],
       ...(c.deadline ? { deadline: shortDay(c.deadline) } : {}),
       ...(shown ? { note: c.note, noted: shortDay(c.noted_on) } : {}),
+      ...(c.quarantine ? { quarantine: c.quarantine } : {}),
     };
   });
   const settled = (ledgerHistory(asOf, { epoch: '0000-00-00' }) as TrackRow[]);
@@ -44,19 +44,11 @@ export function trackRecordFrom(editions: LedgerEdition[], date: string): TrackR
 }
 
 let archive: LedgerEdition[] | undefined;
-function readJson(file: string): any { return JSON.parse(readFileSync(file, 'utf-8')); }
 
-/** Every published edition's settlements and articles, read once per build. */
+/** Every published edition's settlements, articles, printed calls and Ledger corrections, read once per build. */
 export function ledgerArchive(root: string = contentRoot): LedgerEdition[] {
   if (root === contentRoot && archive) return archive;
-  const dir = resolve(root, 'editions');
-  const out: LedgerEdition[] = [];
-  for (const date of existsSync(dir) ? readdirSync(dir).filter((d) => /^\d{4}-\d{2}-\d{2}$/u.test(d)).sort() : []) {
-    const file = resolve(dir, date, 'desk', 'ledger.settlements.json');
-    const articlesDir = resolve(dir, date, 'articles');
-    const articles = existsSync(articlesDir) ? readdirSync(articlesDir).filter((f) => f.endsWith('.json')).sort().map((f) => readJson(resolve(articlesDir, f))) : [];
-    out.push({ date, settlements: existsSync(file) ? readJson(file) : { resolved_last_edition: [] }, articles });
-  }
+  const out = readLedgerArchive(root) as LedgerEdition[];
   if (root === contentRoot) archive = out;
   return out;
 }

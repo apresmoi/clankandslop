@@ -16,14 +16,14 @@ test('the deadline is read off the call wording: latest date, missing year, hour
   assert.equal(callDeadline('By 31 September', '2026-09-01'), null);
 });
 
-test('one state per call: pending, due, hit, miss, cancelled', () => {
+test('one state per call: pending, due, hit, miss, cancelled, quarantined', () => {
   const entry = (over) => ({ outcome: 'open', opened: '2026-10-03', deadline: '2026-10-06', ...over });
   assert.equal(callState(entry(), '2026-10-06'), 'pending', 'due only once the deadline day has passed');
   assert.equal(callState(entry(), '2026-10-07'), 'due');
   assert.equal(callState(entry({ deadline: null }), '2026-10-04'), 'due', 'a call naming no date is checked every edition after it opens');
   assert.equal(callState(entry({ deadline: null, opened: '2026-10-04' }), '2026-10-04'), 'pending', 'never due in the edition that publishes it');
-  for (const outcome of ['hit', 'miss', 'cancelled']) assert.equal(callState(entry({ outcome }), '2026-10-09'), outcome);
-  assert.deepEqual(Object.keys(CALL_STATES), ['pending', 'due', 'hit', 'miss', 'cancelled']);
+  for (const outcome of ['hit', 'miss', 'cancelled', 'quarantined']) assert.equal(callState(entry({ outcome }), '2026-10-09'), outcome);
+  assert.deepEqual(Object.keys(CALL_STATES), ['pending', 'due', 'hit', 'miss', 'cancelled', 'quarantined']);
   assert.equal(CALL_STATES.due, 'due — awaiting verification');
 });
 

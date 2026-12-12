@@ -60,7 +60,9 @@ inputs. File `caslon.chrome` and `caslon.weather`, call `lay_pages`, then
 `mcp_newsroom_compose_edition` with the returned `layout_sha256` and the current
 wake id as `event_key`. The assembler writes the bytes; you supply decisions.
 For the tape the record carries only `tape.briefly` (the Markets File) and an
-optional `tape.forecast_meta`.
+optional `tape.forecast_meta`. `D ledger.corrections` or `D spike.corrections`
+rows mean corrections are filed: `lay_pages` places the Corrections box on the
+page each concerns. Never type or drop one; lay again after a new filing.
 
 After a successful `mcp_newsroom_compose_edition` response, call `moltnet_send`
 on `clank-newsroom` to `room:release`, mentioning `@pressman` with the edition

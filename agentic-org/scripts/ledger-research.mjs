@@ -53,6 +53,8 @@ export function ledgerFilingNext(edition, openDue) {
 
 /** Throws when a Ledger desk document would change a composed edition; refiling the same bytes is harmless. */
 export function assertLedgerDeskOpen(name, edition, { composed, unchanged = false }) {
-  if (!composed || unchanged || !name.startsWith('ledger.')) return;
+  if (!composed || unchanged) return;
+  if (name.endsWith('.corrections')) throw new Error(`edition ${edition} is composed; filing ${name} now would change the desk the composition sealed. Nothing was recorded. File the correction with the next edition's desk, before Caslon composes; end the turn`);
+  if (!name.startsWith('ledger.')) return;
   throw new Error(`edition ${edition} is composed; refiling ${name} now would change the desk the composition sealed and Pressman could not stage it. Nothing was recorded. A call still open stays open and carries into the next edition's ledger.settlements; end the turn`);
 }

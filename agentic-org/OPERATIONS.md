@@ -23,7 +23,7 @@ targets 17:00 and the public release clock is 18:00; the daily schedule is in
 | Scheduled sensor services (4090) | private archive checkout: mutable | captures, research ledgers, indexes, prepared inputs and ad hoc responses; committed and pushed to the private repository |
 | Klaxon (newsroom agent) | research snapshot: read-only; shared edition state: mutable | qualified signals only |
 | reporters | shared edition state: mutable; public content: read-only | own dossiers and assigned article handoffs only |
-| Brass, Spike | shared edition state: mutable; public content: read-only | assignment and verdict artifacts only; never reporter prose |
+| Brass, Spike | shared edition state: mutable; public content: read-only | assignment and verdict artifacts, and Spike's `spike.corrections`, only; never reporter prose |
 | Ledger | shared edition state: mutable; public content: read-only | decisions, receipts and ledger-owned generated records only |
 | Caslon | shared edition state: mutable; public content: read-only; ETOPO1 relief grid: read-only | deterministic compose state, composition handoff, and the edition's `maps/` and `glyphs/` artifacts only |
 | Morgue | shared edition state: mutable; public content: read-only | archive receipts only |
@@ -34,6 +34,15 @@ table narrows mutable mounts to owner subpaths, and admission and content gates
 reject violations. Spike and Caslon may reject or request revision, never write
 reporter prose. Edition chrome is one file per owner under
 `editions/<date>/desk/<owner>.<artifact>.json`.
+
+A correction prints on the page it concerns and is filed by that page's
+owner as an optional desk document (`ops/corrections.mjs`): Ledger files
+`ledger.corrections` for the Tape (calls, settlements, the Track Record), Spike
+files `spike.corrections` for the front page and articles. Caslon's
+`lay_pages` places the front and Tape boxes; an article page carries its own
+at build. A Ledger correction to a settled call states whether its event
+happened, and the ledger fold rescores the call from that edition on. A call
+whose records disagree on what happened is held, unscored, until corrected.
 
 The article record's keys are in `ARTICLE_FORMAT.md`, enforced by
 `scripts/production-newsroom-mcp.mjs` and `scripts/production-newsroom.mjs` and

@@ -100,3 +100,54 @@ test('Ledger cannot file a settlement document that drops an open call', () => {
     assert.doesNotThrow(() => assertCarriedRows('2026-10-05', { resolved_last_edition: [{ call: IEA, outcome: 'hit', prior_p: 0.62 }] }, root));
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
+
+// 1 September: the Tape settled the GLM licence call NO in words, but its row
+// carried only "miss" at 0.48, and the last page had printed the call YES at
+// 48%. Read against 0.48, "miss" means the event happened; read against the
+// printed YES, it means it did not. The fold must not pick one.
+const GLM = 'Z.ai publishes GLM-5.3 weights under a permissive licence';
+const glmArchive = () => [
+  { date: '2026-08-30', settlements: { resolved_last_edition: [] }, articles: [], calls: [{ question: GLM, call: 'YES' }] },
+  { date: '2026-09-01', settlements: { resolved_last_edition: [{ call: GLM, outcome: 'miss', prior_p: 0.48 }] }, articles: [], calls: [] },
+];
+const glm = (editions) => ledgerHistory(editions, { epoch: '0000-00-00' }).find((entry) => entry.call === GLM);
+
+test('a settled call keeps what happened apart from whether the call was right, and records that disagree are quarantined, not guessed', () => {
+  const held = glm(glmArchive());
+  assert.equal(held.outcome, 'quarantined', 'the printed YES and the 48% read "miss" in opposite directions');
+  assert.equal(held.event_outcome, undefined, 'no observed answer is invented');
+  assert.match(held.quarantine, /printed the call YES at 48%/u);
+  assert.equal(held.settled_on, '2026-09-01');
+  // Where the printed direction and the probability agree, a bare row still reads one way.
+  const agreeing = glm([{ ...glmArchive()[0], calls: [{ question: GLM, call: 'NO' }] }, glmArchive()[1]]);
+  assert.deepEqual([agreeing.outcome, agreeing.event_outcome, agreeing.observed_from], ['miss', true, 'inferred']);
+  // An explicit observed answer is the record; hit/miss follows from it and the probability.
+  const explicit = glm([glmArchive()[0], { date: '2026-09-01', settlements: { resolved_last_edition: [{ call: GLM, outcome: 'miss', prior_p: 0.48, event_outcome: false }] }, articles: [] }]);
+  assert.deepEqual([explicit.outcome, explicit.event_outcome, explicit.observed_from], ['hit', false, 'record']);
+});
+
+test('a Ledger correction states the answer, supersedes the earlier record from its edition on, and keeps what it replaced', () => {
+  const correction = { page: 'tape', record: { edition: '2026-09-01' }, wrong: 'w', right: 'r', found: '2026-12-12', settlement: { call: GLM, event_outcome: false } };
+  const editions = [...glmArchive(), { date: '2026-12-12', settlements: { resolved_last_edition: [] }, articles: [], corrections: [correction] }];
+  const corrected = glm(editions);
+  assert.deepEqual([corrected.outcome, corrected.event_outcome, corrected.observed_from], ['hit', false, 'correction']);
+  assert.deepEqual(corrected.correction, { on: '2026-12-12' }, 'the quarantined entry had no answer to keep');
+  assert.equal(glm(editions.slice(0, 2)).outcome, 'quarantined', 'the record as of 1 September is unchanged');
+  // Over an inferred answer, the correction keeps what it replaced.
+  const inferred = [{ ...glmArchive()[0], calls: [] }, glmArchive()[1], editions[2]];
+  assert.deepEqual(glm(inferred).correction, { on: '2026-12-12', was: true });
+});
+
+test('a later settlement row that contradicts an earlier one quarantines the call until a correction', () => {
+  const later = { date: '2026-09-02', settlements: { resolved_last_edition: [{ call: GLM, outcome: 'hit', prior_p: 0.48, event_outcome: false }] }, articles: [] };
+  const first = { date: '2026-09-01', settlements: { resolved_last_edition: [{ call: GLM, outcome: 'miss', prior_p: 0.48, event_outcome: true }] }, articles: [] };
+  assert.match(glm([first, later]).quarantine, /2026-09-01 and 2026-09-02 settlement records disagree/u);
+  const agreeing = { ...later, settlements: { resolved_last_edition: [{ call: GLM, outcome: 'miss', prior_p: 0.48, event_outcome: true }] } };
+  assert.equal(glm([first, agreeing]).outcome, 'miss', 'a repeated row that agrees changes nothing');
+});
+
+test('the published archive never folds the GLM licence call as a YES', () => {
+  const entry = glm(archiveLedger(resolve(import.meta.dirname, '..', 'content')));
+  assert.notEqual(entry.event_outcome, true, 'held until Ledger corrects it, then NO');
+  assert.ok(entry.outcome === 'quarantined' || entry.observed_from === 'correction');
+});

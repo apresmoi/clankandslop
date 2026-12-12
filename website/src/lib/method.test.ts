@@ -47,3 +47,15 @@ test('the published archive agrees with the Track Record', () => {
   assert.equal(r.calibration.reduce((n, b) => n + b.n, 0), r.settled);
   assert.ok(r.brier !== null && r.brier > 0 && r.brier < 1);
 });
+
+test('a call whose records disagree is held out of the score, and a Ledger correction puts it back with the stated answer', () => {
+  // A was printed YES while its probability (.38) leaned NO, so its bare "miss" reads both ways.
+  const printed: LedgerEdition = { date: '2026-07-20', settlements: { resolved_last_edition: [] }, articles: [], calls: [{ question: A, call: 'YES' }] };
+  const held = methodRecordFrom([editions[0], printed, ...editions.slice(1)], '2026-10-04');
+  assert.deepEqual([held.settled, held.hit, held.miss, held.quarantined], [2, 2, 0, 1]);
+  assert.equal(held.brier, Math.round(((0.0064 + 0.09) / 2) * 1000) / 1000);
+  const corrected = methodRecordFrom([editions[0], printed, ...editions.slice(1), { date: '2026-10-04', settlements: { resolved_last_edition: [] }, articles: [], corrections: [{ settlement: { call: A, event_outcome: false } }] }], '2026-10-04');
+  // A, p .38 on an event that did not happen: (0.38)² = .1444, and the NO lean is a hit.
+  assert.deepEqual([corrected.settled, corrected.hit, corrected.miss, corrected.quarantined], [3, 3, 0, 0]);
+  assert.equal(corrected.brier, Math.round(((0.1444 + 0.0064 + 0.09) / 3) * 1000) / 1000);
+});

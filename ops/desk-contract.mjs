@@ -12,6 +12,8 @@
 // masthead ears, which read weather and world_desk unguarded), and
 // `website/src/components/{WorldGlyph,TrackRecord}.astro`.
 
+import { CORRECTION_DESKS, correctionFindings } from './corrections.mjs';
+
 export const OUTCOMES = new Set(['hit', 'miss', 'open', 'cancelled']);
 const ROW_KEYS = new Set(['call', 'outcome', 'prior_p', 'note', 'event_outcome', 'event_id', 'negated']);
 export const MARKET_GROUPS = Object.freeze(['rates', 'fx', 'commodities', 'equities']);
@@ -28,6 +30,12 @@ export const DESK_OWNERS = Object.freeze({
 /** The complete set, in assembly order. An edition needs all four. */
 export const EDITION_PARTS = Object.freeze(Object.keys(DESK_OWNERS));
 export const EDITION_PART_FILES = Object.freeze(EDITION_PARTS.map((name) => `${name}.json`));
+/** Desk documents an edition may carry beyond the four: filed only when there is something to correct. */
+export const OPTIONAL_DESK_OWNERS = Object.freeze(Object.fromEntries(Object.entries(CORRECTION_DESKS).map(([name, desk]) => [name, desk.owner])));
+/** The desk documents `agent` may file with file_desk. */
+export const deskNamesFor = (agent) => Object.entries({ ...DESK_OWNERS, ...OPTIONAL_DESK_OWNERS }).filter(([, owner]) => owner === agent).map(([name]) => name);
+/** How many of the four required parts `names` holds; optional documents never count toward the edition. */
+export const editionPartCount = (names) => names.filter((name) => EDITION_PARTS.includes(name)).length;
 
 const LEAD_REASON_MAX = 240;
 const isStr = (v) => typeof v === 'string' && v.length > 0;
@@ -119,6 +127,10 @@ const SHAPES = {
       }
     },
   },
+  ...Object.fromEntries(Object.keys(CORRECTION_DESKS).map((name) => [name, {
+    keys: ['corrections'],
+    check(document, out) { out.push(...correctionFindings(name, document, { edition: out.edition })); },
+  }])),
 };
 
 // The Tape's market board: the producer's FRED observations, copied verbatim
@@ -154,16 +166,18 @@ export const deskOptionalKeys = (name) => SHAPES[name]?.optional ?? [];
  * Every way `document` fails the contract for the desk part `name`, as plain
  * sentences. Empty means it will assemble and render.
  */
-export function deskDocumentFindings(name, document, { profile = 'archive' } = {}) {
+export function deskDocumentFindings(name, document, { profile = 'archive', edition } = {}) {
   const shape = SHAPES[name];
-  if (!shape) return [`unknown desk document "${name}" — the edition carries exactly ${EDITION_PARTS.join(', ')}`];
+  if (!shape) return [`unknown desk document "${name}": the edition carries exactly ${EDITION_PARTS.join(', ')}, and optionally ${Object.keys(OPTIONAL_DESK_OWNERS).join(', ')}`];
   if (!isObj(document)) return [`${name} must be a JSON object`];
   const out = [];
   out.profile = profile;
+  out.edition = edition;
   const keys = [...(profile === 'filing' && shape.filingKeys ? shape.filingKeys : shape.keys), ...(shape.optional ?? [])];
   const unexpected = Object.keys(document).filter((key) => !keys.includes(key));
   if (unexpected.length > 0) out.push(`unexpected key(s) [${unexpected.join(', ')}] — ${name} carries exactly [${keys.join(', ')}]`);
   shape.check(document, out);
   delete out.profile;
+  delete out.edition;
   return out;
 }

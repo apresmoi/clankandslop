@@ -7,12 +7,12 @@ import { validateCompositionArtifact } from './composition-contract.mjs';import 
 import { CORPUS_IDENTITY_FILE, corpusIdentityFindings, corpusIdentityFromFeed, corpusLinkFindings, corpusRoot, verifyCorpusFreshness, verifyCorpusTree } from './corpus-contract.mjs';
 import { LATE_ADDITION_CUTOFF, PASSED_ARTICLES_MINIMUM, compositionCoverage, composeGateLine, composeGateStatus, composeMoment, hasNamedDissent, isDatedForecast, isPastEdition, lateAdditionOpen } from './compose-gate.mjs';import { FRONT_VISUALS_MAXIMUM, frontVisualsMinimum } from '../../ops/edition-floor.mjs';
 import { CITATION_GATE_NAMES, advisoryFilingWarnings, armedHardLintNames, describeLintFlag, hardLintFlags, knownTopicSlugs, lintFiling, writeEditionIndex } from './edition-index.mjs';
-import { deskDocumentFindings } from '../../ops/desk-contract.mjs';
+import { deskDocumentFindings, deskNamesFor, editionPartCount } from '../../ops/desk-contract.mjs';
 import { articleFormatFindings } from '../../ops/article-format.mjs';
 import { withDeskSection } from './desk-sections.mjs';import { assertKeepsVerifiedFacts } from './revision-facts.mjs';
 import { proseLeakFindings } from '../../ops/prose-leaks.mjs';
 import { glyphSelectionFindings } from '../../ops/glyph-format.mjs';
-import { archiveIndex } from '../../ops/lay-page.mjs';import { assertCarriedRows, openDueCalls } from '../../ops/ledger-archive.mjs';import { authenticateWorldDeskFiling, staleWorldDesk } from './worlddesk-filing.mjs';
+import { archiveIndex } from '../../ops/lay-page.mjs';import { assertCarriedRows, assertCorrectionTargets, openDueCalls } from '../../ops/ledger-archive.mjs';import { authenticateWorldDeskFiling, staleWorldDesk } from './worlddesk-filing.mjs';
 import { saveSignalDisposition, signalKey } from './signal-disposition.mjs';
 import { reviewNoticeInstruction } from './review-handoff.mjs';import { clockOf, freshnessStatus, recordFreshnessCheck, updateFor } from './freshness.mjs';import { escalationRoom } from './agent-rooms.mjs';import { assertLedgerDeskOpen, ledgerFilingNext } from './ledger-research.mjs';import { LINEUP_DESKS, amendRecord, assertAmendment, assertLineup } from './assignment-lineup.mjs';
 import { publicEditionsRoot, stagePublicSource as stagePublicContent } from './public-content.mjs';
@@ -301,11 +301,11 @@ async function reviewArticleAction(args){
 }
 async function fileDeskAction(args){
   identity(args);exact(args,['edition','event_key','name','document']);
-  const agent=process.env.CLANK_NEWSROOM_AGENT,allowed=agent==='ledger'?new Set(['ledger.settlements','ledger.worlddesk']):agent==='caslon'?new Set(['caslon.chrome','caslon.weather']):new Set();
+  const agent=process.env.CLANK_NEWSROOM_AGENT,allowed=new Set(deskNamesFor(agent));
   if(!allowed.has(args.name))throw new Error(`name ${JSON.stringify(args.name)} is not owned by "${agent}" — allowed names for "${agent}": ${allowed.size?[...allowed].join(', '):'none'}`);
-  const findings=deskDocumentFindings(args.name,object(args.document),{profile:'filing'});
+  const findings=deskDocumentFindings(args.name,object(args.document),{profile:'filing',edition:args.edition});
   if(findings.length>0)throw new Error(`desk document ${JSON.stringify(args.name)} does not match the shape the edition is assembled from — ${findings.join('; ')}`);assertLedgerDeskOpen(args.name,args.edition,{composed:(await jsonNames(args.edition,'receipts')).some(name=>name.startsWith('composed-')),unchanged:JSON.stringify(await readJson(location(args.edition,'desk',args.name)).catch(()=>undefined))===JSON.stringify(args.document)});
-  if(args.name==='ledger.worlddesk')await authenticateWorldDeskFiling(args);else if(args.name==='ledger.settlements')assertCarriedRows(args.edition,args.document);
+  if(args.name==='ledger.worlddesk')await authenticateWorldDeskFiling(args);else if(args.name==='ledger.settlements')assertCarriedRows(args.edition,args.document);else if(args.name.endsWith('.corrections'))assertCorrectionTargets(args.edition,args.document);
   await converge(location(args.edition,'history',`desk/${args.name}/${sha(JSON.stringify(args.document)).slice(7)}`),args.document);
   await supersedeIndexed(args.edition,location(args.edition,'desk',args.name),args.document);
   const next=args.name==='ledger.settlements'?ledgerFilingNext(args.edition,openDueCalls(args.edition,args.document)):undefined;return{name:args.name,...(next?{next}:{}),receipt:await receipt(args,'desk-filed',args.document)};
@@ -326,7 +326,7 @@ async function composeEditionAction(args){
   {const missing=CASLON_DESKS.filter(name=>!filedDesk.includes(name));if(missing.length)throw new Error(`edition tree incomplete: file ${missing.join(' and ')} with file_desk first, then compose again`);}
   const values=[];for(const name of articles){const article=await readJson(location(args.edition,'articles',name)),review=await readJson(location(args.edition,'reviews',name)),filing=await readJson(location(args.edition,'filings',`${name}/${article.revision}`));if(review.verdict!=='PASS'||review.article_digest!==sha(JSON.stringify(filing)))throw new Error(`composition requires selected authentic PASS articles — "${name}" carries verdict "${review.verdict}" or a stale digest`);const{assignment_ref:_,lint:__,facts_checked_utc:____,...filedArticle}=filing,{dissent:___,facts_checked_utc:_____,...publishedArticle}=article;if(JSON.stringify(publishedArticle)!==JSON.stringify(filedArticle))throw new Error(`composition requires reporter-owned prose unchanged from the PASS filing — "${name}" differs`);values.push(article);}
   const{problems,unchecked}=await editionFreshness(args.edition);if(problems.length)throw new Error(`facts check unresolved — nothing was composed: ${problems.join('; ')}. In ONE room:filing message mention each owner named here with the edition and article id: file the revision carrying the development, or, if it cannot pass in time, record_freshness_check again on the passed revision as "unavailable". End the turn; that PASS or record hands the edition back to you`);const coverage=compositionCoverage(values);
-  const gates=composeGateStatus({edition:args.edition,passed:articles.length,desks:filedDesk.length,coverage,forecasts:values.filter(isDatedForecast).length,dissents:values.filter(hasNamedDissent).length});
+  const gates=composeGateStatus({edition:args.edition,passed:articles.length,desks:editionPartCount(filedDesk),coverage,forecasts:values.filter(isDatedForecast).length,dissents:values.filter(hasNamedDissent).length});
   const pageArticles=new Set(),pageMaps=new Set(),papers=new Set();for(const page of args.pages){object(page.document);for(const value of publicArticleRefs(page.document))pageArticles.add(value);for(const value of walkValues(page.document,'map'))pageMaps.add(value);for(const value of walkValues(page.document,'paper'))papers.add(value);}
   if([...pageArticles].sort().join()!==articles.join())throw new Error(`page completeness invalid — pages must reference exactly the PASSed articles [${articles.join(', ')}], got [${[...pageArticles].sort().join(', ')}]`);
   if(papers.size<2)throw new Error(`paper diversity invalid — pages must use at least 2 distinct "paper" values, found ${papers.size}`);
