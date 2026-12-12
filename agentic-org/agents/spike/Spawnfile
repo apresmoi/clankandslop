@@ -44,7 +44,7 @@ surfaces:
         release: { wake: mentions }
 environment:
   mcp_servers:
-    - { name: newsroom, tools: [review_article] }
+    - { name: newsroom, tools: [review_article, file_desk] }
 workspace:
   docs: { system: AGENTS.md, soul: SOUL.md }
 

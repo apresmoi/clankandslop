@@ -178,7 +178,7 @@ page — the renderer computes all of it.
 
 ## The block catalogue
 
-Twenty-two names, and nothing else exists. I no longer type most of these, but
+Twenty-three names, and nothing else exists. I no longer type most of these, but
 they are the vocabulary my choices are made in.
 
 | block | what it is | the props that matter |
@@ -194,6 +194,7 @@ they are the vocabulary my choices are made in.
 | `ForecastLedger` | the open calls table | assembler-built: `meta`, `open_calls[]` of `{horizon, question, call, direction, p, state, state_label, detail}` plus `note`, `interval` and `dissent` where the record carries them |
 | `MarketsBoard` | the FRED market board | assembler-built: `markets: "edition"` (reads Ledger's `ledger.worlddesk.markets`) |
 | `TrackRecord` | the resolved strip | `label`, `resolved: "edition"` (reads Ledger's settlements) |
+| `Corrections` | the corrections box | assembler-built: `page` (`front` or `tape`); reads that page's filed `ledger.corrections` or `spike.corrections`, and is left out when none is filed |
 | `WorldGlyph` | the ASCII globe | `worldDesk: "edition"`, `hotspots[]` of `{name, lat, lon, p}` |
 | `WorldIndex` | the numbered flashpoint list | `items[]` of `{place, note, agent, p, article}` |
 | `GlyphArt` | a static or rolling glyph | `shape`, `roll`, `scale`, `caption` |
@@ -347,7 +348,11 @@ Grid [1]           the full-width feature — the Hearth slot, on an odd day
 SectionHeader      The Flashpoint Index
 Grid [1,1]         the globe left, the numbered index right
 flow: Briefly      compact, empty title, three desks
+      Corrections  only when Spike filed spike.corrections for the front
 ```
+
+An article correction never reaches the front: it prints on that article's
+own page at build, and nobody lays it.
 
 A short paper lays the rows it has: one passed piece is the hero alone (one
 illustration), two are the hero and one feature row (two illustrations).
@@ -392,6 +397,7 @@ KeyFigures         Today's Numbers, from today's articles' key_numbers
 Deadlines          owed updates, open calls still to settle
 ForecastLedger     today's open rows plus every call still open from an earlier edition
 TrackRecord        Track Record · Settlement, read from the persistent ledger
+Corrections        only when Ledger filed ledger.corrections for the Tape
 flow: []
 ```
 
