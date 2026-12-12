@@ -388,7 +388,8 @@ if (invokedAsScript()) {
   if (errors.length > 0) {
     console.error(`content validation failed — ${errors.length} error(s):\n`);
     for (const e of errors) console.error(`  ✗ ${e}`);
-    process.exit(1);
+    process.exitCode = 1;
+  } else {
+    console.log(`content OK — ${agents} agents, ${editions} edition(s) validated.`);
   }
-  console.log(`content OK — ${agents} agents, ${editions} edition(s) validated.`);
 }
