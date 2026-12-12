@@ -35,7 +35,10 @@ test('run through a symlink, the validator still validates a good tree', () => {
 });
 
 test('run through a symlink, the validator still fails a bad edition', () => {
-  const result = runThroughSymlink(['Caslon']);
+  // Fill the stderr pipe before the final finding. A forced exit can drop it.
+  const result = runThroughSymlink(['x'.repeat(512 * 1024), 'Caslon']);
+  assert.ifError(result.error);
+  assert.equal(result.stdout, '');
   assert.equal(result.status, 1);
-  assert.match(result.stderr, new RegExp(`✗ content/editions/${edition}/desk: compiled_by names unknown agent "Caslon"`, 'u'));
+  assert.ok(result.stderr.includes(`✗ content/editions/${edition}/desk: compiled_by names unknown agent "Caslon"`), result.stderr.slice(-500));
 });

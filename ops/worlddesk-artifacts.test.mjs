@@ -20,7 +20,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
-import { deskDocumentFindings, EDITION_PART_FILES } from './desk-contract.mjs';
+import { deskDocumentFindings, EDITION_PART_FILES, OPTIONAL_DESK_OWNERS } from './desk-contract.mjs';
 import { worldDeskCanonicalFindings } from './worlddesk-contract.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -117,16 +117,19 @@ for (const date of editions) {
   });
 }
 
-test('the derive output does not add a fifth desk part', () => {
-  // compose-gate.mjs requires exactly four documents under an edition's desk/,
-  // counted by readdir. The producer's artifacts therefore live under
-  // content/log/<date>/ and never beside them.
-  assert.equal(EDITION_PART_FILES.length, 4);
+test('editions contain the four required desk documents and only declared optional desks', () => {
+  const optional = new Set(Object.keys(OPTIONAL_DESK_OWNERS).map((name) => name + '.json'));
+  const required = EDITION_PART_FILES.toSorted();
+  assert.equal(required.length, 4);
   const editionsRoot = resolve(root, 'content', 'editions');
   for (const date of readdirSync(editionsRoot).filter((n) => /^\d{4}-\d{2}-\d{2}$/.test(n))) {
     const deskDir = resolve(editionsRoot, date, 'desk');
     let names;
-    try { names = readdirSync(deskDir).filter((n) => n.endsWith('.json')); } catch { continue; }
-    assert.deepEqual(names.sort(), [...EDITION_PART_FILES].sort(), `${date}/desk carries something other than the four parts`);
+    try { names = readdirSync(deskDir); } catch (error) {
+      if (error.code === 'ENOENT') continue;
+      throw error;
+    }
+    const parts = names.filter((name) => name.endsWith('.json') && !optional.has(name));
+    assert.deepEqual(parts.sort(), required, `${date}/desk has missing or unexpected documents`);
   }
 });
