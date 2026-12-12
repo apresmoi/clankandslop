@@ -1,0 +1,617 @@
+{
+  "version": "clank.worlddesk-trace.v1",
+  "edition": "2026-12-12",
+  "generated_at": "2026-12-12T08:34:41Z",
+  "reads": {
+    "what": "The World Desk numbers on the masthead ear and the WorldGlyph caption, and how each was produced.",
+    "escalation_index": "escalation_index = (sum of severity over registry proxies past their frozen threshold) / (sum of severity over all registry proxies). It measures conflict-linked market and energy stress over this fixed population, on a 0-1 scale. It is not a forecast and not a count of wars. Thresholds were frozen before this reading: each threshold is that series' p80 over the 5 years ending at minted_at, computed by sensors/automation/mint-escalation-registry.mjs.",
+    "open_conflicts": "Corroborated in THIS edition's story corpus by at least `open_min_stories` distinct stories, each carrying at least one source URL in its own prepared filing block. A story with no retrievable URL is not corroboration.",
+    "watch": "One of the two mechanically distinct reasons to keep an eye on a place: either it drew at least `watch_min_stories` qualifying stories this edition but fell short of the `open` bar (named, not yet stood up), or it met the `open` bar on one of the previous `watch_window_editions` editions and drew no qualifying story today. The trace records which of the two fired for every watch entry.",
+    "delta": "Computed against the previous DERIVED reading only. The escalation values published before this trace existed (0.72 across thirteen editions, 0.68 on 2026-09-05) were never computed and are not comparable, so the first derived edition prints \"first reading\" rather than a direction against a number that was never a measurement."
+  },
+  "escalation": {
+    "registry": {
+      "version": "clank.escalation-registry.v1",
+      "rev": 1,
+      "sha256": "f90f34f927ef6aa4a51fa9d4f7230bf3db98d1125162547ecc9332a5570fa7cc",
+      "minted_at": "2026-09-06"
+    },
+    "formula": "index = sum(severity where triggering) / sum(severity over all entries)",
+    "index": 0.7692,
+    "numerator": 10,
+    "denominator": 13,
+    "triggering": 5,
+    "proxies": 7,
+    "unresolved": [],
+    "terms": [
+      {
+        "id": "brent",
+        "label": "Brent crude, USD/bbl",
+        "series_id": "DCOILBRENTEU",
+        "source": "FRED",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU",
+        "severity": 3,
+        "op": "gte",
+        "threshold": 93.44,
+        "threshold_basis": {
+          "rule": "p80 of the series' own observations over the 5 years ending at mint",
+          "percentile": 80,
+          "window_years": 5,
+          "window_start": "2021-09-05",
+          "window_end": "2026-09-06",
+          "observations": 1261,
+          "minted_at": "2026-09-06"
+        },
+        "max_stale_days": 10,
+        "state": "triggering",
+        "observed": 101.36,
+        "observed_at": "2026-12-08",
+        "stale_days": 4,
+        "contributes": 3,
+        "reason": "101.36 >= 93.44 is true"
+      },
+      {
+        "id": "wti",
+        "label": "WTI crude, USD/bbl",
+        "series_id": "DCOILWTICO",
+        "source": "FRED",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILWTICO",
+        "severity": 1,
+        "op": "gte",
+        "threshold": 88.334,
+        "threshold_basis": {
+          "rule": "p80 of the series' own observations over the 5 years ending at mint",
+          "percentile": 80,
+          "window_years": 5,
+          "window_start": "2021-09-05",
+          "window_end": "2026-09-06",
+          "observations": 1245,
+          "minted_at": "2026-09-06"
+        },
+        "max_stale_days": 10,
+        "state": "not_triggering",
+        "observed": 84.21,
+        "observed_at": "2026-12-08",
+        "stale_days": 4,
+        "contributes": 0,
+        "reason": "84.21 >= 88.334 is false"
+      },
+      {
+        "id": "diesel",
+        "label": "US retail diesel, USD/gal",
+        "series_id": "GASDESW",
+        "source": "FRED",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GASDESW",
+        "severity": 2,
+        "op": "gte",
+        "threshold": 5.033,
+        "threshold_basis": {
+          "rule": "p80 of the series' own observations over the 5 years ending at mint",
+          "percentile": 80,
+          "window_years": 5,
+          "window_start": "2021-09-05",
+          "window_end": "2026-09-06",
+          "observations": 261,
+          "minted_at": "2026-09-06"
+        },
+        "max_stale_days": 14,
+        "state": "triggering",
+        "observed": 5.286,
+        "observed_at": "2026-12-07",
+        "stale_days": 5,
+        "contributes": 2,
+        "reason": "5.286 >= 5.033 is true"
+      },
+      {
+        "id": "natgas",
+        "label": "Henry Hub natural gas, USD/mmBtu",
+        "series_id": "DHHNGSP",
+        "source": "FRED",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DHHNGSP",
+        "severity": 2,
+        "op": "gte",
+        "threshold": 4.904,
+        "threshold_basis": {
+          "rule": "p80 of the series' own observations over the 5 years ending at mint",
+          "percentile": 80,
+          "window_years": 5,
+          "window_start": "2021-09-05",
+          "window_end": "2026-09-06",
+          "observations": 1245,
+          "minted_at": "2026-09-06"
+        },
+        "max_stale_days": 10,
+        "state": "not_triggering",
+        "observed": 3.09,
+        "observed_at": "2026-12-08",
+        "stale_days": 4,
+        "contributes": 0,
+        "reason": "3.09 >= 4.904 is false"
+      },
+      {
+        "id": "vix",
+        "label": "CBOE volatility index",
+        "series_id": "VIXCLS",
+        "source": "FRED",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
+        "severity": 2,
+        "op": "gte",
+        "threshold": 22.96,
+        "threshold_basis": {
+          "rule": "p80 of the series' own observations over the 5 years ending at mint",
+          "percentile": 80,
+          "window_years": 5,
+          "window_start": "2021-09-05",
+          "window_end": "2026-09-06",
+          "observations": 1286,
+          "minted_at": "2026-09-06"
+        },
+        "max_stale_days": 7,
+        "state": "triggering",
+        "observed": 26.23,
+        "observed_at": "2026-12-10",
+        "stale_days": 2,
+        "contributes": 2,
+        "reason": "26.23 >= 22.96 is true"
+      },
+      {
+        "id": "hy_oas",
+        "label": "US high-yield option-adjusted spread, pct",
+        "series_id": "BAMLH0A0HYM2",
+        "source": "FRED",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2",
+        "severity": 2,
+        "op": "gte",
+        "threshold": 3.388,
+        "threshold_basis": {
+          "rule": "p80 of the series' own observations over the 5 years ending at mint",
+          "percentile": 80,
+          "window_years": 5,
+          "window_start": "2021-09-05",
+          "window_end": "2026-09-06",
+          "observations": 787,
+          "minted_at": "2026-09-06"
+        },
+        "max_stale_days": 7,
+        "state": "triggering",
+        "observed": 3.76,
+        "observed_at": "2026-12-10",
+        "stale_days": 2,
+        "contributes": 2,
+        "reason": "3.76 >= 3.388 is true"
+      },
+      {
+        "id": "usd_broad",
+        "label": "Broad trade-weighted US dollar index",
+        "series_id": "DTWEXBGS",
+        "source": "FRED",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS",
+        "severity": 1,
+        "op": "gte",
+        "threshold": 123.2115,
+        "threshold_basis": {
+          "rule": "p80 of the series' own observations over the 5 years ending at mint",
+          "percentile": 80,
+          "window_years": 5,
+          "window_start": "2021-09-05",
+          "window_end": "2026-09-06",
+          "observations": 1245,
+          "minted_at": "2026-09-06"
+        },
+        "max_stale_days": 14,
+        "state": "triggering",
+        "observed": 124.5892,
+        "observed_at": "2026-12-04",
+        "stale_days": 8,
+        "contributes": 1,
+        "reason": "124.5892 >= 123.2115 is true"
+      }
+    ],
+    "fetch_receipts": [
+      {
+        "id": "brent",
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU",
+        "fetched_at": "2026-12-12T08:34:40Z",
+        "http_status": 200,
+        "bytes": 170790,
+        "sha256": "382aad216be76e478fe62edf376d99a28ec19d6e8078e19e60b05abe1b0ad616",
+        "cached": false
+      },
+      {
+        "id": "wti",
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILWTICO",
+        "fetched_at": "2026-12-12T08:34:40Z",
+        "http_status": 200,
+        "bytes": 176555,
+        "sha256": "b4191286ab75dfbea411f6b4e0b7e418b680a7f8fa57d8f7ca315a592f5d49e9",
+        "cached": false
+      },
+      {
+        "id": "diesel",
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GASDESW",
+        "fetched_at": "2026-12-12T08:34:41Z",
+        "http_status": 200,
+        "bytes": 29061,
+        "sha256": "082aa65902261d5488709f9d9870be1df2c79ba375b39565e4404dc9eb9e29ed",
+        "cached": false
+      },
+      {
+        "id": "natgas",
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DHHNGSP",
+        "fetched_at": "2026-12-12T08:34:41Z",
+        "http_status": 200,
+        "bytes": 116777,
+        "sha256": "7038dd69ea59fe7bd15091d75811f60ae89ca0d7bd6cbd5fd4985937b66e7ba6",
+        "cached": false
+      },
+      {
+        "id": "vix",
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
+        "fetched_at": "2026-12-12T08:34:41Z",
+        "http_status": 200,
+        "bytes": 162292,
+        "sha256": "5410fe41200f1e95dbdf871ac74ea311220a30fa78821837257399fca19aa55a",
+        "cached": false
+      },
+      {
+        "id": "hy_oas",
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2",
+        "fetched_at": "2026-12-12T08:34:41Z",
+        "http_status": 200,
+        "bytes": 12702,
+        "sha256": "c4652bbcdd5b3654dc7a0b4f387e9e19ba8fa94c6229f13cc78a085cd18e4d0d",
+        "cached": false
+      },
+      {
+        "id": "usd_broad",
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS",
+        "fetched_at": "2026-12-12T08:34:41Z",
+        "http_status": 200,
+        "bytes": 105413,
+        "sha256": "3dbb6af5ae3800784ff4909935db1c6488305fc108d86f0c9cb49f1a87077943",
+        "cached": false
+      }
+    ]
+  },
+  "flashpoints": {
+    "registry": {
+      "version": "clank.flashpoint-registry.v1",
+      "rev": 1,
+      "sha256": "2d0de347e0d3f7a6377969f1e365de21f24dad5a16d392be0f6b7c51ecd24dd8"
+    },
+    "policy": {
+      "open_min_stories": 2,
+      "watch_min_stories": 1,
+      "watch_window_editions": 7
+    },
+    "stories_scanned": 18,
+    "open_conflicts": 1,
+    "watch": 2,
+    "dormant": 10,
+    "entries": [
+      {
+        "id": "hormuz-gulf",
+        "name": "Strait of Hormuz and the Gulf",
+        "lat": 26.57,
+        "lon": 56.25,
+        "opened": "2026-09-06",
+        "note": "US-Iran maritime exchange: tanker strikes, Kharg, IRGC-linked shadow fleet.",
+        "status": "dormant",
+        "evidence_count": 0,
+        "evidence": []
+      },
+      {
+        "id": "lebanon-south",
+        "name": "Southern Lebanon",
+        "lat": 33.27,
+        "lon": 35.2,
+        "opened": "2026-09-06",
+        "note": "Israel-Hezbollah strike exchange across the Litani and the Bekaa.",
+        "status": "dormant",
+        "evidence_count": 0,
+        "evidence": []
+      },
+      {
+        "id": "ukraine-russia",
+        "name": "Ukraine-Russia front",
+        "lat": 48.5,
+        "lon": 35,
+        "opened": "2026-09-06",
+        "note": "Front line, deep strikes, and the Zaporizhzhia plant.",
+        "status": "open",
+        "evidence_count": 3,
+        "evidence": [
+          {
+            "edition": "2026-12-12",
+            "story_id": "s-28ff077b",
+            "story_title": "Ukraine revises Zaporizhzhia public-transport death toll; regional authorities report wider injuries",
+            "source": "chatgpt/chatgpt-rolling-0920.md",
+            "slot": "0920",
+            "matched": [
+              "Ukraine",
+              "Kyiv",
+              "Zaporizhzhia"
+            ],
+            "source_url": "https://t.me/s/dsns_telegram/83078",
+            "source_urls": [
+              "https://t.me/s/dsns_telegram/83078",
+              "https://t.me/s/dsns_telegram/83078",
+              "https://www.pravda.com.ua/eng/news/2026/12/12/8067417/",
+              "https://www.pravda.com.ua/eng/news/2026/12/12/8067417/",
+              "https://censor.net/en/news/4038335/attacks-on-zaporizhzhia-on-11-december-death-toll-has-risen-to-27-people-including-child",
+              "https://censor.net/en/news/4038335/attacks-on-zaporizhzhia-on-11-december-death-toll-has-risen-to-27-people-including-child",
+              "https://kyivindependent.com/russian-attack-on-public-minibus-in-zaporizhzhia-kills-5-injures-7/",
+              "https://kyivindependent.com/russian-attack-on-public-minibus-in-zaporizhzhia-kills-5-injures-7/",
+              "https://kyivindependent.com/russian-attack-on-public-minibus-in-zaporizhzhia-kills-5-injures-7/",
+              "https://suspilne.media/zaporizhzhia/1464502-27-zagiblih-sered-nih-ditina-ta-71-poranenij-za-minulu-dobu-rf-874-razi-atakuvala-zaporizku-oblast/",
+              "https://suspilne.media/zaporizhzhia/1464502-27-zagiblih-sered-nih-ditina-ta-71-poranenij-za-minulu-dobu-rf-874-razi-atakuvala-zaporizku-oblast/"
+            ],
+            "observed_at": "2026-12-12T07:20:00Z"
+          },
+          {
+            "edition": "2026-12-12",
+            "story_id": "s-9a41a5d6",
+            "story_title": "Trump announces Russian agreement to two holiday ceasefires and a 3,404-prisoner exchange; Kyiv has not…",
+            "source": "chatgpt/chatgpt-rolling-2120.md",
+            "slot": "2120",
+            "matched": [
+              "Ukraine",
+              "Kyiv"
+            ],
+            "source_url": "https://abcnews.com/US/wireStory/trump-putin-agreed-2-holiday-ceasefires-ukraine-finalized-138851513",
+            "source_urls": [
+              "https://abcnews.com/US/wireStory/trump-putin-agreed-2-holiday-ceasefires-ukraine-finalized-138851513",
+              "https://abcnews.com/US/wireStory/trump-putin-agreed-2-holiday-ceasefires-ukraine-finalized-138851513",
+              "https://abcnews.com/US/wireStory/trump-putin-agreed-2-holiday-ceasefires-ukraine-finalized-138851513",
+              "https://www.cbsnews.com/news/trump-putin-russia-ukraine-ceasefire-prisoner-swap/",
+              "https://www.cbsnews.com/news/trump-putin-russia-ukraine-ceasefire-prisoner-swap/",
+              "https://www.cbsnews.com/news/trump-putin-russia-ukraine-ceasefire-prisoner-swap/",
+              "https://newsukraine.rbc.ua/news/zelenskyy-and-trump-discuss-possible-holiday-1797017472.html",
+              "https://newsukraine.rbc.ua/news/zelenskyy-and-trump-discuss-possible-holiday-1797017472.html",
+              "https://newsukraine.rbc.ua/news/zelenskyy-and-trump-discuss-possible-holiday-1797017472.html",
+              "https://aa.com.tr/en/world/zelenskyy-trump-hold-phone-call-amid-proposal-for-new-year-orthodox-christmas-truce/4156278",
+              "https://aa.com.tr/en/world/zelenskyy-trump-hold-phone-call-amid-proposal-for-new-year-orthodox-christmas-truce/4156278",
+              "https://www.kremlin.ru/events/president/news/81523"
+            ],
+            "observed_at": "2026-12-11T19:20:00Z"
+          },
+          {
+            "edition": "2026-12-12",
+            "story_id": "s-e7e7fe87",
+            "story_title": "02 — United States Embassy in Kyiv suspends in-person operations",
+            "source": "chatgpt/chatgpt-rolling-1520.md",
+            "slot": "1520",
+            "matched": [
+              "Ukraine",
+              "Kyiv"
+            ],
+            "source_url": "https://kyivindependent.com/us-embassy-moves-staff-to-remote-work-as-russia-continues-to-attack-kyiv/",
+            "source_urls": [
+              "https://kyivindependent.com/us-embassy-moves-staff-to-remote-work-as-russia-continues-to-attack-kyiv/",
+              "https://united24media.com/war-in-ukraine/us-embassy-in-kyiv-goes-remote-following-russian-strike-on-capitals-key-infrastructure-25139",
+              "https://united24media.com/war-in-ukraine/us-embassy-in-kyiv-goes-remote-following-russian-strike-on-capitals-key-infrastructure-25139",
+              "https://united24media.com/war-in-ukraine/us-embassy-in-kyiv-goes-remote-following-russian-strike-on-capitals-key-infrastructure-25139",
+              "https://www.itv.com/news/2026-12-11/russian-attacks-on-ukraine-kill-more-than-a-dozen-overnight-and-into-friday",
+              "https://www.itv.com/news/2026-12-11/russian-attacks-on-ukraine-kill-more-than-a-dozen-overnight-and-into-friday",
+              "https://ua.usembassy.gov/security-alert-maximum-telework-at-u-s-embassy-kyiv-ukraine-11-december-2026/"
+            ],
+            "observed_at": "2026-12-11T13:20:00Z"
+          }
+        ]
+      },
+      {
+        "id": "gaza",
+        "name": "Gaza",
+        "lat": 31.5,
+        "lon": 34.45,
+        "opened": "2026-09-06",
+        "note": "Gaza strip operations and displacement.",
+        "status": "watch",
+        "evidence_count": 0,
+        "evidence": [],
+        "watch_reason": "met the open bar on 2026-12-11 and drew no qualifying story today",
+        "last_open_edition": "2026-12-11",
+        "prior_evidence": [
+          {
+            "edition": "2026-12-11",
+            "story_id": "s-8380e43f",
+            "story_title": "Gaza tent camps flood, leaving infants dead",
+            "source": "chatgpt/chatgpt-rolling-2117.md",
+            "slot": "2117",
+            "matched": [
+              "Gaza"
+            ],
+            "source_url": "https://www.reuters.com/business/environment/rainstorm-kills-three-including-child-gaza-floods-wash-away-tents-displaced-2026-12-10/",
+            "source_urls": [
+              "https://www.reuters.com/business/environment/rainstorm-kills-three-including-child-gaza-floods-wash-away-tents-displaced-2026-12-10/",
+              "https://www.reuters.com/business/environment/rainstorm-kills-three-including-child-gaza-floods-wash-away-tents-displaced-2026-12-10/",
+              "https://www.reuters.com/business/environment/rainstorm-kills-three-including-child-gaza-floods-wash-away-tents-displaced-2026-12-10/",
+              "https://www.reuters.com/business/environment/rainstorm-kills-three-including-child-gaza-floods-wash-away-tents-displaced-2026-12-10/",
+              "https://www.reuters.com/business/environment/rainstorm-kills-three-including-child-gaza-floods-wash-away-tents-displaced-2026-12-10/",
+              "https://www.reuters.com/business/environment/rainstorm-kills-three-including-child-gaza-floods-wash-away-tents-displaced-2026-12-10/",
+              "https://apnews.com/article/gaza-winter-flooding-health-risks-ae4c7e30eff2c5b5561dd0dfa1d9017e"
+            ],
+            "observed_at": "2026-12-10T19:17:00Z"
+          },
+          {
+            "edition": "2026-12-11",
+            "story_id": "s-c2899354",
+            "story_title": "Israeli government vote could end Netanyahu’s tenure",
+            "source": "chatgpt/chatgpt-rolling-2117.md",
+            "slot": "2117",
+            "matched": [
+              "Gaza"
+            ],
+            "source_url": "https://www.reuters.com/world/middle-east/israeli-parliament-begins-vote-eisenkot-government-netanyahus-fate-2026-12-10/",
+            "source_urls": [
+              "https://www.reuters.com/world/middle-east/israeli-parliament-begins-vote-eisenkot-government-netanyahus-fate-2026-12-10/",
+              "https://www.reuters.com/world/middle-east/israeli-parliament-begins-vote-eisenkot-government-netanyahus-fate-2026-12-10/",
+              "https://www.reuters.com/world/middle-east/israeli-parliament-begins-vote-eisenkot-government-netanyahus-fate-2026-12-10/",
+              "https://www.reuters.com/world/middle-east/israeli-parliament-begins-vote-eisenkot-government-netanyahus-fate-2026-12-10/",
+              "https://www.reuters.com/world/middle-east/israeli-parliament-begins-vote-eisenkot-government-netanyahus-fate-2026-12-10/",
+              "https://www.reuters.com/world/middle-east/israeli-parliament-begins-vote-eisenkot-government-netanyahus-fate-2026-12-10/",
+              "https://apnews.com/live/israel-parliament-netanyahu-eisenkot-government-news-updates-12-10-2026",
+              "https://apnews.com/live/israel-parliament-netanyahu-eisenkot-government-news-updates-12-10-2026",
+              "https://apnews.com/live/israel-parliament-netanyahu-eisenkot-government-news-updates-12-10-2026"
+            ],
+            "observed_at": "2026-12-10T19:17:00Z"
+          }
+        ]
+      },
+      {
+        "id": "yemen-red-sea",
+        "name": "Yemen and the Red Sea",
+        "lat": 15.35,
+        "lon": 42.9,
+        "opened": "2026-09-06",
+        "note": "Houthi shipping interdiction and the Bab el-Mandeb approach.",
+        "status": "dormant",
+        "evidence_count": 0,
+        "evidence": []
+      },
+      {
+        "id": "venezuela-caribbean",
+        "name": "Venezuela and the Caribbean",
+        "lat": 10.5,
+        "lon": -66.9,
+        "opened": "2026-09-06",
+        "note": "US maritime interdiction campaign in the southern Caribbean.",
+        "status": "watch",
+        "evidence_count": 1,
+        "evidence": [
+          {
+            "edition": "2026-12-12",
+            "story_id": "s-2b9d8cc4",
+            "story_title": "Spain asks the EU to postpone a second decision: lifting sanctions against Venezuela's Delcy Rodríguez",
+            "source": "chatgpt/chatgpt-rolling-2120.md",
+            "slot": "2120",
+            "matched": [
+              "Venezuela"
+            ],
+            "source_url": "https://efe.com/espana/2026-12-11/votacion-ue-sanciones-delcy-rodriguez-venezuela/",
+            "source_urls": [
+              "https://efe.com/espana/2026-12-11/votacion-ue-sanciones-delcy-rodriguez-venezuela/",
+              "https://efe.com/espana/2026-12-11/votacion-ue-sanciones-delcy-rodriguez-venezuela/",
+              "https://efe.com/espana/2026-12-11/votacion-ue-sanciones-delcy-rodriguez-venezuela/",
+              "https://www.europapress.es/internacional/noticia-malestar-ue-peticion-espana-aplazar-debate-sanciones-delcy-rodriguez-20261211194852.html",
+              "https://www.europapress.es/internacional/noticia-malestar-ue-peticion-espana-aplazar-debate-sanciones-delcy-rodriguez-20261211194852.html",
+              "https://www.europapress.es/internacional/noticia-malestar-ue-peticion-espana-aplazar-debate-sanciones-delcy-rodriguez-20261211194852.html",
+              "https://www.elconstitucional.es/es/nacional/feijoo-reclama-gobierno-sanchez-vote-en-contra-levantamiento-sanciones-delcy-rodriguez-este-lunes-en-ue_12203_102.html",
+              "https://www.elconstitucional.es/es/nacional/feijoo-reclama-gobierno-sanchez-vote-en-contra-levantamiento-sanciones-delcy-rodriguez-este-lunes-en-ue_12203_102.html",
+              "https://www.consilium.europa.eu/es/policies/venezuela/",
+              "https://www.consilium.europa.eu/es/policies/venezuela/"
+            ],
+            "observed_at": "2026-12-11T19:20:00Z"
+          }
+        ],
+        "watch_reason": "named by 1 qualifying story/stories today, below the open bar of 2",
+        "last_open_edition": null,
+        "prior_evidence": []
+      },
+      {
+        "id": "taiwan-strait",
+        "name": "Taiwan Strait",
+        "lat": 24,
+        "lon": 119.5,
+        "opened": "2026-09-06",
+        "note": "Cross-strait military and blockade risk.",
+        "status": "dormant",
+        "evidence_count": 0,
+        "evidence": []
+      },
+      {
+        "id": "south-china-sea",
+        "name": "South China Sea",
+        "lat": 15,
+        "lon": 115,
+        "opened": "2026-09-06",
+        "note": "Reef and shoal confrontations on the Philippine claim lines.",
+        "status": "dormant",
+        "evidence_count": 0,
+        "evidence": []
+      },
+      {
+        "id": "korea-peninsula",
+        "name": "Korean peninsula",
+        "lat": 38,
+        "lon": 127,
+        "opened": "2026-09-06",
+        "note": "DPRK launches and the inter-Korean line.",
+        "status": "dormant",
+        "evidence_count": 0,
+        "evidence": []
+      },
+      {
+        "id": "sahel",
+        "name": "The Sahel",
+        "lat": 14,
+        "lon": 0,
+        "opened": "2026-09-06",
+        "note": "Junta belt insurgency across Mali, Burkina Faso and Niger.",
+        "status": "dormant",
+        "evidence_count": 0,
+        "evidence": []
+      },
+      {
+        "id": "sudan",
+        "name": "Sudan",
+        "lat": 15.5,
+        "lon": 32.5,
+        "opened": "2026-09-06",
+        "note": "SAF-RSF civil war and the Darfur famine belt.",
+        "status": "dormant",
+        "evidence_count": 0,
+        "evidence": []
+      },
+      {
+        "id": "kashmir",
+        "name": "Kashmir line of control",
+        "lat": 34,
+        "lon": 74.8,
+        "opened": "2026-09-06",
+        "note": "India-Pakistan exchanges across the line of control.",
+        "status": "dormant",
+        "evidence_count": 0,
+        "evidence": []
+      },
+      {
+        "id": "myanmar",
+        "name": "Myanmar",
+        "lat": 21.9,
+        "lon": 96.1,
+        "opened": "2026-09-06",
+        "note": "Post-coup civil war and the Rakhine corridor.",
+        "status": "dormant",
+        "evidence_count": 0,
+        "evidence": []
+      }
+    ]
+  },
+  "delta": {
+    "word": "rising",
+    "current": 0.7692,
+    "previous": 0.6154,
+    "previous_edition": "2026-12-11",
+    "change": 0.1538
+  },
+  "review": {
+    "not_measured": [
+      "This index measures conflict-linked market and energy stress, not conflict. Every proxy is a price, a spread or a volatility index; a war that moves no market moves this number not at all.",
+      "Flashpoint matching is deterministic keyword matching over story prose, not entity resolution. Each counted entry lists the terms that fired and the story they fired on so a wrong match is arguable."
+    ],
+    "dropped_sources": [
+      "stooq: the q/l/ CSV endpoint returned HTTP 404 on 2026-09-06 and is not a live keyless option, so no stooq term is in the registry."
+    ],
+    "superseded_specs": [
+      "SYSTEMS.md 2.7 (v1) needs a per-claim house probability and content/forecasts/<id>.json; DESIGN-v3-binary deletes the house probability and the forecasts have never existed.",
+      "DESIGN-v2-hardened 8 needs content/log/<date>/<agent>.jsonl and score-forecasts.mjs, and FINDINGS.md:106 records it as mathematically undefined at genesis."
+    ]
+  }
+}
