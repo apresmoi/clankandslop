@@ -1,0 +1,11 @@
+{
+  "version": "clank.edition-corpus-provenance.v1",
+  "edition": "2026-12-12",
+  "asserted_by": "host",
+  "corpus": {
+    "commit": "29c4b1b8d885b89cb395c075ff5bc8db6b69c50a",
+    "tree": "trees/3f9b629aea657a05cabf1b01e85c39d5a5a4c2f461d7a07328221d9e0332068f",
+    "landed_at": "2026-12-12T08:38:02Z"
+  },
+  "commissioned_ref": "origin/edition/2026-12-12"
+}
