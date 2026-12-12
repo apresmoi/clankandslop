@@ -3,21 +3,15 @@
 // Published editions come from the content volume in a container and from
 // content/ in a checkout; publicContentRoot refuses a volume the host has not
 // landed rather than letting the ledger come back silently empty.
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { publicContentRoot } from '../agentic-org/scripts/public-content.mjs';
 import { NOTE_MIN_WORDS, SETTLE_GRACE_DAYS, carriedCalls, dueCallFindings, ledgerHistory, missingLedgerRows, matchesEvent } from './open-clocks.mjs';
 import { callState } from './ledger-states.mjs';
-import { readLedgerEdition } from './ledger-inputs.mjs';
-
-const DATE = /^\d{4}-\d{2}-\d{2}$/u;
+import { readLedgerArchive } from './ledger-inputs.mjs';
 
 /** `[{date, settlements, articles, calls, corrections}]` for every published edition before `before` (all, if omitted). */
-export function archiveLedger(contentRoot = publicContentRoot(), { before } = {}) {
-  const dir = resolve(contentRoot, 'editions');
-  if (!existsSync(dir)) return [];
-  return readdirSync(dir).filter((name) => DATE.test(name) && (before === undefined || name < before)).sort().map((date) => readLedgerEdition(resolve(dir, date), date));
-}
+export const archiveLedger = (contentRoot = publicContentRoot(), options = {}) => readLedgerArchive(contentRoot, options);
 
 /**
  * Refuses a `ledger.settlements` filing that drops a call still open from an

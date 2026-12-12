@@ -3,7 +3,7 @@ import { contentRoot } from './edition.ts';
 // open across editions until a settlement row marks it hit or miss.
 import { ledgerHistory, ledgerSnapshot } from '../../../ops/open-clocks.mjs';
 import { CALL_STATES, callState, shortDay } from '../../../ops/ledger-states.mjs';
-import { archiveLedger } from '../../../ops/ledger-archive.mjs';
+import { readLedgerArchive } from '../../../ops/ledger-inputs.mjs';
 
 export type Outcome = 'hit' | 'miss' | 'open' | 'cancelled' | 'quarantined';
 export type CallState = 'pending' | 'due' | 'hit' | 'miss' | 'cancelled' | 'quarantined';
@@ -48,7 +48,7 @@ let archive: LedgerEdition[] | undefined;
 /** Every published edition's settlements, articles, printed calls and Ledger corrections, read once per build. */
 export function ledgerArchive(root: string = contentRoot): LedgerEdition[] {
   if (root === contentRoot && archive) return archive;
-  const out = archiveLedger(root) as LedgerEdition[];
+  const out = readLedgerArchive(root) as LedgerEdition[];
   if (root === contentRoot) archive = out;
   return out;
 }
