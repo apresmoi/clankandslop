@@ -10,6 +10,7 @@ import { decisionSummaryFindings } from './summary-fidelity.mjs';
 import { LEDGER_EPOCH, carriedCalls, carryTape, followUps, ledgerHistory, ledgerSnapshot } from './open-clocks.mjs';
 import { archiveLedger } from './ledger-archive.mjs';
 import { deadlinesBlock, keyFiguresBlock } from './tape-blocks.mjs';
+import { correctionsOn } from './corrections.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -173,7 +174,7 @@ function requireGeography(order, points, head) {
     fail('front geography', `the front carries no map. Give one of the illustrated stories (${illustrated.join(', ')}) map art: reuse an archived region from list_art_catalogue or call bake_map for the story's crop, then set decisions.art[slug].artifact with a caption, locator_context and at least one named spot. Prefer the lead.`);
 }
 
-function frontPage(edition, order, articles, decisions, maps, agents) {
+function frontPage(edition, order, articles, decisions, maps, agents, desk) {
   const [lead, featureA, featureB, ...rest] = order;
   const heroArt = artBlock(lead, articles[lead], decisions.art?.[lead], maps);
   const artRow = (slug, side) => {
@@ -206,8 +207,12 @@ function frontPage(edition, order, articles, decisions, maps, agents) {
   // Briefly recaps the day in three desks. A paper of one or two pieces has no
   // day to recap beyond the stories above it, so there the record may omit it.
   const briefly = decisions.briefly === undefined && order.length < 3 ? [] : [{ block: 'Briefly', props: { title: '', compact: true, desks: brieflyDesks('briefly', decisions.briefly, agents) } }];
-  return { edition, page: 'front', paper: 'front', title: CHROME.front.title, active: CHROME.front.active, tagline: null, head, flow: briefly };
+  return { edition, page: 'front', paper: 'front', title: CHROME.front.title, active: CHROME.front.active, tagline: null, head, flow: [...briefly, ...correctionsBlock(desk, 'front')] };
 }
+
+// A correction prints on the page it concerns, read off the filed desk
+// documents; with nothing filed for the page there is no box at all.
+const correctionsBlock = (desk, page) => (correctionsOn(desk, page).length > 0 ? [{ block: 'Corrections', props: { page } }] : []);
 
 function tapePage(edition, order, articles, decisions, desk, agents, carry) {
   const tape = decisions.tape;
@@ -234,6 +239,7 @@ function tapePage(edition, order, articles, decisions, desk, agents, carry) {
     head.push({ block: 'ForecastLedger', props: { meta, open_calls: open } });
   }
   head.push({ block: 'TrackRecord', props: { label: 'Track Record · Settlement', resolved: 'edition' } });
+  head.push(...correctionsBlock(desk, 'tape'));
   return { edition, page: 'tape', paper: 'tape', title: CHROME.tape.title, active: CHROME.tape.active, tagline: null, head, flow: [] };
 }
 
@@ -327,11 +333,11 @@ export function layEdition({ edition, articles, desk, maps = {}, decisions, arti
     fail('summary fidelity', `${summaries.length} summary line(s) say what their article does not. A summary may only restate what the article states: keep each event with its own day, date and place, never merge two events into one sentence, and copy figures rather than computing them. Rewrite: ${summaries.join(' | ')}`);
   const prior = (ledger ?? archiveLedger(undefined, { before: edition })).filter((entry) => entry.date < edition);
   const previous = prior.reduce((latest, entry) => (latest === undefined || entry.date > latest.date ? entry : latest), undefined);
-  const today = { date: edition, settlements: desk['ledger.settlements'], articles: Object.values(articles) };
+  const today = { date: edition, settlements: desk['ledger.settlements'], articles: Object.values(articles), corrections: desk['ledger.corrections']?.corrections ?? [] };
   const snapshot = ledgerSnapshot([...prior, today], edition, { epoch: edition < LEDGER_EPOCH ? edition : LEDGER_EPOCH });
   const history = snapshot.history;
   const carry = { calls: carriedCalls(ledgerHistory(prior), edition, desk['ledger.settlements']), follow: followUps(previous, articles), snapshot, table: snapshot.rows, open: history.filter((entry) => entry.outcome === 'open') };
-  const front = frontPage(edition, order, articles, decisions, resolved, agents);
+  const front = frontPage(edition, order, articles, decisions, resolved, agents, desk);
   const tape = tapePage(edition, order, articles, decisions, desk, agents, carry);
 
   const visuals = visualCount(front);

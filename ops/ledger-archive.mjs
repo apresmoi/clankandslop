@@ -50,3 +50,27 @@ export function openDueCalls(edition, document, contentRoot = publicContentRoot(
   const rows = Array.isArray(document?.resolved_last_edition) ? document.resolved_last_edition : [];
   return carriedCalls(history, edition).filter((entry) => callState(entry, edition) === 'due' && (rows.find(row => matchesEvent(entry, row))?.outcome ?? 'open') === 'open').map(({ call, deadline }) => ({ call, deadline: deadline ?? null }));
 }
+
+/**
+ * Refuses a corrections document whose entries point at nothing: an edition
+ * that was never published, an article that edition did not carry, or a
+ * settlement correction naming a call the ledger never settled. Shape and
+ * routing are the desk contract's (ops/corrections.mjs); this is the part only
+ * the published archive can answer.
+ */
+export function assertCorrectionTargets(edition, document, contentRoot = publicContentRoot()) {
+  const editions = resolve(contentRoot, 'editions');
+  const history = ledgerHistory(archiveLedger(contentRoot, { before: edition }), { epoch: '0000-00-00' });
+  const out = [];
+  for (const [i, entry] of (document?.corrections ?? []).entries()) {
+    const record = entry?.record ?? {};
+    if (!existsSync(resolve(editions, String(record.edition), 'pages'))) { out.push(`corrections[${i}].record.edition ${record.edition} is not a published edition`); continue; }
+    if (entry.page === 'article' && !existsSync(resolve(editions, record.edition, 'articles', `${record.article}.json`))) out.push(`corrections[${i}].record.article "${record.article}" is not an article of ${record.edition}`);
+    if (entry.settlement !== undefined) {
+      const settled = history.find((candidate) => matchesEvent(candidate, entry.settlement));
+      if (!settled || settled.outcome === 'open' || settled.outcome === 'cancelled') out.push(`corrections[${i}].settlement.call names no settled call on the ledger; copy the call's published wording from the settlement row it corrects`);
+      else if (settled.settled_on !== record.edition) out.push(`corrections[${i}].record.edition must be ${settled.settled_on}, the edition that settled that call`);
+    }
+  }
+  if (out.length) throw new Error(`corrections refused, nothing was recorded: ${out.join('; ')}`);
+}

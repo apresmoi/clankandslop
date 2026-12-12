@@ -20,6 +20,7 @@ import { compositionCoverage, composeGateLine, composeGateStatus, hasNamedDissen
 // so one implementation reaches file_article and stage_release alike.
 import { proseLintFindings } from '../../ops/prose-lint.mjs';import { readRefusals, refusalIndexLine } from './refusal-log.mjs';
 import { followUps } from '../../ops/open-clocks.mjs';
+import { editionPartCount } from '../../ops/desk-contract.mjs';
 import { publicContentRoot } from './public-content.mjs';
 
 const INDEX_VERSION = 'clank.edition-index.v1';
@@ -293,7 +294,7 @@ export function renderEditionIndex({ edition, generated, assignments, filings, v
   const lines = [];
   lines.push(`# ${INDEX_VERSION} edition=${edition} generated=${generated} assignments=${assignments.length} filings=${filings.length} verdicts=${verdicts.length} passed=${articles.length}`);
   // Missing article coverage remains unknown rather than advertising readiness.
-  lines.push(composeGateLine(compose ?? composeGateStatus({ edition, passed: articles.length, desks: desks.length })));
+  lines.push(composeGateLine(compose ?? composeGateStatus({ edition, passed: articles.length, desks: editionPartCount(desks.map(({ name }) => name)) })));
   lines.push('# rows: O owed update · C candidate · A assignment · F filing · N dissent · V verdict · P passed article · K facts check · D desk doc · G page');
   lines.push(...refusals, '# read one: cat candidates/<id>.json | cat filings/<id>/<rev>.json | cat articles/<id>.json | cat verdicts/<id>/<rev>.json | cat dissents/<id>/<rev>.json | cat freshness/<id>/<rev>.json');
   // The prior edition's stories that promised an update and have none yet;
@@ -355,7 +356,7 @@ export async function buildEditionIndex(root, edition, { now = new Date(), known
     lead: walkStrings(value, 'lead')[0] ?? '-'
   }));
   const compose = composeGateStatus({
-    edition, passed: articles.length, desks: desks.length, coverage: compositionCoverage(articleRecords.map(item => item.value)),
+    edition, passed: articles.length, desks: editionPartCount(desks.map(({ name }) => name)), coverage: compositionCoverage(articleRecords.map(item => item.value)),
     forecasts: articleRecords.filter((item) => isDatedForecast(item.value)).length,
     dissents: articleRecords.filter((item) => hasNamedDissent(item.value)).length
   });
