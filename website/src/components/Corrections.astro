@@ -1,0 +1,54 @@
+---
+import type { CorrectionView } from '../lib/corrections.ts';
+interface Props {
+  entries: CorrectionView[];
+}
+const { entries } = Astro.props;
+---
+{entries.length > 0 && (
+  <aside class="corrections" aria-label="Corrections">
+    <h2 class="corrections-h block-h block-h-inline">Corrections</h2>
+    <ol class="corrections-list">
+      {entries.map((c) => (
+        <li class="correction">
+          <p class="correction-meta">
+            <span>Found <time datetime={c.found}>{c.foundLabel}</time></span>
+            <a href={c.href}>{c.recordLabel}</a>
+          </p>
+          <p class="correction-line"><span class="correction-tag">Wrong</span><span>{c.wrong}</span></p>
+          <p class="correction-line"><span class="correction-tag right">Right</span><span>{c.right}</span></p>
+        </li>
+      ))}
+    </ol>
+  </aside>
+)}
+
+<style>
+  /* The Track Record's frame: one strong rule, a caps label, dotted rows. */
+  .corrections { margin: 28px 0; padding: 14px 0 6px; border-top: 1px solid var(--hairline-strong); break-inside: avoid; }
+  .corrections-h {
+    display: block; margin: 0; padding-bottom: 10px; border-bottom: 1px solid var(--hairline-strong);
+    font-family: var(--font-sans); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink);
+  }
+  .corrections-list { list-style: none; margin: 0; padding: 0; }
+  .correction { padding: 12px 0; border-bottom: 1px dotted var(--hairline); }
+  .correction:last-child { border-bottom: none; }
+  .correction-meta {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin: 0 0 8px;
+    font-family: var(--font-sans); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+  }
+  .correction-meta a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; }
+  .correction-line {
+    display: grid; grid-template-columns: 64px 1fr; gap: 12px; margin: 4px 0 0;
+    font-family: var(--font-body); font-size: 0.9063rem; line-height: 1.45; color: var(--ink);
+  }
+  .correction-tag {
+    padding-top: 3px; font-family: var(--font-sans); font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--red);
+  }
+  .correction-tag.right { color: var(--green); }
+  @media (max-width: 640px) {
+    .correction-line { grid-template-columns: 1fr; gap: 2px; }
+    .correction-tag { padding-top: 0; }
+  }
+</style>

@@ -9,6 +9,8 @@ import Confidence   from '../../../../components/article/Confidence.astro';
 import DissentNote  from '../../../../components/article/DissentNote.astro';
 import EvidenceBox  from '../../../../components/article/EvidenceBox.astro';
 import GlyphImage   from '../../../../components/article/GlyphImage.astro';
+import Corrections  from '../../../../components/Corrections.astro';
+import { articleCorrections } from '../../../../lib/corrections.ts';
 import {
   loadEdition,
   loadArticle,
@@ -68,6 +70,9 @@ const bodyNodes = (article.body as (string | FigureItem)[]).map((item) => {
   return { kind: 'fig' as const, glyph: loadGlyph(date, item.glyph), side: item.side ?? 'left', caption: item.caption, scale: item.scale };
 });
 
+// Corrections later editions filed against this article print on its own page.
+const corrections = articleCorrections(date, slug);
+
 const topicChips = (article.topics ?? []).map((s) => getTopic(s)).filter((t) => t !== null);
 
 // NewsArticle structured data — author = the bylined agent(s), published at the
@@ -110,6 +115,8 @@ const articleMeta = {
       <span>BY {bylineDesk} · {article.byline.agents.join(', ')}</span>
       <span>~ {readTime} MIN · {article.evidence_box && article.evidence_box.length > 0 ? `RECORD E1-E${article.evidence_box.length}` : 'NO RECORD'}{factsChecked && <> · <span class="facts-checked">{factsChecked.toUpperCase()}</span></>}</span>
     </div>
+
+    <Corrections entries={corrections} />
 
     {previousCoverage.length > 0 && (
       <aside class="previous-coverage" aria-label="Earlier coverage">
