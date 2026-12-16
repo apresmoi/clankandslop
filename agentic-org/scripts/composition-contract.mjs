@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { lateAdditionOpen } from './compose-gate.mjs';
 
 const slug = /^[a-z0-9][a-z0-9-]{0,127}$/u;
 const hex = /^[a-f0-9]{64}$/u;
@@ -27,4 +28,35 @@ export function validateCompositionArtifact(reference, bytes, provenance) {
     if (lines.length !== artifact.rows || lines.some(line => line.length !== artifact.cols || !/^[\x20-\x7e]+$/u.test(line)) || !lines.some(line => /\S/u.test(line))) throw new Error('composition glyph grid is invalid');
   }
   return artifact;
+}
+
+const digest = value => 'sha256:' + createHash('sha256').update(JSON.stringify(value)).digest('hex');
+
+export function authenticatedReceiptTree(edition, value, pointer) {
+  const composition = value?.composition;
+  if (!object(composition?.tree) || value.kind !== 'composed' || value.edition !== edition ||
+      value.digest !== digest(composition) || composition.tree_digest !== digest(composition.tree) ||
+      (pointer && pointer.digest !== value.digest)) throw new Error('composition receipt authentication failed');
+  return composition.tree;
+}
+
+// A late PASS changes the live article set. Inspect the sealed snapshots under
+// the edition lock, without requiring the next layout to match the previous one.
+export async function articleSealed({ edition, article_id }, { names, pointer, read, published }, now = new Date()) {
+  const receipts = names.filter(name => name.startsWith('composed-'));
+  if (!receipts.length) return pointer !== undefined || published;
+  if (!lateAdditionOpen(edition, now) || !receipts.includes(pointer?.receipt)) return true;
+
+  for (const name of receipts) {
+    const value = await read(name);
+    const tree = authenticatedReceiptTree(edition, value, name === pointer.receipt ? pointer : undefined);
+    const { articles, article_digests: hashes } = tree;
+    if (name !== 'composed-' + value.digest.slice(7) || !Array.isArray(articles) || !articles.length ||
+        !object(hashes) || Object.keys(hashes).length !== articles.length || new Set(articles).size !== articles.length ||
+        !articles.every(id => typeof id === 'string' && slug.test(id) && /^sha256:[a-f0-9]{64}$/u.test(hashes[id]))) {
+      throw new Error('invalid composition article manifest');
+    }
+    if (articles.includes(article_id)) return true;
+  }
+  return false;
 }
