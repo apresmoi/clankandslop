@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { createHash } from 'node:crypto';
+import { articleSealed } from './composition-contract.mjs';
 import { buildFreshnessRecord, clockOf, factsCheckRequest, factsRequestId, freshnessStatus, recordFreshnessCheck, updateFor } from './freshness.mjs';
 
 const corpusFetchedAt = '2026-10-07T10:00:00Z', now = new Date('2026-10-07T15:00:00Z');
@@ -129,4 +131,52 @@ test('unchanged stamps the passed article; updated leaves it for the new revisio
   assert.equal(moved.stamps.length, 0);
   assert.match(update.next, /File revision 2 of "nigeria-crash" now.*@spike/u);
   assert.doesNotMatch(update.next, /@caslon/u);
+});
+
+function layouts(...sets) {
+  const digest = value => 'sha256:' + createHash('sha256').update(JSON.stringify(value)).digest('hex');
+  const records = new Map();
+  let pointer;
+  for (const articles of sets) {
+    const tree = { articles, article_digests: Object.fromEntries(articles.map(id => [id, digest({ id })])) };
+    const composition = { tree, tree_digest: digest(tree) };
+    const hash = digest(composition), receipt = 'composed-' + hash.slice(7);
+    records.set(receipt, { kind: 'composed', edition: args().edition, digest: hash, composition });
+    pointer = { receipt, digest: hash };
+  }
+  return { names: [...records.keys(), 'staged-other'], pointer, read: name => records.get(name), published: false };
+}
+
+test('a late PASS can take its own check until the first layout that includes it', async () => {
+  const first = layouts(['lead']);
+  const late = io({ composed: () => articleSealed(args(), first, now) });
+  await recordFreshnessCheck(args(), late);
+  assert.equal(late.stamps[0][1].facts_checked_utc, '13:42');
+  const second = layouts(['lead'], ['lead', args().article_id]);
+  for (const history of [second, layouts([args().article_id], ['different'])]) {
+    const locked = io({ composed: () => articleSealed(args(), history, now) });
+    await assert.rejects(recordFreshnessCheck(args(), locked), /is composed/u);
+    assert.deepEqual(locked.writes, []);
+    assert.deepEqual(locked.stamps, []);
+  }
+});
+
+test('the first layout never extends the Berlin late window or unlocks a missing snapshot', async () => {
+  const first = { ...layouts(['lead']), published: true };
+  const closed = (state, instant = now) => articleSealed(args(), state, instant);
+  assert.equal(await closed(layouts()), false);
+  assert.equal(await closed(first, new Date('2026-10-07T20:59:59Z')), false);
+  assert.equal(await closed(first, new Date('2026-10-07T21:00:00Z')), true);
+  assert.equal(await closed(first, new Date('2026-10-08T10:00:00Z')), true);
+  assert.equal(await closed({ ...first, pointer: undefined }), true);
+  assert.equal(await closed({ ...first, names: [], published: false }), true);
+  assert.equal(await closed({ ...layouts(), published: true }), true);
+  await assert.rejects(closed({ ...first, pointer: { ...first.pointer, digest: 'wrong' } }), /authentication/u);
+});
+
+test('a damaged historical receipt cannot turn an already placed piece into a late addition', async () => {
+  const state = layouts([args().article_id], ['another-lead']);
+  state.read(state.names[0]).composition.tree.articles = ['other'];
+  await assert.rejects(articleSealed(args(), state, now), /authentication/u);
+  await assert.rejects(articleSealed(args(), layouts(['same', 'same']), now), /manifest/u);
 });

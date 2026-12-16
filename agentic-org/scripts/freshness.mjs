@@ -109,7 +109,7 @@ export function buildFreshnessRecord(args, { agent, article, corpusFetchedAt, no
 
 /**
  * record_freshness_check. `io` supplies the edition state: read/write records,
- * the PASSed article, its existing records, whether the edition is composed,
+ * the PASSed article, its existing records, whether this article is sealed,
  * the corpus time and the readiness of the rest of the edition.
  */
 export async function recordFreshnessCheck(args, io) {
