@@ -30,7 +30,7 @@ now:  clank-release.timer      (Hetzner)      hourly `spawnfile release`: no-op 
 | `systemd/clank-release.service` | Hetzner, hourly | fast-forward to `origin/main` + disk cleanup + disk floor → `spawnfile release` (identity no-op, build, drain, deploy, settle, resume, control-token bootstrap, ledger, prune) |
 | `scripts/release-notify.mjs` | inside the release | Spawnfile's `--notify-command`: a failed or day-old deferred release → `alarm.mjs` spool |
 | `scripts/publish-edition-branch.mjs` | Hetzner, 17:00 Berlin | today's staged artifact → `edition/<date>` on GitHub |
-| `clank-feed-content.timer` | Hetzner, every 5 min | `spawnfile volume refresh public-content-volume`: published editions + bylines at `origin/main` → `clank-newsroom-content` fed volume |
+| `clank-feed-content.timer` | Hetzner, every 5 min | `spawnfile volume refresh public-content-volume`: published editions, bylines and public traces at `origin/main` → `clank-newsroom-content` fed volume |
 | `clank-feed-private-tools.timer` | Hetzner, every 2 min | `spawnfile volume refresh newsroom-private-tools`: the private newsroom tools at clankandslop-private `origin/main` → `clank-newsroom-private-tools` fed volume |
 | `scripts/cycle-audit.mjs` | Hetzner, 18:15 Berlin | did today's cycle reach `composed`? |
 | `scripts/alarm.mjs` | both boxes | records the alarm in the spool, then POSTs it when a channel is configured |
@@ -97,11 +97,14 @@ The published editions had the same defect one level down, and it is closed
 the same way. They rode inside `newsroom-runtime.tar`, so every edition moved
 its digest, the publisher repinned all twelve Spawnfiles, `main` moved in an
 image input every evening, and the release timer rebuilt and redeployed the
-org every night. Now `content/editions/` and `content/bylines/` are excluded
+org every night. Now `content/editions/`, `content/bylines/` and `content/log/` are excluded
 from the source bundle (`scripts/public-content.mjs` is the one list), served
 by the team-shared `clank-newsroom-content` fed volume at
 `./repos/newsroom-content` (readers resolve `current/content/editions`,
-`current/content/bylines`), and landed by `clank-feed-content.timer`.
+`current/content/bylines` and `current/content/log`), and landed by `clank-feed-content.timer`.
+Refresh the feed with all three paths before starting readers that require the log.
+The feed checks the most recent derived World Desk entry against its cited trace.
+The reader pins one version for both reads, including a trace from an earlier date.
 
 Private code took the same road, for a different reason: the image is public,
 so nothing from clankandslop-private may be a layer. The state adapter, the
@@ -111,15 +114,16 @@ art, visual and validation servers and the release adapter are the
 built from (`publish-edition-branch.test.mjs` holds that), so its Docker
 build context, and therefore Spawnfile's release identity, is unchanged and
 `spawnfile release` exits 0 with *"… is already running as …; nothing to do"*. Everything else under `content/` (personas, topics,
-log, fixtures), the site code and every runtime script stay in the image and
+fixtures), the site code and every runtime script stay in the image and
 still ship through a release.
 
 ```
 image (rebuilt only when code/prompts change)      volume (refreshed after every merge)
   ./repos/newsroom          code, prompts, ops/,      ./repos/newsroom-content
                             website/, content/          current -> trees/<revision>
-                            {agents,topics,log}           content/editions/<date>/...
+                            {agents,topics}               content/editions/<date>/...
                                                           content/bylines/<agent>.tsv
+                                                          content/log/<date>/...
 ```
 
 So: **an org image is day-agnostic, and there is no `repin` stage.** What a
@@ -463,20 +467,11 @@ and the raw private audit are not published.
 
 ## What the publisher commits, and what it no longer does
 
-`publish-edition-branch.mjs` commits the edition directory and regenerates
-`content/bylines/*.tsv` (a view CI diff-checks that nothing else rebuilds) —
-and nothing else. It used to repin `newsroom-runtime-bundle.json` and the
-twelve Spawnfile source pins too, because `content/editions/**` was inside the
-source archive; that repin is exactly what made every edition a release. The
-editions are excluded from the source bundle now, so an edition branch changes
-no image input, and the publisher refuses to commit any staged
-path outside `content/editions/` and `content/bylines/` (read back from the
-index, not trusted from its own pathspecs). `content/topics.txt` is no longer
-regenerated: it is a view of `topics.json`, which an edition never changes.
-
-`merge-edition.yml` admits exactly those two prefixes — the same list as
-`PUBLIC_CONTENT_PATHS`, held equal by a test — and nothing under
-`agentic-org/` on any leash.
+`publish-edition-branch.mjs` commits the edition directory, its public trace
+files and the generated `content/bylines/*.tsv` indexes. CI checks the indexes.
+The publisher and `merge-edition.yml` accept the two general prefixes in
+`PUBLIC_CONTENT_PATHS`. They restrict log changes to the edition being published.
+The read volume carries the full history so a later edition can cite an earlier trace.
 
 ## What the alarm fires on
 

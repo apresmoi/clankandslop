@@ -1,3 +1,4 @@
+import { CONTENT_FEED_PATHS } from './public-content.mjs';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { agents, assert, digest, orgRoot, policy, privateKinds, reporters, sensors, readJson, releaseFor } from './lib.mjs';
@@ -143,7 +144,7 @@ function validateSourceBundle(agent, resources) {
   assert(sources.length === 1, `${agent} must mount one newsroom-runtime bundle`);
   const [bundle] = sources, files = bundle.build?.files;
   assert(bundle.kind === 'bundle' && bundle.source === undefined && bundle.sha256 === undefined && files?.root === '..' && files.ref === undefined, `${agent} newsroom runtime bundle must be built by Spawnfile from this repository`);
-  for (const path of ['content/editions', 'content/bylines']) assert(files.exclude?.includes(path), `${agent} newsroom runtime bundle must exclude ${path}, which the content volume serves`);
+  for (const path of CONTENT_FEED_PATHS) assert(files.exclude?.includes(path), `${agent} newsroom runtime bundle must exclude ${path}, which the content volume serves`);
   assert(bundle.mount === './repos/newsroom' && bundle.mode === 'readonly', `${agent} newsroom runtime bundle must be mounted read-only at ./repos/newsroom`);
 }
 

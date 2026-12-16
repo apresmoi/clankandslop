@@ -15,7 +15,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { installCorpusFixture } from './corpus-fixture.mjs';
-import { authenticateWorldDeskFiling } from './worlddesk-filing.mjs';
+import { authenticateWorldDeskFiling, staleWorldDesk } from './worlddesk-filing.mjs';
 
 const EDITION = '2026-09-11';
 const OTHER_EDITION = '2026-09-10';
@@ -271,4 +271,40 @@ test('file_desk ledger.worlddesk refuses an unreadable corpus through the real t
       if (value === undefined) delete process.env[key]; else process.env[key] = value;
     }
   }
+});
+
+test('composition and filing read the same published trace, even with an older image', async () => {
+  const volume = temporary('content');
+  const publicRoot = temporary('old-image');
+  const revision = 'e'.repeat(64), tree = `trees/${revision}`;
+  const content = path.join(volume, tree, 'content');
+  const earlier = '2026-09-09';
+  const carried = documentFor(earlier);
+  carried.world_desk.delta = 'stale';
+  writeJson(path.join(content, 'editions', OTHER_EDITION, 'desk/ledger.worlddesk.json'), carried);
+  mkdirSync(path.join(content, 'bylines'));
+  const trace = path.join(content, 'log', earlier, 'worlddesk.json');
+  writeJson(trace, traceFor(earlier));
+  const record = {
+    version: 'spawnfile.volume-feed.v1', resource: 'public-content-volume', volume: 'clank-newsroom-content', tree, revision,
+    files: 3, landed_at: '2026-09-11T05:10:00Z',
+    source: { kind: 'git', commit: COMMIT, paths: ['content/editions', 'content/bylines', 'content/log'] },
+  };
+  writeJson(path.join(volume, '.spawnfile-feed.json'), record);
+  symlinkSync(tree, path.join(volume, 'current'));
+  const unresolved = ['missing input'];
+  const root = mount('refused', { prepared: null, trace: { ...traceFor(EDITION), escalation: { index: null, unresolved } } });
+  writeJson(path.join(root, 'current', EDITION, 'worlddesk/refusal.json'), { version: 'clank.worlddesk-trace.v1', edition: EDITION, refused: true, unresolved });
+  const env = { CLANK_PUBLIC_CONTENT_VOLUME: volume, CLANK_PUBLIC_SOURCE_ROOT: publicRoot, CLANK_PRIVATE_SOURCE_ROOT: root };
+  const compose = () => staleWorldDesk(EDITION, { publicRoot, env });
+  assert.deepEqual(await compose(), carried);
+  await authenticate(filing(EDITION, carried), env);
+
+  // The image cannot rescue a missing or invalid record in the selected tree.
+  writeJson(path.join(publicRoot, 'content/log', earlier, 'worlddesk.json'), traceFor(earlier));
+  unlinkSync(trace);
+  await assert.rejects(compose(), /missing its public trace/u);
+  await assert.rejects(authenticate(filing(EDITION, carried), env), /missing its public trace/u);
+  writeJson(trace, traceFor(OTHER_EDITION));
+  await assert.rejects(compose(), /does not substantiate/u);
 });

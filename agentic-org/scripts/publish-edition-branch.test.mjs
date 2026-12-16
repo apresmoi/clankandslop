@@ -362,7 +362,7 @@ test('the byline view is rebuilt from the branch tree, and nothing that feeds th
 
 test('an edition commit may carry published content and nothing else', () => {
   assert.deepEqual(contentOnlyFindings(['content/editions/2026-09-05/articles/one.json', 'content/bylines/cogsworth.tsv']), []);
-  for (const name of ['agentic-org/agents/cogsworth/Spawnfile', 'agentic-org/newsroom-runtime-bundle.json', 'content/topics.txt', 'content/agents/vesta.json', 'website/src/x.ts', 'content/editions-but-not-really'])
+  for (const name of ['agentic-org/agents/cogsworth/Spawnfile', 'agentic-org/newsroom-runtime-bundle.json', 'content/topics.txt', 'content/log/2025-01-03/worlddesk.json', 'content/agents/vesta.json', 'website/src/x.ts', 'content/editions-but-not-really'])
     assert.equal(contentOnlyFindings([name]).length, 1, name);
   // merge-edition.yml spells the same list in YAML; the two cannot drift apart.
   const workflow = readFileSync(join(import.meta.dirname, '..', '..', '.github', 'workflows', 'merge-edition.yml'), 'utf8');

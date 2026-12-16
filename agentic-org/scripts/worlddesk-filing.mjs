@@ -2,7 +2,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { CORPUS_IDENTITY_FILE, corpusIdentityFindings, corpusIdentityFromFeed, corpusLinkFindings, corpusRoot, verifyCorpusFreshness } from './corpus-contract.mjs';
 import { canonicalJson, worldDeskCanonicalFindings } from '../../ops/worlddesk-contract.mjs';
-import { CONTENT_VOLUME_ENV, publicEditionsRoot } from './public-content.mjs';
+import { publicContentRoot } from './public-content.mjs';
 
 const date = /^\d{4}-\d{2}-\d{2}$/u;
 const readJson = async file => JSON.parse(await readFile(file, 'utf8'));
@@ -80,24 +80,25 @@ async function assertCorpus(base, edition) {
   try { verifyCorpusFreshness(corpusRoot(base), edition); } catch (error) { throw new Error(`ledger.worlddesk cannot trust the research corpus: it is not the prepared research for edition ${edition} — ${error.message}. ${CORPUS_TAIL}`); }
 }
 
-// Prior published editions are served by the content volume, the public trace
-// log (`content/log`) by the image: public-content.mjs owns which is which.
-async function latestPriorDerived(publicRoot, edition, env) {
-  const editionsRoot = env[CONTENT_VOLUME_ENV] ? publicEditionsRoot({ env }) : within(publicRoot, 'content/editions');
+// Use a single revision for the prior edition and the dated trace it cites.
+export async function latestPriorDerived(publicRoot, edition, env) {
+  const content = publicContentRoot({ env, repo: publicRoot, pinned: true });
+  const editionsRoot = within(content, 'editions');
   const entries = await readdir(editionsRoot, { withFileTypes: true }).catch(error => error.code === 'ENOENT' ? [] : Promise.reject(error));
-  for (const entry of entries.filter(item => item.isDirectory()).map(item => item.name).filter(name => date.test(name) && name < edition).sort().reverse()) {
+  for (const entry of entries.filter(item => item.isDirectory()).map(item => item.name).filter(name => date.test(name) && (edition === undefined || name < edition)).sort().reverse()) {
     const document = await maybeJson(within(editionsRoot, entry, 'desk/ledger.worlddesk.json'));
     if (document === undefined) continue;
     if (document?.world_desk?.derived !== true) throw new Error(`ledger.worlddesk latest prior published World Desk document (${entry}) is not a derived filing`);
     const traceEdition = tracePath(document.world_desk.from);
     if (traceEdition > entry) throw new Error('ledger.worlddesk prior derived document points at a future trace');
-    const trace = await maybeJson(within(publicRoot, 'content/log', traceEdition, 'worlddesk.json'));
+    const trace = await maybeJson(within(content, 'log', traceEdition, 'worlddesk.json'));
     if (trace === undefined) throw new Error(`ledger.worlddesk prior derived document (${entry}) is missing its public trace`);
     const canonical = structuredClone(document);
     canonical.world_desk.delta = trace.delta?.word;
     validTrace(canonical, trace);
     return { edition: entry, document };
   }
+  if (edition === undefined) throw new Error('published content lacks a derived World Desk trace');
   throw new Error(`ledger.worlddesk fallback requires a prior public derived World Desk trace before ${edition}`);
 }
 
