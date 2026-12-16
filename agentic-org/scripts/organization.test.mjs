@@ -453,8 +453,13 @@ test('every room member resolves to an agent-bound network member', () => {
 // `clank-newsroom-content` volume and no archive the image is built from may carry
 // them, or every edition becomes a repin, a moved `main` and a nightly rebuild.
 test('the published editions are a team fed volume, never part of the image archive', async () => {
-  const { PUBLIC_CONTENT_PATHS } = await import('./public-content.mjs');
-  const paths = PUBLIC_CONTENT_PATHS.map((prefix) => prefix.replace(/\/$/u, ''));
+  const { CONTENT_FEED_PATHS: paths } = await import('./public-content.mjs');
+  assert.ok(paths.includes('content/log'));
+  const release = readFileSync(resolve(import.meta.dirname, '../../.github/workflows/release-image.yml'), 'utf8');
+  for (const dir of paths) {
+    assert.equal(release.split(`- "${dir}/**"`).length - 1, 2, `release checks must ignore ${dir} for both events`);
+    assert.ok(release.includes(`':!${dir}'`), `image verification must exclude ${dir}`);
+  }
   const resources = readRootManifest().shared.workspace.resources;
   const source = resources.find((item) => item.id === 'newsroom-runtime');
   for (const path of paths) assert.ok(source.build.files.exclude.includes(path), `${path} must stay out of the newsroom-runtime bundle`);

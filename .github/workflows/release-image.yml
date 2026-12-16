@@ -16,10 +16,12 @@ on:
     paths-ignore:
       - "content/editions/**"
       - "content/bylines/**"
+      - "content/log/**"
   pull_request:
     paths-ignore:
       - "content/editions/**"
       - "content/bylines/**"
+      - "content/log/**"
   workflow_dispatch:
 
 concurrency:
@@ -107,7 +109,7 @@ jobs:
           set -euo pipefail
           git fetch --quiet --depth=200 origin main
           if ! git merge-base --is-ancestor "${GITHUB_SHA}" FETCH_HEAD ||
-             ! git diff --quiet "${GITHUB_SHA}" FETCH_HEAD -- . ':!content/editions' ':!content/bylines'; then
+             ! git diff --quiet "${GITHUB_SHA}" FETCH_HEAD -- . ':!content/editions' ':!content/bylines' ':!content/log'; then
             echo "main has newer image inputs than ${GITHUB_SHA}; leaving latest alone"
             exit 0
           fi
