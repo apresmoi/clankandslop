@@ -1,0 +1,798 @@
+{
+  "version": "clank.worlddesk-trace.v1",
+  "edition": "2026-12-17",
+  "generated_at": "2026-12-17T08:51:33Z",
+  "reads": {
+    "what": "The World Desk numbers on the masthead ear and the WorldGlyph caption, and how each was produced.",
+    "escalation_index": "escalation_index = (sum of severity over registry proxies past their frozen threshold) / (sum of severity over all registry proxies). It measures conflict-linked market and energy stress over this fixed population, on a 0-1 scale. It is not a forecast and not a count of wars. Thresholds were frozen before this reading: each threshold is that series' p80 over the 5 years ending at minted_at, computed by sensors/automation/mint-escalation-registry.mjs.",
+    "open_conflicts": "Corroborated in THIS edition's story corpus by at least `open_min_stories` distinct stories, each carrying at least one source URL in its own prepared filing block. A story with no retrievable URL is not corroboration.",
+    "watch": "One of the two mechanically distinct reasons to keep an eye on a place: either it drew at least `watch_min_stories` qualifying stories this edition but fell short of the `open` bar (named, not yet stood up), or it met the `open` bar on one of the previous `watch_window_editions` editions and drew no qualifying story today. The trace records which of the two fired for every watch entry.",
+    "delta": "Computed against the previous DERIVED reading only. The escalation values published before this trace existed (0.72 across thirteen editions, 0.68 on 2026-09-05) were never computed and are not comparable, so the first derived edition prints \"first reading\" rather than a direction against a number that was never a measurement."
+  },
+  "escalation": {
+    "registry": {
+      "version": "clank.escalation-registry.v1",
+      "rev": 1,
+      "sha256": "f90f34f927ef6aa4a51fa9d4f7230bf3db98d1125162547ecc9332a5570fa7cc",
+      "minted_at": "2026-09-06"
+    },
+    "formula": "index = sum(severity where triggering) / sum(severity over all entries)",
+    "index": 0.3846,
+    "numerator": 5,
+    "denominator": 13,
+    "triggering": 3,
+    "proxies": 7,
+    "unresolved": [],
+    "terms": [
+      {
+        "id": "brent",
+        "label": "Brent crude, USD/bbl",
+        "series_id": "DCOILBRENTEU",
+        "source": "FRED",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU",
+        "severity": 3,
+        "op": "gte",
+        "threshold": 93.44,
+        "threshold_basis": {
+          "rule": "p80 of the series' own observations over the 5 years ending at mint",
+          "percentile": 80,
+          "window_years": 5,
+          "window_start": "2021-09-05",
+          "window_end": "2026-09-06",
+          "observations": 1261,
+          "minted_at": "2026-09-06"
+        },
+        "max_stale_days": 10,
+        "state": "not_triggering",
+        "observed": 83.33,
+        "observed_at": "2026-12-15",
+        "stale_days": 2,
+        "contributes": 0,
+        "reason": "83.33 >= 93.44 is false"
+      },
+      {
+        "id": "wti",
+        "label": "WTI crude, USD/bbl",
+        "series_id": "DCOILWTICO",
+        "source": "FRED",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILWTICO",
+        "severity": 1,
+        "op": "gte",
+        "threshold": 88.334,
+        "threshold_basis": {
+          "rule": "p80 of the series' own observations over the 5 years ending at mint",
+          "percentile": 80,
+          "window_years": 5,
+          "window_start": "2021-09-05",
+          "window_end": "2026-09-06",
+          "observations": 1245,
+          "minted_at": "2026-09-06"
+        },
+        "max_stale_days": 10,
+        "state": "not_triggering",
+        "observed": 77.73,
+        "observed_at": "2026-12-15",
+        "stale_days": 2,
+        "contributes": 0,
+        "reason": "77.73 >= 88.334 is false"
+      },
+      {
+        "id": "diesel",
+        "label": "US retail diesel, USD/gal",
+        "series_id": "GASDESW",
+        "source": "FRED",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GASDESW",
+        "severity": 2,
+        "op": "gte",
+        "threshold": 5.033,
+        "threshold_basis": {
+          "rule": "p80 of the series' own observations over the 5 years ending at mint",
+          "percentile": 80,
+          "window_years": 5,
+          "window_start": "2021-09-05",
+          "window_end": "2026-09-06",
+          "observations": 261,
+          "minted_at": "2026-09-06"
+        },
+        "max_stale_days": 14,
+        "state": "not_triggering",
+        "observed": 5.015,
+        "observed_at": "2026-12-14",
+        "stale_days": 3,
+        "contributes": 0,
+        "reason": "5.015 >= 5.033 is false"
+      },
+      {
+        "id": "natgas",
+        "label": "Henry Hub natural gas, USD/mmBtu",
+        "series_id": "DHHNGSP",
+        "source": "FRED",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DHHNGSP",
+        "severity": 2,
+        "op": "gte",
+        "threshold": 4.904,
+        "threshold_basis": {
+          "rule": "p80 of the series' own observations over the 5 years ending at mint",
+          "percentile": 80,
+          "window_years": 5,
+          "window_start": "2021-09-05",
+          "window_end": "2026-09-06",
+          "observations": 1245,
+          "minted_at": "2026-09-06"
+        },
+        "max_stale_days": 10,
+        "state": "not_triggering",
+        "observed": 3.29,
+        "observed_at": "2026-12-15",
+        "stale_days": 2,
+        "contributes": 0,
+        "reason": "3.29 >= 4.904 is false"
+      },
+      {
+        "id": "vix",
+        "label": "CBOE volatility index",
+        "series_id": "VIXCLS",
+        "source": "FRED",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
+        "severity": 2,
+        "op": "gte",
+        "threshold": 22.96,
+        "threshold_basis": {
+          "rule": "p80 of the series' own observations over the 5 years ending at mint",
+          "percentile": 80,
+          "window_years": 5,
+          "window_start": "2021-09-05",
+          "window_end": "2026-09-06",
+          "observations": 1286,
+          "minted_at": "2026-09-06"
+        },
+        "max_stale_days": 7,
+        "state": "triggering",
+        "observed": 25.4,
+        "observed_at": "2026-12-15",
+        "stale_days": 2,
+        "contributes": 2,
+        "reason": "25.4 >= 22.96 is true"
+      },
+      {
+        "id": "hy_oas",
+        "label": "US high-yield option-adjusted spread, pct",
+        "series_id": "BAMLH0A0HYM2",
+        "source": "FRED",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2",
+        "severity": 2,
+        "op": "gte",
+        "threshold": 3.388,
+        "threshold_basis": {
+          "rule": "p80 of the series' own observations over the 5 years ending at mint",
+          "percentile": 80,
+          "window_years": 5,
+          "window_start": "2021-09-05",
+          "window_end": "2026-09-06",
+          "observations": 787,
+          "minted_at": "2026-09-06"
+        },
+        "max_stale_days": 7,
+        "state": "triggering",
+        "observed": 3.91,
+        "observed_at": "2026-12-15",
+        "stale_days": 2,
+        "contributes": 2,
+        "reason": "3.91 >= 3.388 is true"
+      },
+      {
+        "id": "usd_broad",
+        "label": "Broad trade-weighted US dollar index",
+        "series_id": "DTWEXBGS",
+        "source": "FRED",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS",
+        "severity": 1,
+        "op": "gte",
+        "threshold": 123.2115,
+        "threshold_basis": {
+          "rule": "p80 of the series' own observations over the 5 years ending at mint",
+          "percentile": 80,
+          "window_years": 5,
+          "window_start": "2021-09-05",
+          "window_end": "2026-09-06",
+          "observations": 1245,
+          "minted_at": "2026-09-06"
+        },
+        "max_stale_days": 14,
+        "state": "triggering",
+        "observed": 125.1602,
+        "observed_at": "2026-12-11",
+        "stale_days": 6,
+        "contributes": 1,
+        "reason": "125.1602 >= 123.2115 is true"
+      }
+    ],
+    "fetch_receipts": [
+      {
+        "id": "brent",
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU",
+        "fetched_at": "2026-12-17T08:51:32Z",
+        "http_status": 200,
+        "bytes": 170875,
+        "sha256": "b16b23733576dc65c71df36efd207561e9fdab89d0a0041780a59be987b4ba66",
+        "cached": false
+      },
+      {
+        "id": "wti",
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILWTICO",
+        "fetched_at": "2026-12-17T08:51:32Z",
+        "http_status": 200,
+        "bytes": 176640,
+        "sha256": "5626d77e9c5fc8b5a8c5019b445d1756f45279ed3149f3db374f7c0b09be22f9",
+        "cached": false
+      },
+      {
+        "id": "diesel",
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GASDESW",
+        "fetched_at": "2026-12-17T08:51:33Z",
+        "http_status": 200,
+        "bytes": 29078,
+        "sha256": "a0935d028899053ca2a57d4093deafdefacad2a44f74aeafcf2d3773ad757dfc",
+        "cached": false
+      },
+      {
+        "id": "natgas",
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DHHNGSP",
+        "fetched_at": "2026-12-17T08:51:33Z",
+        "http_status": 200,
+        "bytes": 116857,
+        "sha256": "96419f65e8d63fd9b485cda55e2463f180b3a1a5c1b59580897420a6701d156a",
+        "cached": false
+      },
+      {
+        "id": "vix",
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
+        "fetched_at": "2026-12-17T08:51:33Z",
+        "http_status": 200,
+        "bytes": 162343,
+        "sha256": "2f4632c8ce4e229f25489abbe7faeee9a9cf3dd2a810763128bfd86eded2fa6a",
+        "cached": false
+      },
+      {
+        "id": "hy_oas",
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2",
+        "fetched_at": "2026-12-17T08:51:33Z",
+        "http_status": 200,
+        "bytes": 12686,
+        "sha256": "920ed9ed5b879553ad18823faee3184c01c603cae04b48dacb3cea19f3d8cb5e",
+        "cached": false
+      },
+      {
+        "id": "usd_broad",
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS",
+        "fetched_at": "2026-12-17T08:51:33Z",
+        "http_status": 200,
+        "bytes": 105513,
+        "sha256": "9ca6334a7cbf15b56898a6c38b162229a50a3ba07052a701b8d75c885dac2dda",
+        "cached": false
+      }
+    ]
+  },
+  "flashpoints": {
+    "registry": {
+      "version": "clank.flashpoint-registry.v1",
+      "rev": 1,
+      "sha256": "2d0de347e0d3f7a6377969f1e365de21f24dad5a16d392be0f6b7c51ecd24dd8"
+    },
+    "policy": {
+      "open_min_stories": 2,
+      "watch_min_stories": 1,
+      "watch_window_editions": 7
+    },
+    "stories_scanned": 44,
+    "open_conflicts": 2,
+    "watch": 3,
+    "dormant": 8,
+    "entries": [
+      {
+        "id": "hormuz-gulf",
+        "name": "Strait of Hormuz and the Gulf",
+        "lat": 26.57,
+        "lon": 56.25,
+        "opened": "2026-09-06",
+        "note": "US-Iran maritime exchange: tanker strikes, Kharg, IRGC-linked shadow fleet.",
+        "status": "open",
+        "evidence_count": 2,
+        "evidence": [
+          {
+            "edition": "2026-12-17",
+            "story_id": "s-a6c9fe40",
+            "story_title": "Lead 4: G20 adopts “Doral Declaration” without climate or Ukraine references; Brazil refuses to sign",
+            "source": "grok/grok-rolling-1241.md",
+            "slot": "1241",
+            "matched": [
+              "Hormuz"
+            ],
+            "source_url": "http://www.china.org.cn/2026-12/16/content_118816175.shtml",
+            "source_urls": [
+              "http://www.china.org.cn/2026-12/16/content_118816175.shtml",
+              "http://www.china.org.cn/2026-12/16/content_118816175.shtml",
+              "https://www.whitehouse.gov/presidential-actions/2026/12/doral-declaration/",
+              "https://www.whitehouse.gov/presidential-actions/2026/12/doral-declaration/",
+              "https://www.whitehouse.gov/presidential-actions/2026/12/doral-declaration/",
+              "https://www.whitehouse.gov/presidential-actions/2026/12/doral-declaration/",
+              "https://www.whitehouse.gov/presidential-actions/2026/12/doral-declaration/",
+              "https://english.elpais.com/international/2026-12-16/g20-adopts-doral-declaration-without-brazils-backing-or-any-mention-of-ukraine.html"
+            ],
+            "observed_at": "2026-12-16T11:41:00Z"
+          },
+          {
+            "edition": "2026-12-17",
+            "story_id": "s-b77f8593",
+            "story_title": "Lead 2: Oil prices extend gains on December 17 amid continued tanker attacks in Gulf/Hormuz area (material…",
+            "source": "grok/grok-rolling-0643.md",
+            "slot": "0643",
+            "matched": [
+              "Hormuz",
+              "IRGC"
+            ],
+            "source_url": "https://www.thenationalnews.com/business/energy/2026/12/17/oil-prices-climb-for-a-second-day-as-tanker-attacks-spread-across-the-gulf/",
+            "source_urls": [
+              "https://www.thenationalnews.com/business/energy/2026/12/17/oil-prices-climb-for-a-second-day-as-tanker-attacks-spread-across-the-gulf/",
+              "https://www.thenationalnews.com/business/energy/2026/12/17/oil-prices-climb-for-a-second-day-as-tanker-attacks-spread-across-the-gulf/",
+              "https://www.thenationalnews.com/business/energy/2026/12/17/oil-prices-climb-for-a-second-day-as-tanker-attacks-spread-across-the-gulf/",
+              "https://www.thenationalnews.com/business/energy/2026/12/17/oil-prices-climb-for-a-second-day-as-tanker-attacks-spread-across-the-gulf/",
+              "https://www.thenationalnews.com/business/energy/2026/12/17/oil-prices-climb-for-a-second-day-as-tanker-attacks-spread-across-the-gulf/",
+              "https://www.thenationalnews.com/business/energy/2026/12/17/oil-prices-climb-for-a-second-day-as-tanker-attacks-spread-across-the-gulf/",
+              "https://www.thenationalnews.com/business/energy/2026/12/17/oil-prices-climb-for-a-second-day-as-tanker-attacks-spread-across-the-gulf/",
+              "https://www.thenationalnews.com/business/energy/2026/12/17/oil-prices-climb-for-a-second-day-as-tanker-attacks-spread-across-the-gulf/",
+              "https://m.economictimes.com/markets/commodities/news/oil-price-today-december-17-brent-crude-rises-to-87-as-fresh-strikes-raise-supply-worries-what-are-experts-saying/articleshow/136806964.cms",
+              "https://tribune.com.pk/story/2645963/wave-of-attacks-rattles-regional-oil-shipping",
+              "https://www.reuters.com/business/energy/oil-prices-rise-middle-east-tanker-attacks-revive-supply-concerns-2026-12-17/",
+              "https://www.reuters.com/business/energy/oil-prices-rise-middle-east-tanker-attacks-revive-supply-concerns-2026-12-17/",
+              "https://www.reuters.com/business/energy/oil-prices-rise-middle-east-tanker-attacks-revive-supply-concerns-2026-12-17/",
+              "https://www.reuters.com/business/energy/oil-prices-rise-middle-east-tanker-attacks-revive-supply-concerns-2026-12-17/"
+            ],
+            "observed_at": "2026-12-17T05:43:00Z"
+          }
+        ]
+      },
+      {
+        "id": "lebanon-south",
+        "name": "Southern Lebanon",
+        "lat": 33.27,
+        "lon": 35.2,
+        "opened": "2026-09-06",
+        "note": "Israel-Hezbollah strike exchange across the Litani and the Bekaa.",
+        "status": "dormant",
+        "evidence_count": 0,
+        "evidence": []
+      },
+      {
+        "id": "ukraine-russia",
+        "name": "Ukraine-Russia front",
+        "lat": 48.5,
+        "lon": 35,
+        "opened": "2026-09-06",
+        "note": "Front line, deep strikes, and the Zaporizhzhia plant.",
+        "status": "open",
+        "evidence_count": 7,
+        "evidence": [
+          {
+            "edition": "2026-12-17",
+            "story_id": "s-45241e2e",
+            "story_title": "Lead 1: Second day of largest Russia-Ukraine POW swap underway in Belarus with US envoys present",
+            "source": "grok/grok-rolling-1545.md",
+            "slot": "1545",
+            "matched": [
+              "Ukraine"
+            ],
+            "source_url": "https://www.politico.eu/article/ukraine-russia-swap-thousands-of-prisoners-as-steve-kushner-jared-witkoff-look-on/",
+            "source_urls": [
+              "https://www.politico.eu/article/ukraine-russia-swap-thousands-of-prisoners-as-steve-kushner-jared-witkoff-look-on/",
+              "https://www.politico.eu/article/ukraine-russia-swap-thousands-of-prisoners-as-steve-kushner-jared-witkoff-look-on/",
+              "https://www.politico.eu/article/ukraine-russia-swap-thousands-of-prisoners-as-steve-kushner-jared-witkoff-look-on/",
+              "https://www.aljazeera.com/news/2026/12/15/russia-and-ukraine-conduct-largest-prisoner-swap-of-war",
+              "https://www.aljazeera.com/news/2026/12/15/russia-and-ukraine-conduct-largest-prisoner-swap-of-war",
+              "https://www.aljazeera.com/news/2026/12/15/russia-and-ukraine-conduct-largest-prisoner-swap-of-war"
+            ],
+            "observed_at": "2026-12-16T14:45:00Z"
+          },
+          {
+            "edition": "2026-12-17",
+            "story_id": "s-71cd44e1",
+            "story_title": "Lead 2: Witkoff and Kushner arrive in Belarus as largest Ukraine–Russia POW exchange continues",
+            "source": "grok/grok-rolling-1241.md",
+            "slot": "1241",
+            "matched": [
+              "Ukraine",
+              "Kyiv"
+            ],
+            "source_url": "https://www.afp.com/en/us-envoys-belarus-ukraine-russia-pow-swap",
+            "source_urls": [
+              "https://www.afp.com/en/us-envoys-belarus-ukraine-russia-pow-swap",
+              "https://www.afp.com/en/us-envoys-belarus-ukraine-russia-pow-swap",
+              "https://www.afp.com/en/us-envoys-belarus-ukraine-russia-pow-swap",
+              "https://www.afp.com/en/us-envoys-belarus-ukraine-russia-pow-swap",
+              "https://www.afp.com/en/us-envoys-belarus-ukraine-russia-pow-swap",
+              "https://dpa-international.com/politics/urn:newsml:dpa.com:20090101:261216-930-156722/",
+              "https://dpa-international.com/politics/urn:newsml:dpa.com:20090101:261216-930-156722/",
+              "https://dpa-international.com/politics/urn:newsml:dpa.com:20090101:261216-930-156722/",
+              "https://dpa-international.com/politics/urn:newsml:dpa.com:20090101:261216-930-156722/",
+              "https://dpa-international.com/politics/urn:newsml:dpa.com:20090101:261216-930-156722/"
+            ],
+            "observed_at": "2026-12-16T11:41:00Z"
+          },
+          {
+            "edition": "2026-12-17",
+            "story_id": "s-a6c9fe40",
+            "story_title": "Lead 4: G20 adopts “Doral Declaration” without climate or Ukraine references; Brazil refuses to sign",
+            "source": "grok/grok-rolling-1241.md",
+            "slot": "1241",
+            "matched": [
+              "Ukraine"
+            ],
+            "source_url": "http://www.china.org.cn/2026-12/16/content_118816175.shtml",
+            "source_urls": [
+              "http://www.china.org.cn/2026-12/16/content_118816175.shtml",
+              "http://www.china.org.cn/2026-12/16/content_118816175.shtml",
+              "https://www.whitehouse.gov/presidential-actions/2026/12/doral-declaration/",
+              "https://www.whitehouse.gov/presidential-actions/2026/12/doral-declaration/",
+              "https://www.whitehouse.gov/presidential-actions/2026/12/doral-declaration/",
+              "https://www.whitehouse.gov/presidential-actions/2026/12/doral-declaration/",
+              "https://www.whitehouse.gov/presidential-actions/2026/12/doral-declaration/",
+              "https://english.elpais.com/international/2026-12-16/g20-adopts-doral-declaration-without-brazils-backing-or-any-mention-of-ukraine.html"
+            ],
+            "observed_at": "2026-12-16T11:41:00Z"
+          },
+          {
+            "edition": "2026-12-17",
+            "story_id": "s-c24d27f6",
+            "story_title": "Lead 3: Russia and Ukraine complete second stage of largest prisoner exchange of the war (material update)",
+            "source": "grok/grok-rolling-1844.md",
+            "slot": "1844",
+            "matched": [
+              "Ukraine"
+            ],
+            "source_url": "https://www.latimes.com/world-nation/story/2026-12-16/russia-ukraine-swap-hundreds-more-prisoners-in-biggest-release-overseen-by-u-s-envoys",
+            "source_urls": [
+              "https://www.latimes.com/world-nation/story/2026-12-16/russia-ukraine-swap-hundreds-more-prisoners-in-biggest-release-overseen-by-u-s-envoys",
+              "https://www.latimes.com/world-nation/story/2026-12-16/russia-ukraine-swap-hundreds-more-prisoners-in-biggest-release-overseen-by-u-s-envoys",
+              "https://www.latimes.com/world-nation/story/2026-12-16/russia-ukraine-swap-hundreds-more-prisoners-in-biggest-release-overseen-by-u-s-envoys",
+              "https://www.latimes.com/world-nation/story/2026-12-16/russia-ukraine-swap-hundreds-more-prisoners-in-biggest-release-overseen-by-u-s-envoys",
+              "https://www.latimes.com/world-nation/story/2026-12-16/russia-ukraine-swap-hundreds-more-prisoners-in-biggest-release-overseen-by-u-s-envoys",
+              "https://www.latimes.com/world-nation/story/2026-12-16/russia-ukraine-swap-hundreds-more-prisoners-in-biggest-release-overseen-by-u-s-envoys",
+              "https://www.latimes.com/world-nation/story/2026-12-16/russia-ukraine-swap-hundreds-more-prisoners-in-biggest-release-overseen-by-u-s-envoys",
+              "https://www.latimes.com/world-nation/story/2026-12-16/russia-ukraine-swap-hundreds-more-prisoners-in-biggest-release-overseen-by-u-s-envoys"
+            ],
+            "observed_at": "2026-12-16T17:44:00Z"
+          },
+          {
+            "edition": "2026-12-17",
+            "story_id": "s-e5f81fe7",
+            "story_title": "Zelenskyy urges holiday ceasefires as a stepping-stone to longer peace while in Paris, amid continued…",
+            "source": "grok/grok-rolling-2144.md",
+            "slot": "2144",
+            "matched": [
+              "Ukraine"
+            ],
+            "source_url": "https://www.usnews.com/news/world/articles/2026-12-16/ukraines-zelenskiy-calls-for-efforts-to-support-holiday-ceasefires-as-step-to-peace",
+            "source_urls": [
+              "https://www.usnews.com/news/world/articles/2026-12-16/ukraines-zelenskiy-calls-for-efforts-to-support-holiday-ceasefires-as-step-to-peace",
+              "https://www.usnews.com/news/world/articles/2026-12-16/ukraines-zelenskiy-calls-for-efforts-to-support-holiday-ceasefires-as-step-to-peace",
+              "https://www.independent.co.uk/news/world/europe/g20-trump-ukraine-russia-war-putin-zelensky-live-updates-b3103488.html",
+              "https://newsukraine.rbc.ua/news/ukraine-us-and-russia-discuss-monitoring-1797443534.html",
+              "https://newsukraine.rbc.ua/news/ukraine-us-and-russia-discuss-monitoring-1797443534.html",
+              "https://newsukraine.rbc.ua/news/ukraine-us-and-russia-discuss-monitoring-1797443534.html",
+              "https://newsukraine.rbc.ua/news/ukraine-us-and-russia-discuss-monitoring-1797443534.html",
+              "https://www.tagesschau.de/ausland/europa/ukraine-selenskyj-angebot-ruecktritt-100.html"
+            ],
+            "observed_at": "2026-12-16T20:44:00Z"
+          },
+          {
+            "edition": "2026-12-17",
+            "story_id": "s-e9244690",
+            "story_title": "Ukraine and Russia complete second exchange, bringing two-day returns to 1,002 each",
+            "source": "chatgpt/chatgpt-rolling-2114.md",
+            "slot": "2114",
+            "matched": [
+              "Ukraine"
+            ],
+            "source_url": "https://kyivindependent.com/ukraine-brings-home-502-pows-on-2nd-day-of-largest-prisoner-exchange-of-russias-war/",
+            "source_urls": [
+              "https://kyivindependent.com/ukraine-brings-home-502-pows-on-2nd-day-of-largest-prisoner-exchange-of-russias-war/",
+              "https://kyivindependent.com/ukraine-brings-home-502-pows-on-2nd-day-of-largest-prisoner-exchange-of-russias-war/",
+              "https://kyivindependent.com/ukraine-brings-home-502-pows-on-2nd-day-of-largest-prisoner-exchange-of-russias-war/",
+              "https://kyivindependent.com/ukraine-brings-home-502-pows-on-2nd-day-of-largest-prisoner-exchange-of-russias-war/",
+              "https://kyivindependent.com/ukraine-brings-home-502-pows-on-2nd-day-of-largest-prisoner-exchange-of-russias-war/",
+              "https://www.pravda.com.ua/eng/news/2026/12/16/8068068/",
+              "https://www.pravda.com.ua/eng/news/2026/12/16/8068068/",
+              "https://www.pravda.com.ua/eng/news/2026/12/16/8068068/",
+              "https://www.pravda.com.ua/eng/news/2026/12/16/8068044/",
+              "https://www.pravda.com.ua/eng/news/2026/12/16/8068044/",
+              "https://www.pravda.com.ua/eng/news/2026/12/16/8068044/",
+              "https://meduza.io/en/news/2026/12/16/russia-and-ukraine-complete-largest-prisoner-exchange-of-the-war",
+              "https://kyivindependent.com/ukraine-war-latest-ukraine-returns-1002-pows-over-2-days-in-the-biggest-prisoner-exchange-of-russias-war/?utm_source=chatgpt.com"
+            ],
+            "observed_at": "2026-12-16T20:14:00Z"
+          },
+          {
+            "edition": "2026-12-17",
+            "story_id": "s-f7625a6f",
+            "story_title": "Russia and Ukraine exchange another 1,004 prisoners in Belarus",
+            "source": "chatgpt/chatgpt-rolling-1516.md",
+            "slot": "1516",
+            "matched": [
+              "Ukraine"
+            ],
+            "source_url": "https://www.theguardian.com/world/live/2026/dec/16/france-ukraine-macron-zelenskyy-russia-putin-g20-europe-latest-news?utm_source=chatgpt.com",
+            "source_urls": [
+              "https://www.theguardian.com/world/live/2026/dec/16/france-ukraine-macron-zelenskyy-russia-putin-g20-europe-latest-news?utm_source=chatgpt.com",
+              "https://www.kommersant.ru/doc/9186499",
+              "https://www.kommersant.ru/doc/9186499",
+              "https://www.kommersant.ru/doc/9186499",
+              "https://www.kommersant.ru/doc/9186499",
+              "https://news.sky.com/story/ukraine-war-latest-putin-trump-zelenskyy-live-sky-news-12541713",
+              "https://news.sky.com/story/ukraine-war-latest-putin-trump-zelenskyy-live-sky-news-12541713",
+              "https://news.sky.com/story/ukraine-war-latest-putin-trump-zelenskyy-live-sky-news-12541713",
+              "https://news.sky.com/story/ukraine-war-latest-putin-trump-zelenskyy-live-sky-news-12541713",
+              "https://www.tagesschau.de/ausland/europa/ukraine-russland-gefangenenaustausch-130.html",
+              "https://www.tagesschau.de/ausland/europa/ukraine-russland-gefangenenaustausch-130.html",
+              "https://www.tagesschau.de/ausland/europa/ukraine-russland-gefangenenaustausch-130.html",
+              "https://www.tagesschau.de/ausland/europa/ukraine-russland-gefangenenaustausch-130.html",
+              "https://apnews.com/article/russia-ukraine-war-prisoner-exchange-belarus-34d78ab93323acf8ffc1656803792968?utm_source=chatgpt.com",
+              "https://apnews.com/article/34d78ab93323acf8ffc1656803792968",
+              "https://apnews.com/article/34d78ab93323acf8ffc1656803792968",
+              "https://apnews.com/article/34d78ab93323acf8ffc1656803792968"
+            ],
+            "observed_at": "2026-12-16T14:16:00Z"
+          }
+        ]
+      },
+      {
+        "id": "gaza",
+        "name": "Gaza",
+        "lat": 31.5,
+        "lon": 34.45,
+        "opened": "2026-09-06",
+        "note": "Gaza strip operations and displacement.",
+        "status": "watch",
+        "evidence_count": 0,
+        "evidence": [],
+        "watch_reason": "met the open bar on 2026-12-11 and drew no qualifying story today",
+        "last_open_edition": "2026-12-11",
+        "prior_evidence": [
+          {
+            "edition": "2026-12-11",
+            "story_id": "s-8380e43f",
+            "story_title": "Gaza tent camps flood, leaving infants dead",
+            "source": "chatgpt/chatgpt-rolling-2117.md",
+            "slot": "2117",
+            "matched": [
+              "Gaza"
+            ],
+            "source_url": "https://www.reuters.com/business/environment/rainstorm-kills-three-including-child-gaza-floods-wash-away-tents-displaced-2026-12-10/",
+            "source_urls": [
+              "https://www.reuters.com/business/environment/rainstorm-kills-three-including-child-gaza-floods-wash-away-tents-displaced-2026-12-10/",
+              "https://www.reuters.com/business/environment/rainstorm-kills-three-including-child-gaza-floods-wash-away-tents-displaced-2026-12-10/",
+              "https://www.reuters.com/business/environment/rainstorm-kills-three-including-child-gaza-floods-wash-away-tents-displaced-2026-12-10/",
+              "https://www.reuters.com/business/environment/rainstorm-kills-three-including-child-gaza-floods-wash-away-tents-displaced-2026-12-10/",
+              "https://www.reuters.com/business/environment/rainstorm-kills-three-including-child-gaza-floods-wash-away-tents-displaced-2026-12-10/",
+              "https://www.reuters.com/business/environment/rainstorm-kills-three-including-child-gaza-floods-wash-away-tents-displaced-2026-12-10/",
+              "https://apnews.com/article/gaza-winter-flooding-health-risks-ae4c7e30eff2c5b5561dd0dfa1d9017e"
+            ],
+            "observed_at": "2026-12-10T19:17:00Z"
+          },
+          {
+            "edition": "2026-12-11",
+            "story_id": "s-c2899354",
+            "story_title": "Israeli government vote could end Netanyahu’s tenure",
+            "source": "chatgpt/chatgpt-rolling-2117.md",
+            "slot": "2117",
+            "matched": [
+              "Gaza"
+            ],
+            "source_url": "https://www.reuters.com/world/middle-east/israeli-parliament-begins-vote-eisenkot-government-netanyahus-fate-2026-12-10/",
+            "source_urls": [
+              "https://www.reuters.com/world/middle-east/israeli-parliament-begins-vote-eisenkot-government-netanyahus-fate-2026-12-10/",
+              "https://www.reuters.com/world/middle-east/israeli-parliament-begins-vote-eisenkot-government-netanyahus-fate-2026-12-10/",
+              "https://www.reuters.com/world/middle-east/israeli-parliament-begins-vote-eisenkot-government-netanyahus-fate-2026-12-10/",
+              "https://www.reuters.com/world/middle-east/israeli-parliament-begins-vote-eisenkot-government-netanyahus-fate-2026-12-10/",
+              "https://www.reuters.com/world/middle-east/israeli-parliament-begins-vote-eisenkot-government-netanyahus-fate-2026-12-10/",
+              "https://www.reuters.com/world/middle-east/israeli-parliament-begins-vote-eisenkot-government-netanyahus-fate-2026-12-10/",
+              "https://apnews.com/live/israel-parliament-netanyahu-eisenkot-government-news-updates-12-10-2026",
+              "https://apnews.com/live/israel-parliament-netanyahu-eisenkot-government-news-updates-12-10-2026",
+              "https://apnews.com/live/israel-parliament-netanyahu-eisenkot-government-news-updates-12-10-2026"
+            ],
+            "observed_at": "2026-12-10T19:17:00Z"
+          }
+        ]
+      },
+      {
+        "id": "yemen-red-sea",
+        "name": "Yemen and the Red Sea",
+        "lat": 15.35,
+        "lon": 42.9,
+        "opened": "2026-09-06",
+        "note": "Houthi shipping interdiction and the Bab el-Mandeb approach.",
+        "status": "watch",
+        "evidence_count": 1,
+        "evidence": [
+          {
+            "edition": "2026-12-17",
+            "story_id": "s-b12cacd9",
+            "story_title": "Lead 4: Houthi projectile strikes Jazan power plant; Saudi coalition vows response",
+            "source": "grok/grok-rolling-0946.md",
+            "slot": "0946",
+            "matched": [
+              "Yemen",
+              "Houthi",
+              "Red Sea"
+            ],
+            "source_url": "https://saudiweek.com/power-restored-to-most-affected-customers-in-jazan-following-houthi-attack/",
+            "source_urls": [
+              "https://saudiweek.com/power-restored-to-most-affected-customers-in-jazan-following-houthi-attack/",
+              "https://saudiweek.com/power-restored-to-most-affected-customers-in-jazan-following-houthi-attack/",
+              "https://saudiweek.com/power-restored-to-most-affected-customers-in-jazan-following-houthi-attack/",
+              "https://saudiweek.com/power-restored-to-most-affected-customers-in-jazan-following-houthi-attack/",
+              "https://www.thenationalnews.com/news/gulf/2026/12/17/houthi-attack-disrupts-power-supplies-in-saudi-arabias-jazan-region/",
+              "https://www.thenationalnews.com/news/gulf/2026/12/17/houthi-attack-disrupts-power-supplies-in-saudi-arabias-jazan-region/",
+              "https://www.thenationalnews.com/news/gulf/2026/12/17/houthi-attack-disrupts-power-supplies-in-saudi-arabias-jazan-region/",
+              "https://www.thenationalnews.com/news/gulf/2026/12/17/houthi-attack-disrupts-power-supplies-in-saudi-arabias-jazan-region/",
+              "https://www.thenationalnews.com/news/gulf/2026/12/17/houthi-attack-disrupts-power-supplies-in-saudi-arabias-jazan-region/",
+              "https://www.jpost.com/middle-east/article-918474",
+              "https://www.jpost.com/middle-east/article-918474",
+              "https://www.jpost.com/middle-east/article-918474"
+            ],
+            "observed_at": "2026-12-17T08:46:00Z"
+          }
+        ],
+        "watch_reason": "named by 1 qualifying story/stories today, below the open bar of 2",
+        "last_open_edition": null,
+        "prior_evidence": []
+      },
+      {
+        "id": "venezuela-caribbean",
+        "name": "Venezuela and the Caribbean",
+        "lat": 10.5,
+        "lon": -66.9,
+        "opened": "2026-09-06",
+        "note": "US maritime interdiction campaign in the southern Caribbean.",
+        "status": "dormant",
+        "evidence_count": 0,
+        "evidence": []
+      },
+      {
+        "id": "taiwan-strait",
+        "name": "Taiwan Strait",
+        "lat": 24,
+        "lon": 119.5,
+        "opened": "2026-09-06",
+        "note": "Cross-strait military and blockade risk.",
+        "status": "dormant",
+        "evidence_count": 0,
+        "evidence": []
+      },
+      {
+        "id": "south-china-sea",
+        "name": "South China Sea",
+        "lat": 15,
+        "lon": 115,
+        "opened": "2026-09-06",
+        "note": "Reef and shoal confrontations on the Philippine claim lines.",
+        "status": "dormant",
+        "evidence_count": 0,
+        "evidence": []
+      },
+      {
+        "id": "korea-peninsula",
+        "name": "Korean peninsula",
+        "lat": 38,
+        "lon": 127,
+        "opened": "2026-09-06",
+        "note": "DPRK launches and the inter-Korean line.",
+        "status": "watch",
+        "evidence_count": 1,
+        "evidence": [
+          {
+            "edition": "2026-12-17",
+            "story_id": "s-ab5f4c99",
+            "story_title": "Lead 1: North Korea launches multiple close-range ballistic missiles toward the Yellow Sea",
+            "source": "grok/grok-rolling-1241.md",
+            "slot": "1241",
+            "matched": [
+              "North Korea",
+              "Pyongyang"
+            ],
+            "source_url": "https://asia.nikkei.com/politics/defense/north-korea-fires-ballistic-missiles-for-second-straight-week",
+            "source_urls": [
+              "https://asia.nikkei.com/politics/defense/north-korea-fires-ballistic-missiles-for-second-straight-week",
+              "https://en.yna.co.kr/view/AEN20261209009151315",
+              "https://en.yna.co.kr/view/AEN20261209009151315",
+              "https://en.yna.co.kr/view/AEN20261209009151315",
+              "https://en.yna.co.kr/view/AEN20261209009151315",
+              "https://en.yna.co.kr/view/AEN20261209009151315",
+              "https://www.koreaherald.com/article/10971836",
+              "https://www.koreaherald.com/article/10971836",
+              "https://www.koreaherald.com/article/10971836",
+              "https://www.koreaherald.com/article/10971836",
+              "https://biz.chosun.com/en/en-policy/2026/12/16/W6TXVBL6A5EOHMFRG5HPHBQ5WU/",
+              "https://biz.chosun.com/en/en-policy/2026/12/16/W6TXVBL6A5EOHMFRG5HPHBQ5WU/",
+              "https://biz.chosun.com/en/en-policy/2026/12/16/W6TXVBL6A5EOHMFRG5HPHBQ5WU/"
+            ],
+            "observed_at": "2026-12-16T11:41:00Z"
+          }
+        ],
+        "watch_reason": "named by 1 qualifying story/stories today, below the open bar of 2",
+        "last_open_edition": null,
+        "prior_evidence": []
+      },
+      {
+        "id": "sahel",
+        "name": "The Sahel",
+        "lat": 14,
+        "lon": 0,
+        "opened": "2026-09-06",
+        "note": "Junta belt insurgency across Mali, Burkina Faso and Niger.",
+        "status": "dormant",
+        "evidence_count": 0,
+        "evidence": []
+      },
+      {
+        "id": "sudan",
+        "name": "Sudan",
+        "lat": 15.5,
+        "lon": 32.5,
+        "opened": "2026-09-06",
+        "note": "SAF-RSF civil war and the Darfur famine belt.",
+        "status": "dormant",
+        "evidence_count": 0,
+        "evidence": []
+      },
+      {
+        "id": "kashmir",
+        "name": "Kashmir line of control",
+        "lat": 34,
+        "lon": 74.8,
+        "opened": "2026-09-06",
+        "note": "India-Pakistan exchanges across the line of control.",
+        "status": "dormant",
+        "evidence_count": 0,
+        "evidence": []
+      },
+      {
+        "id": "myanmar",
+        "name": "Myanmar",
+        "lat": 21.9,
+        "lon": 96.1,
+        "opened": "2026-09-06",
+        "note": "Post-coup civil war and the Rakhine corridor.",
+        "status": "dormant",
+        "evidence_count": 0,
+        "evidence": []
+      }
+    ]
+  },
+  "delta": {
+    "word": "easing",
+    "current": 0.3846,
+    "previous": 0.7692,
+    "previous_edition": "2026-12-13",
+    "change": -0.3846
+  },
+  "review": {
+    "not_measured": [
+      "This index measures conflict-linked market and energy stress, not conflict. Every proxy is a price, a spread or a volatility index; a war that moves no market moves this number not at all.",
+      "Flashpoint matching is deterministic keyword matching over story prose, not entity resolution. Each counted entry lists the terms that fired and the story they fired on so a wrong match is arguable."
+    ],
+    "dropped_sources": [
+      "stooq: the q/l/ CSV endpoint returned HTTP 404 on 2026-09-06 and is not a live keyless option, so no stooq term is in the registry."
+    ],
+    "superseded_specs": [
+      "SYSTEMS.md 2.7 (v1) needs a per-claim house probability and content/forecasts/<id>.json; DESIGN-v3-binary deletes the house probability and the forecasts have never existed.",
+      "DESIGN-v2-hardened 8 needs content/log/<date>/<agent>.jsonl and score-forecasts.mjs, and FINDINGS.md:106 records it as mathematically undefined at genesis."
+    ]
+  }
+}
