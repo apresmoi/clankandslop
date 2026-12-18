@@ -24,6 +24,8 @@ export const CORRECTION_TEXT_MAX = 400;
 const ENTRY_KEYS = new Set(['page', 'record', 'wrong', 'right', 'found', 'settlement']);
 const DAY = /^\d{4}-\d{2}-\d{2}$/u;
 const SLUG = /^[a-z0-9][a-z0-9-]{0,127}$/u;
+const EVIDENCE_TAG = /\[\s*E\d+\s*\]/iu;
+const INTERNAL_NEWSROOM_REF = /\b(?:room:(?:conference|assignment|filing|editorial|art|release|research)|mcp_newsroom_[a-z_]+|file_(?:article|desk)|review_article|s-[0-9a-f]{8}|(?:override|internal|draft|unpublished)\s+filing)\b/iu;
 const isStr = (v) => typeof v === 'string' && v.trim().length > 0;
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 
@@ -47,8 +49,13 @@ export function correctionFindings(name, document, { edition } = {}) {
     if (extra.length) out.push(`${at} carries unexpected key(s) [${extra.join(', ')}]`);
     if (!CORRECTION_PAGES.includes(entry.page)) out.push(`${at}.page must be one of ${CORRECTION_PAGES.join('|')}`);
     else if (!desk.pages.includes(entry.page)) out.push(`${at} corrects the ${entry.page} page, which ${correctionDesk(entry.page)} files, not ${name}: ${desk.owner} files corrections to ${desk.pages.join(' and ')} only`);
-    for (const key of ['wrong', 'right'])
+    for (const key of ['wrong', 'right']) {
       if (!isStr(entry[key]) || /\n/u.test(entry[key]) || entry[key].length > CORRECTION_TEXT_MAX) out.push(`${at}.${key} must be one line of at most ${CORRECTION_TEXT_MAX} characters`);
+      else {
+        if (EVIDENCE_TAG.test(entry[key])) out.push(`${at}.${key} must not contain raw [E#] evidence tags: corrections print outside an article evidence box, so name the public source in plain words`);
+        if (INTERNAL_NEWSROOM_REF.test(entry[key])) out.push(`${at}.${key} must not leak internal newsroom references or unpublished filing names`);
+      }
+    }
     if (isStr(entry.wrong) && isStr(entry.right) && entry.wrong.trim() === entry.right.trim()) out.push(`${at}.right must say something other than wrong`);
     const record = entry.record;
     if (!isObj(record) || !DAY.test(record.edition ?? '')) out.push(`${at}.record.edition must be the corrected edition's date, YYYY-MM-DD`);

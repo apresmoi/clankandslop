@@ -45,6 +45,11 @@ test('an entry says what was wrong, what is right and when it was found, about a
   assert.match(findings(article({ record: { edition: '2026-09-01' } })), /record\.article must name/u);
   assert.match(findings(front({ record: { edition: '2026-09-01', article: 'x' } })), /only to an article correction/u);
   assert.match(findings(article({ note: 'x' })), /unexpected key\(s\) \[note\]/u);
+  assert.match(findings(article({ right: 'Both chambers voted on Dec. 17 (PBS NewsHour [E1][E3]).' })), /raw \[E#\] evidence tags/u);
+  assert.match(findings(article({ wrong: 'The piece misquoted [E2].' })), /raw \[E#\] evidence tags/u);
+  assert.match(findings(article({ right: 'Both chambers voted on Dec. 17 (Dec. 18 override filing, PBS NewsHour).' })), /internal newsroom references/u);
+  assert.match(findings(article({ right: 'Confirmed in room:filing from s-a490f4aa.' })), /internal newsroom references/u);
+  assert.equal(findings(article({ right: 'The company disclosed the figures in its Dec. 17 SEC filing.' })), '');
   assert.match(correctionFindings('ledger.corrections', { corrections: [tape({ settlement: { call: GLM } })] }).join(), /settlement must be \{call, event_outcome\}/u);
 });
 

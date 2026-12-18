@@ -114,8 +114,10 @@ where it prints:
 File `spike.corrections` with `mcp_newsroom_file_desk` and this wake's
 `event_key`, before Caslon composes:
 `{"corrections": [{"page", "record", "wrong", "right", "found"}]}`. `wrong`
-and `right` are one plain line each; `right` names the `[En]` source or record
-that settles it; `found` is the date you found it. The document is today's
+and `right` are one plain line each; `right` names the public source or
+official record in plain words (never `[En]` tags or internal filing
+references, which do not render in a corrections box); `found` is the date you
+found it. The document is today's
 whole list: to add one, file the full list again. Tell the owner in
 `room:filing`; for a front correction, mention `@caslon` in `room:release`.
 
