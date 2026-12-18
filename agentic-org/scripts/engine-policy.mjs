@@ -54,7 +54,8 @@ export const KNOWN_ENGINES = Object.freeze([...SUPPORTED_ENGINES, ...DEFERRED_EN
 // Spawnfile's DAIMON_CODEX_WORKSPACE_NO_NETWORK_POLICY, byte for byte.
 export const CODEX_STRICT_SANDBOX = Object.freeze({ mode: 'workspace-write', networkAccess: false, webSearch: 'disabled' });
 export const CODEX_POLICY_OPTION = 'workspace-no-network';
-export const CODEX_ACCOUNT_MODEL = 'gpt-5.6-terra';
+export const CODEX_ACCOUNT_MODEL = 'gpt-6.2-sol';
+export const CODEX_REASONING_EFFORTS = Object.freeze(['low', 'medium']);
 
 // Spawnfile's DAIMON_GROK_BROKER_MODELS / _REASONING_EFFORTS and the pinned
 // worker contract bytes those two select.
@@ -112,7 +113,7 @@ export function engineDeclarationFindings(agent, engine, manifest) {
     if (options.codex_policy !== CODEX_POLICY_OPTION) findings.push(`${agent} Codex sandbox policy invalid — runtime.options.codex_policy must be ${CODEX_POLICY_OPTION}, the only value the compiler lowers into engine.codexSandbox; without it the compiled agent carries no sandbox at all`);
     if (primary?.provider !== 'openai' || primary?.auth?.method !== 'codex' || primary?.endpoint) findings.push(`${agent} Codex subscription intent invalid`);
     if (primary?.name !== CODEX_ACCOUNT_MODEL) findings.push(`${agent} Codex account model invalid: expected ${CODEX_ACCOUNT_MODEL}, found ${named(primary?.name)}`);
-    if (primary?.reasoning_effort !== undefined) findings.push(`${agent} declares reasoning_effort on a Codex model, which only a brokered Grok target accepts`);
+    if (!CODEX_REASONING_EFFORTS.includes(primary?.reasoning_effort)) findings.push(`${agent} Codex reasoning_effort invalid: ${named(primary?.reasoning_effort)} is not one of ${CODEX_REASONING_EFFORTS.join(', ')}`);
   }
   if (engine === 'grok') {
     if (options.codex_policy !== undefined) findings.push(`${agent} declares codex_policy on a Grok agent — the compiler never lowers it, so it reads as a sandbox that does not exist`);

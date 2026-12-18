@@ -5,17 +5,16 @@ import { resolve } from 'node:path';
 import { agents } from './lib.mjs';
 import { parseManifest } from './check-instruction-budget.mjs';
 import { engineByAgent } from './validate-org.mjs';
-import { CODEX_ACCOUNT_MODEL, CODEX_STRICT_SANDBOX, GROK_BROKER, SUPPORTED_ENGINES, compiledEngineFindings, engineDeclarationFindings, grokBrokerFindings } from './engine-policy.mjs';
+import { CODEX_ACCOUNT_MODEL, CODEX_POLICY_OPTION, CODEX_REASONING_EFFORTS, CODEX_STRICT_SANDBOX, GROK_BROKER, SUPPORTED_ENGINES, compiledEngineFindings, engineDeclarationFindings, grokBrokerFindings } from './engine-policy.mjs';
 
 const spawnfile = (agent) => readFileSync(resolve(import.meta.dirname, `../agents/${agent}/Spawnfile`), 'utf8');
 const manifestFor = (agent) => parseManifest(spawnfile(agent));
 
-// A Codex declaration as the organization carried it before the Grok move:
-// kept as a fixture because no agent runs on Codex today and a branch that
-// nothing exercises is a branch that quietly stops working.
-const codexManifest = () => ({
-  runtime: { name: 'daimon', options: { engine: 'codex', codex_policy: 'workspace-no-network' } },
-  execution: { model: { primary: { provider: 'openai', name: CODEX_ACCOUNT_MODEL, auth: { method: 'codex' } } }, sandbox: { mode: 'workspace' } }
+// A Grok declaration kept as a fixture because all agents run on Codex today
+// and a branch that nothing exercises is a branch that quietly stops working.
+const grokManifest = () => ({
+  runtime: { name: 'daimon', options: { engine: 'grok' } },
+  execution: { model: { primary: { provider: 'xai', name: 'grok-4.6', auth: { method: 'grok' }, reasoning_effort: 'high' } }, sandbox: { mode: 'workspace' } }
 });
 
 test('every agent is assigned a supported engine and its Spawnfile declares that same engine', () => {
@@ -27,23 +26,23 @@ test('every agent is assigned a supported engine and its Spawnfile declares that
   }
 });
 
-// The organization runs on brokered Grok. This is the assertion that says so,
-// and the one that has to be revisited, rather than silently satisfied, when an
-// agent moves onto another engine.
-test('the whole newsroom runs on the brokered Grok engine, model and effort pinned', () => {
+// The organization runs on Codex (gpt-6.2-sol, low or medium effort). This is
+// the assertion that says so, and the one that has to be revisited, rather
+// than silently satisfied, when an agent moves onto another engine.
+test('the whole newsroom runs on the Codex subscription engine, model, effort and sandbox pinned', () => {
   for (const agent of agents) {
     const manifest = manifestFor(agent), primary = manifest.execution?.model?.primary;
-    assert.equal(engineByAgent[agent], 'grok', agent);
-    assert.equal(manifest.runtime?.options?.codex_policy, undefined, agent);
-    assert.equal(primary.provider, 'xai', agent);
-    assert.equal(primary.auth?.method, 'grok', agent);
-    assert.ok(GROK_BROKER.models.includes(primary.name), `${agent} pins ${primary.name}`);
-    assert.ok(GROK_BROKER.efforts.includes(primary.reasoning_effort), `${agent} pins effort ${primary.reasoning_effort}`);
+    assert.equal(engineByAgent[agent], 'codex', agent);
+    assert.equal(manifest.runtime?.options?.codex_policy, CODEX_POLICY_OPTION, agent);
+    assert.equal(primary.provider, 'openai', agent);
+    assert.equal(primary.auth?.method, 'codex', agent);
+    assert.equal(primary.name, CODEX_ACCOUNT_MODEL, agent);
+    assert.ok(CODEX_REASONING_EFFORTS.includes(primary.reasoning_effort), `${agent} pins effort ${primary.reasoning_effort}`);
   }
 });
 
 test('a Grok declaration is refused for each thing the broker pins, one at a time', () => {
-  const base = manifestFor('foreman');
+  const base = grokManifest();
   const mutate = (change) => { const copy = structuredClone(base); change(copy); return copy; };
   const cases = [
     ['api provider substituted', (m) => { m.execution.model.primary.provider = 'openai'; }, /Grok broker auth invalid/u],
@@ -65,9 +64,10 @@ test('a Grok declaration is refused for each thing the broker pins, one at a tim
   }
 });
 
-test('the Codex branch still refuses everything it refused before the Grok move', () => {
-  assert.deepEqual(engineDeclarationFindings('brass', 'codex', codexManifest()), []);
-  const mutate = (change) => { const copy = codexManifest(); change(copy); return copy; };
+test('the Codex branch refuses every invalid auth, model, effort and sandbox mutation', () => {
+  const base = manifestFor('brass');
+  assert.deepEqual(engineDeclarationFindings('brass', 'codex', base), []);
+  const mutate = (change) => { const copy = structuredClone(base); change(copy); return copy; };
   const cases = [
     ['subscription auth dropped', (m) => { m.execution.model.primary.auth.method = 'none'; }, /Codex subscription intent invalid/u],
     ['provider substituted', (m) => { m.execution.model.primary.provider = 'xai'; }, /Codex subscription intent invalid/u],
@@ -77,7 +77,8 @@ test('the Codex branch still refuses everything it refused before the Grok move'
     // exists because of this one option, and nothing here ever read it.
     ['sandbox policy option dropped', (m) => { delete m.runtime.options.codex_policy; }, /codex_policy must be workspace-no-network/u],
     ['sandbox policy weakened', (m) => { m.runtime.options.codex_policy = 'danger-full-access'; }, /codex_policy must be workspace-no-network/u],
-    ['grok effort on a Codex model', (m) => { m.execution.model.primary.reasoning_effort = 'low'; }, /only a brokered Grok target accepts/u]
+    ['effort omitted', (m) => { delete m.execution.model.primary.reasoning_effort; }, /Codex reasoning_effort invalid/u],
+    ['effort outside allowed set', (m) => { m.execution.model.primary.reasoning_effort = 'high'; }, /Codex reasoning_effort invalid/u]
   ];
   for (const [name, change, reason] of cases) assert.match(engineDeclarationFindings('brass', 'codex', mutate(change)).join('; '), reason, name);
 });
