@@ -4,7 +4,7 @@ import test from 'node:test';
 import { validateRootDeclaration } from './validate-org.mjs';
 
 const source = readFileSync(new URL('../Spawnfile', import.meta.url), 'utf8');
-const federation = '[clank-observer, clank-luna]';
+const federation = '[clank-observer]';
 const rooms = ['conference', 'assignment', 'filing', 'sensor', 'research', 'release'];
 
 function rejects(before: string, after: string, reason: RegExp) {
@@ -14,21 +14,22 @@ function rejects(before: string, after: string, reason: RegExp) {
   assert.throws(() => validateRootDeclaration(mutated), reason);
 }
 
-test('both declared relay peers validate without creating a Luna runtime', () => {
+test('the observer is the only declared peer', () => {
   assert.doesNotThrow(() => validateRootDeclaration(source));
   const runtimeMembers = source.split('members:\n')[1].split('external_participants:')[0];
   assert.ok(!runtimeMembers.includes('luna'));
 });
 
-test('every room retains only the explicit relay peers and Luna write membership', () => {
+test('editorial rooms reject any extra peer or remote writer', () => {
   for (const room of rooms) {
     const prefix = `id: ${room}, visibility: private, write_policy: members, federation: `;
-    for (const value of ['none', 'all', '[clank-observer]', '[clank-luna]', '[rogue-peer]', '[clank-observer, clank-luna, rogue-peer]']) {
-      rejects(`${prefix}${federation}`, `${prefix}${value}`, /federate only to the observer and Luna/);
+    for (const value of ['none', 'all', '[clank-observer, clank-luna]', '[clank-luna]', '[rogue-peer]', '[clank-observer, clank-luna, rogue-peer]']) {
+      rejects(`${prefix}${federation}`, `${prefix}${value}`, /federate only to the observer/);
     }
-    const members = `${prefix}${federation}, members: [clank-luna:luna, `;
-    rejects(members, `${prefix}${federation}, members: [`, /must include the remote Luna operator/);
-    rejects(members, `${prefix}${federation}, members: [clank-luna:luna, clank-luna:impostor, `, /unauthorized remote member/);
+    const members = `${prefix}${federation}, members: [`;
+    for (const remote of ['clank-luna:luna', 'clank-observer:watcher']) {
+      rejects(members, `${members}${remote}, `, /unauthorized remote member/);
+    }
   }
 });
 
@@ -41,13 +42,12 @@ test('an extra or duplicate relay pairing fails', () => {
     '          token_secret: CLANK_MOLTNET_PAIR_ROGUE_TOKEN',
     '          relay: { url: "wss://rogue.invalid", room: rogue-room, token_secret: CLANK_MOLTNET_RELAY_ROGUE_TOKEN }',
     entry,
-  ].join('\n'), /exactly the observer and Luna pairings/);
-  rejects('        - id: clank-luna', entry, /exactly the observer and Luna pairings/);
+  ].join('\n'), /only the observer pairing/);
+  rejects(entry, [entry, entry].join('\n'), /only the observer pairing/);
 });
 
 for (const [id, suffix, room] of [
   ['clank-observer', 'OBSERVER', 'VdoP-HC5isGQksHo5dYpnQ'],
-  ['clank-luna', 'LUNA', 'JevE69AjzwXEk6fCBxAsug'],
 ]) {
   test(`${id} preserves pair-only credentials, its identity and relay coordinates`, () => {
     const token = `{ id: ${id}, secret: CLANK_MOLTNET_PAIR_${suffix}_TOKEN, scopes: [pair] }`;
@@ -63,29 +63,16 @@ for (const [id, suffix, room] of [
   });
 }
 
-const machines = '- { id: machines, visibility: private, write_policy: members, federation: [clank-luna], members: [clank-luna:luna, ops] }';
-const newsroomAgents = ['klaxon', 'cogsworth', 'sprockett', 'foreman', 'graves', 'tinkerton', 'vesta', 'brass', 'spike', 'ledger', 'caslon', 'pressman'];
+const machines = '- { id: machines, visibility: private, write_policy: members, federation: none, members: [ops] }';
 
-test('machines is private to Luna and ops: never federated to the public observer, no newsroom agent member', () => {
-  const declared = source.split('\n').filter((line) => line.includes('{ id: machines,'));
-  assert.equal(declared.length, 1);
-  const [, federationList, memberList] = /federation: \[([^\]]*)\], members: \[([^\]]*)\]/u.exec(declared[0]) ?? [];
-  const members = memberList.split(',').map((item) => item.trim());
-  assert.deepEqual(federationList.split(',').map((item) => item.trim()), ['clank-luna']);
-  assert.ok(!declared[0].includes('clank-observer'));
-  assert.deepEqual(members.filter((member) => newsroomAgents.includes(member) || ['gatherer', 'research-sensor'].includes(member)), []);
-  assert.deepEqual(members.sort(), ['clank-luna:luna', 'ops']);
-});
-
-test('every way machines could reach the public mirror or wake an agent fails validation', () => {
-  for (const federation of ['[clank-observer, clank-luna]', '[clank-luna, clank-observer]', '[clank-observer]', 'all', 'none', '[rogue-peer]']) {
-    rejects('federation: [clank-luna], members: [clank-luna:luna, ops]', `federation: ${federation}, members: [clank-luna:luna, ops]`, /machines must federate only to Luna/);
+test('operational errors stay local to ops', () => {
+  for (const peer of ['[clank-observer]', '[clank-luna]', 'all', '[rogue-peer]']) {
+    rejects(machines, machines.replace('federation: none', `federation: ${peer}`), /machines must stay local/);
   }
-  for (const member of [...newsroomAgents, 'gatherer', 'research-sensor', 'clank-observer:watcher']) {
-    rejects('members: [clank-luna:luna, ops] }', `members: [clank-luna:luna, ops, ${member}] }`, /machines members must be exactly Luna and ops/);
+  for (const member of ['klaxon', 'brass', 'gatherer', 'research-sensor', 'clank-observer:watcher', 'clank-luna:luna']) {
+    rejects(machines, machines.replace('[ops]', `[ops, ${member}]`), /only ops/);
   }
-  rejects('members: [clank-luna:luna, ops] }', 'members: [ops] }', /machines members must be exactly Luna and ops/);
-  rejects('members: [clank-luna:luna, ops] }', 'members: [clank-luna:luna] }', /machines members must be exactly Luna and ops/);
+  rejects(machines, machines.replace('[ops]', '[clank-luna:luna]'), /only ops/);
   rejects(machines, machines.replace('visibility: private', 'visibility: public'), /room federation declarations invalid/);
   rejects(`      ${machines}\n`, '', /room federation declarations invalid/);
 });

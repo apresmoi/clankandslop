@@ -52,7 +52,7 @@ function assertWritable(agent, text, where) {
 test('the org Spawnfile declares the seven rooms this test reads', () => {
   assert.deepEqual([...ROOMS.keys()].sort(), ['assignment', 'conference', 'filing', 'machines', 'release', 'research', 'sensor']);
   // room:machines is the operator's error channel: no agent writes or reads it.
-  assert.deepEqual([...ROOMS.get('machines')].sort(), ['clank-luna:luna', 'ops']);
+  assert.deepEqual([...ROOMS.get('machines')].sort(), ['ops']);
   // The P0 itself: no writer can write room:release.
   for (const writer of WRITERS) assert.equal(writable(writer, 'release'), false, `${writer} unexpectedly writes room:release`);
 });

@@ -160,7 +160,7 @@ checkpoints; agents coordinate through six Moltnet rooms:
 `conference`, `assignment`, `filing`, `sensor`, `research` and `release`.
 A seventh room, `machines`, is not a newsroom room: the host's `ops` reporter
 posts operational errors there for the operator. No agent is a member, so it
-wakes nobody, and it federates only to Luna, never to the public observer.
+wakes nobody, and stays local to the newsroom. Only ops belongs to it.
 Actionable `@agent-id` mentions queue work; informational updates should avoid
 unnecessary mentions. An agent may poll its own bounded build job.
 

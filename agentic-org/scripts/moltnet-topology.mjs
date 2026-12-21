@@ -1,10 +1,8 @@
 import { agents, assert, reporters } from './lib.mjs';
 
 // The Moltnet topology of the cloud newsroom: tokens, relay pairings and rooms.
-// Every newsroom room federates to both relay peers. `machines` is the one
-// exception: it carries operational errors for the operator, so it federates
-// only to Luna and must never reach clank-observer, which feeds the public
-// mirror. No newsroom agent is a member, so nothing posted there wakes one.
+// The observer receives the six editorial rooms. Operational errors stay
+// in the local machines room, where only ops has membership.
 // klaxon is here because it declares `allowed_wake_senders: [research-sensor]`
 // on its DM surface, i.e. the org expects the sensor to be able to reach it.
 // It cannot: Spawnfile never emits `outbound_dm_peers`, so every DM the sensor
@@ -13,13 +11,11 @@ import { agents, assert, reporters } from './lib.mjs';
 // Ledger asks the sensor about due forecast calls itself (ledger-research.mjs).
 export const researchMembers = new Set(['gatherer', 'research-sensor', 'klaxon', ...reporters, 'brass', 'ledger']);
 
-// Pin both independent relay peers; neither is a runtime dependency.
+// Pin the read-only mirror destination.
 const DECLARED_PAIRINGS = [
   { id: 'clank-observer', name: 'Clank & Slop Observer', pairSecret: 'CLANK_MOLTNET_PAIR_OBSERVER_TOKEN', relaySecret: 'CLANK_MOLTNET_RELAY_OBSERVER_TOKEN', room: 'VdoP-HC5isGQksHo5dYpnQ' },
-  { id: 'clank-luna', name: 'Luna operator liaison', pairSecret: 'CLANK_MOLTNET_PAIR_LUNA_TOKEN', relaySecret: 'CLANK_MOLTNET_RELAY_LUNA_TOKEN', room: 'JevE69AjzwXEk6fCBxAsug' },
 ];
 const RELAY_URL = 'wss://moltnet-relay.alicenet.workers.dev';
-const LUNA_MEMBER = 'clank-luna:luna';
 
 export function declaredPairings(bytes) {
   const lines = bytes.split('\n');
@@ -43,8 +39,8 @@ const csv = (value) => value.split(',').map((item) => item.trim()).filter(Boolea
 
 export function validateMachinesRoom(room) {
   assert(room !== undefined, 'machines room declaration missing');
-  assert(room.federation === '[clank-luna]', 'machines must federate only to Luna, never to the public observer');
-  assert(room.members.length === 2 && room.members.includes(LUNA_MEMBER) && room.members.includes('ops'), 'machines members must be exactly Luna and ops');
+  assert(room.federation === 'none', 'machines must stay local');
+  assert(room.members.length === 1 && room.members[0] === 'ops', 'only ops may belong to machines');
 }
 
 export function validateMoltnetTopology(bytes) {
@@ -66,9 +62,9 @@ export function validateMoltnetTopology(bytes) {
   assert(researchSensor?.secret === 'CLANK_MOLTNET_RESEARCH_SENSOR_TOKEN' && researchSensor.scopes.join(',') === 'attach,observe,write' && researchSensor.agents.join(',') === 'research-sensor', 'research sensor token boundary invalid');
   const ops = tokens.get('ops');
   assert(ops?.secret === 'CLANK_MOLTNET_OPS_TOKEN' && ops.scopes.join(',') === 'attach,observe,write' && ops.agents.join(',') === 'ops', 'operational error reporter token boundary invalid');
-  assert(tokens.size === agents.length + 7, 'unexpected Moltnet token declaration');
+  assert(tokens.size === agents.length + 6, 'unexpected Moltnet token declaration');
   const pairings = declaredPairings(bytes);
-  assert(pairings.length === DECLARED_PAIRINGS.length && new Set(pairings.map(pairing => pairing.id)).size === pairings.length, 'cloud Moltnet must declare exactly the observer and Luna pairings');
+  assert(pairings.length === DECLARED_PAIRINGS.length && new Set(pairings.map(pairing => pairing.id)).size === pairings.length, 'cloud Moltnet must declare only the observer pairing');
   for (const expected of DECLARED_PAIRINGS) {
     const pairing = pairings.find(candidate => candidate.id === expected.id);
     assert(pairing?.remote_network_id === expected.id && pairing.remote_network_name === expected.name && pairing.token_secret === expected.pairSecret, `${expected.id} pairing identity invalid`);
@@ -91,13 +87,12 @@ export function validateMoltnetTopology(bytes) {
   assert(conference !== undefined && !conference.members.includes('gatherer') && !conference.members.includes('research-sensor'), 'conference room must exclude external feeds');
   for (const [id, room] of rooms) {
     if (id === MACHINES_ROOM) continue;
-    assert(room.federation === '[clank-observer, clank-luna]', `${id} must federate only to the observer and Luna pairings`);
-    assert(room.members.includes(LUNA_MEMBER), `${id} must include the remote Luna operator`);
-    assert(room.members.filter(member => member.includes(':')).every(member => member === LUNA_MEMBER), `${id} has an unauthorized remote member`);
+    assert(room.federation === '[clank-observer]', `${id} must federate only to the observer`);
+    assert(!room.members.some(member => member.includes(':')), `${id} has an unauthorized remote member`);
   }
   assert(rooms.get('assignment')?.members.includes('gatherer'), 'assignment kickoff participant invalid');
   const research = rooms.get('research');
   assert(research?.members.includes('research-sensor'), 'research sensor local identity invalid');
   validateMachinesRoom(rooms.get(MACHINES_ROOM));
-  assert(research && new Set(research.members).size === researchMembers.size + 1 && research.members.every((member) => member === LUNA_MEMBER || researchMembers.has(member)), 'research room membership invalid');
+  assert(research && research.members.length === researchMembers.size && new Set(research.members).size === researchMembers.size && research.members.every((member) => researchMembers.has(member)), 'research room membership invalid');
 }
