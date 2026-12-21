@@ -295,9 +295,9 @@ test('root declaration keeps Moltnet durable, authenticated, direct and secret-b
   assert.throws(() => validateRootDeclaration(root.replace('scopes: [attach, observe, write]', 'scopes: [attach, write]')), /Moltnet token boundary/);
   assert.throws(() => validateRootDeclaration(root.replace('scopes: [observe]', 'scopes: [observe, write]')), /observe-only console token/);
   assert.throws(() => validateRootDeclaration(root.replace('secret: CLANK_MOLTNET_RESEARCH_SENSOR_TOKEN', 'secret: CLANK_MOLTNET_GATHERER_TOKEN')), /research sensor token boundary/);
-  assert.throws(() => validateRootDeclaration(root.replace('federation: [clank-observer, clank-luna]', 'federation: [legacy-peer]')), /federate only to the observer and Luna pairings/);
+  assert.throws(() => validateRootDeclaration(root.replace('federation: [clank-observer]', 'federation: [legacy-peer]')), /federate only to the observer/);
   assert.throws(() => validateRootDeclaration(root.replace(', research-sensor, klaxon', ', klaxon')), /research sensor local identity/);
-  assert.throws(() => validateRootDeclaration(root.replace('members: [clank-luna:luna, gatherer, klaxon', 'members: [clank-luna:luna, klaxon')), /assignment kickoff participant/);
+  assert.throws(() => validateRootDeclaration(root.replace('members: [gatherer, klaxon', 'members: [klaxon')), /assignment kickoff participant/);
 });
 test('runtime and provision fail closed', () => { assert.equal(checkRuntime({}).ok, false); assert.throws(() => provision({ edition: '2026-08-16', privateRoot: '/tmp/nope', env: {} }), /runtime admission denied/); });
 test('runtime rejects a repository private root and shared isolation paths', () => { const bad = { CLANK_PRIVATE_ROOT: process.cwd(), CLANK_WORLD_SCOUT_HOME: process.cwd(), CLANK_KLAXON_HOME: process.cwd() }; assert.match(checkRuntime(bad).missing.join(','), /private-root|not-isolated/); });
