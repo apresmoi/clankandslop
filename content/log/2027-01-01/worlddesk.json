@@ -1,0 +1,1270 @@
+{
+  "version": "clank.worlddesk-trace.v1",
+  "edition": "2027-01-01",
+  "generated_at": "2027-01-01T08:49:57Z",
+  "reads": {
+    "what": "The World Desk numbers on the masthead ear and the WorldGlyph caption, and how each was produced.",
+    "escalation_index": "escalation_index = (sum of severity over registry proxies past their frozen threshold) / (sum of severity over all registry proxies). It measures conflict-linked market and energy stress over this fixed population, on a 0-1 scale. It is not a forecast and not a count of wars. Thresholds were frozen before this reading: each threshold is that series' p80 over the 5 years ending at minted_at, computed by sensors/automation/mint-escalation-registry.mjs.",
+    "open_conflicts": "Corroborated in THIS edition's story corpus by at least `open_min_stories` distinct stories, each carrying at least one source URL in its own prepared filing block. A story with no retrievable URL is not corroboration.",
+    "watch": "One of the two mechanically distinct reasons to keep an eye on a place: either it drew at least `watch_min_stories` qualifying stories this edition but fell short of the `open` bar (named, not yet stood up), or it met the `open` bar on one of the previous `watch_window_editions` editions and drew no qualifying story today. The trace records which of the two fired for every watch entry.",
+    "delta": "Computed against the previous DERIVED reading only. The escalation values published before this trace existed (0.72 across thirteen editions, 0.68 on 2026-09-05) were never computed and are not comparable, so the first derived edition prints \"first reading\" rather than a direction against a number that was never a measurement."
+  },
+  "escalation": {
+    "registry": {
+      "version": "clank.escalation-registry.v1",
+      "rev": 1,
+      "sha256": "f90f34f927ef6aa4a51fa9d4f7230bf3db98d1125162547ecc9332a5570fa7cc",
+      "minted_at": "2026-09-06"
+    },
+    "formula": "index = sum(severity where triggering) / sum(severity over all entries)",
+    "index": 0.2308,
+    "numerator": 3,
+    "denominator": 13,
+    "triggering": 2,
+    "proxies": 7,
+    "unresolved": [],
+    "terms": [
+      {
+        "id": "brent",
+        "label": "Brent crude, USD/bbl",
+        "series_id": "DCOILBRENTEU",
+        "source": "FRED",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU",
+        "severity": 3,
+        "op": "gte",
+        "threshold": 93.44,
+        "threshold_basis": {
+          "rule": "p80 of the series' own observations over the 5 years ending at mint",
+          "percentile": 80,
+          "window_years": 5,
+          "window_start": "2021-09-05",
+          "window_end": "2026-09-06",
+          "observations": 1261,
+          "minted_at": "2026-09-06"
+        },
+        "max_stale_days": 10,
+        "state": "not_triggering",
+        "observed": 88.09,
+        "observed_at": "2026-12-29",
+        "stale_days": 3,
+        "contributes": 0,
+        "reason": "88.09 >= 93.44 is false"
+      },
+      {
+        "id": "wti",
+        "label": "WTI crude, USD/bbl",
+        "series_id": "DCOILWTICO",
+        "source": "FRED",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILWTICO",
+        "severity": 1,
+        "op": "gte",
+        "threshold": 88.334,
+        "threshold_basis": {
+          "rule": "p80 of the series' own observations over the 5 years ending at mint",
+          "percentile": 80,
+          "window_years": 5,
+          "window_start": "2021-09-05",
+          "window_end": "2026-09-06",
+          "observations": 1245,
+          "minted_at": "2026-09-06"
+        },
+        "max_stale_days": 10,
+        "state": "not_triggering",
+        "observed": 80.9,
+        "observed_at": "2026-12-29",
+        "stale_days": 3,
+        "contributes": 0,
+        "reason": "80.9 >= 88.334 is false"
+      },
+      {
+        "id": "diesel",
+        "label": "US retail diesel, USD/gal",
+        "series_id": "GASDESW",
+        "source": "FRED",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GASDESW",
+        "severity": 2,
+        "op": "gte",
+        "threshold": 5.033,
+        "threshold_basis": {
+          "rule": "p80 of the series' own observations over the 5 years ending at mint",
+          "percentile": 80,
+          "window_years": 5,
+          "window_start": "2021-09-05",
+          "window_end": "2026-09-06",
+          "observations": 261,
+          "minted_at": "2026-09-06"
+        },
+        "max_stale_days": 14,
+        "state": "not_triggering",
+        "observed": 4.708,
+        "observed_at": "2026-12-28",
+        "stale_days": 4,
+        "contributes": 0,
+        "reason": "4.708 >= 5.033 is false"
+      },
+      {
+        "id": "natgas",
+        "label": "Henry Hub natural gas, USD/mmBtu",
+        "series_id": "DHHNGSP",
+        "source": "FRED",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DHHNGSP",
+        "severity": 2,
+        "op": "gte",
+        "threshold": 4.904,
+        "threshold_basis": {
+          "rule": "p80 of the series' own observations over the 5 years ending at mint",
+          "percentile": 80,
+          "window_years": 5,
+          "window_start": "2021-09-05",
+          "window_end": "2026-09-06",
+          "observations": 1245,
+          "minted_at": "2026-09-06"
+        },
+        "max_stale_days": 10,
+        "state": "not_triggering",
+        "observed": 2.62,
+        "observed_at": "2026-12-29",
+        "stale_days": 3,
+        "contributes": 0,
+        "reason": "2.62 >= 4.904 is false"
+      },
+      {
+        "id": "vix",
+        "label": "CBOE volatility index",
+        "series_id": "VIXCLS",
+        "source": "FRED",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
+        "severity": 2,
+        "op": "gte",
+        "threshold": 22.96,
+        "threshold_basis": {
+          "rule": "p80 of the series' own observations over the 5 years ending at mint",
+          "percentile": 80,
+          "window_years": 5,
+          "window_start": "2021-09-05",
+          "window_end": "2026-09-06",
+          "observations": 1286,
+          "minted_at": "2026-09-06"
+        },
+        "max_stale_days": 7,
+        "state": "not_triggering",
+        "observed": 16.82,
+        "observed_at": "2026-12-30",
+        "stale_days": 2,
+        "contributes": 0,
+        "reason": "16.82 >= 22.96 is false"
+      },
+      {
+        "id": "hy_oas",
+        "label": "US high-yield option-adjusted spread, pct",
+        "series_id": "BAMLH0A0HYM2",
+        "source": "FRED",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2",
+        "severity": 2,
+        "op": "gte",
+        "threshold": 3.388,
+        "threshold_basis": {
+          "rule": "p80 of the series' own observations over the 5 years ending at mint",
+          "percentile": 80,
+          "window_years": 5,
+          "window_start": "2021-09-05",
+          "window_end": "2026-09-06",
+          "observations": 787,
+          "minted_at": "2026-09-06"
+        },
+        "max_stale_days": 7,
+        "state": "triggering",
+        "observed": 3.56,
+        "observed_at": "2026-12-30",
+        "stale_days": 2,
+        "contributes": 2,
+        "reason": "3.56 >= 3.388 is true"
+      },
+      {
+        "id": "usd_broad",
+        "label": "Broad trade-weighted US dollar index",
+        "series_id": "DTWEXBGS",
+        "source": "FRED",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS",
+        "severity": 1,
+        "op": "gte",
+        "threshold": 123.2115,
+        "threshold_basis": {
+          "rule": "p80 of the series' own observations over the 5 years ending at mint",
+          "percentile": 80,
+          "window_years": 5,
+          "window_start": "2021-09-05",
+          "window_end": "2026-09-06",
+          "observations": 1245,
+          "minted_at": "2026-09-06"
+        },
+        "max_stale_days": 14,
+        "state": "triggering",
+        "observed": 125.3748,
+        "observed_at": "2026-12-24",
+        "stale_days": 8,
+        "contributes": 1,
+        "reason": "125.3748 >= 123.2115 is true"
+      }
+    ],
+    "fetch_receipts": [
+      {
+        "id": "brent",
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU",
+        "fetched_at": "2027-01-01T08:49:56Z",
+        "http_status": 200,
+        "bytes": 171035,
+        "sha256": "26cfe358debe1d4fb104c467b602961e2951fa676e5b3915a2def08c4d4a07da",
+        "cached": false
+      },
+      {
+        "id": "wti",
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILWTICO",
+        "fetched_at": "2027-01-01T08:49:56Z",
+        "http_status": 200,
+        "bytes": 176805,
+        "sha256": "7467b65414fef769e2c7c735d1cdbe08a880a2c26794e36e6cf5a88a4bffebad",
+        "cached": false
+      },
+      {
+        "id": "diesel",
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GASDESW",
+        "fetched_at": "2027-01-01T08:49:56Z",
+        "http_status": 200,
+        "bytes": 29112,
+        "sha256": "d8964f737e62bd98aabff5159a0103c2de25300163b906a15e3b0a753774fd3c",
+        "cached": false
+      },
+      {
+        "id": "natgas",
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DHHNGSP",
+        "fetched_at": "2027-01-01T08:49:57Z",
+        "http_status": 200,
+        "bytes": 117001,
+        "sha256": "09448f015f95534ed1ff33668ae3ba5b47922c9e027ae67393e93052c27145eb",
+        "cached": false
+      },
+      {
+        "id": "vix",
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
+        "fetched_at": "2027-01-01T08:49:57Z",
+        "http_status": 200,
+        "bytes": 162513,
+        "sha256": "9bb096fdfe20e256429a6b7af4aa7e2ebc21f77f1f0bcc249dfeda4de33ee041",
+        "cached": false
+      },
+      {
+        "id": "hy_oas",
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2",
+        "fetched_at": "2027-01-01T08:49:57Z",
+        "http_status": 200,
+        "bytes": 12662,
+        "sha256": "6565e0bc0f1e1f845d9ef73042066f4ecaa1aabb7a290aeb35fc8ca167763003",
+        "cached": false
+      },
+      {
+        "id": "usd_broad",
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS",
+        "fetched_at": "2027-01-01T08:49:57Z",
+        "http_status": 200,
+        "bytes": 105693,
+        "sha256": "c06a576d0480671d91094a280a3a8e7779cbd71c27eb610dd4bfbbfc2d474cd4",
+        "cached": false
+      }
+    ]
+  },
+  "flashpoints": {
+    "registry": {
+      "version": "clank.flashpoint-registry.v1",
+      "rev": 1,
+      "sha256": "2d0de347e0d3f7a6377969f1e365de21f24dad5a16d392be0f6b7c51ecd24dd8"
+    },
+    "policy": {
+      "open_min_stories": 2,
+      "watch_min_stories": 1,
+      "watch_window_editions": 7
+    },
+    "stories_scanned": 45,
+    "open_conflicts": 4,
+    "watch": 4,
+    "dormant": 5,
+    "entries": [
+      {
+        "id": "hormuz-gulf",
+        "name": "Strait of Hormuz and the Gulf",
+        "lat": 26.57,
+        "lon": 56.25,
+        "opened": "2026-09-06",
+        "note": "US-Iran maritime exchange: tanker strikes, Kharg, IRGC-linked shadow fleet.",
+        "status": "open",
+        "evidence_count": 3,
+        "evidence": [
+          {
+            "edition": "2027-01-01",
+            "story_id": "s-39307215",
+            "story_title": "Lead 2: Iran FM Araqchi says forces “locked and loaded” / “ready for war” as Trump reportedly weighs new…",
+            "source": "grok/grok-rolling-1550.md",
+            "slot": "1550",
+            "matched": [
+              "Hormuz"
+            ],
+            "source_url": "https://www.bbc.com/news/articles/c6zjjnpp0nmko",
+            "source_urls": [
+              "https://www.bbc.com/news/articles/c6zjjnpp0nmko",
+              "https://www.bbc.com/news/articles/c6zjjnpp0nmko",
+              "https://www.bbc.com/news/articles/c6zjjnpp0nmko",
+              "https://www.bbc.com/news/articles/c6zjjnpp0nmko",
+              "https://www.bbc.com/news/articles/c6zjjnpp0nmko",
+              "https://www.bbc.com/news/articles/c6zjjnpp0nmko",
+              "https://www.bbc.com/news/articles/c6zjjnpp0nmko",
+              "https://www.bbc.com/news/articles/c6zjjnpp0nmko",
+              "https://www.bbc.com/news/articles/c6zjjnpp0nmko",
+              "https://www.thehindu.com/news/international/iran-loaded-locked-as-trump-reportedly-mulls-new-strikes/article71876710.ece",
+              "https://www.thehindu.com/news/international/iran-loaded-locked-as-trump-reportedly-mulls-new-strikes/article71876710.ece",
+              "https://www.thehindu.com/news/international/iran-loaded-locked-as-trump-reportedly-mulls-new-strikes/article71876710.ece",
+              "https://www.thehindu.com/news/international/iran-loaded-locked-as-trump-reportedly-mulls-new-strikes/article71876710.ece"
+            ],
+            "observed_at": "2026-12-31T14:50:00Z"
+          },
+          {
+            "edition": "2027-01-01",
+            "story_id": "s-3b73b05d",
+            "story_title": "Brent gains 6% as Iran warns Washington against renewed strikes",
+            "source": "chatgpt/chatgpt-rolling-1519.md",
+            "slot": "1519",
+            "matched": [
+              "Hormuz"
+            ],
+            "source_url": "https://www.aljazeera.com/economy/2026/12/31/oil-prices-spike-after-reports-trump-considering-new-strikes-on-iran",
+            "source_urls": [
+              "https://www.aljazeera.com/economy/2026/12/31/oil-prices-spike-after-reports-trump-considering-new-strikes-on-iran",
+              "https://www.aa.com.tr/en/economy/oil-prices-extend-gains-to-over-5-as-iran-reports-7-tanker-fires-in-strait-of-hormuz/4176887",
+              "https://www.aa.com.tr/en/economy/oil-prices-extend-gains-to-over-5-as-iran-reports-7-tanker-fires-in-strait-of-hormuz/4176887",
+              "https://live.euronext.com/en/financial-news/oil-prices-6-after-report-us-weighing-new-iran-strikes",
+              "https://live.euronext.com/en/financial-news/oil-prices-6-after-report-us-weighing-new-iran-strikes",
+              "https://live.euronext.com/en/financial-news/oil-prices-6-after-report-us-weighing-new-iran-strikes",
+              "https://www.theguardian.com/business/live/2026/dec/31/stock-markets-2926-ftse-100-wall-street-europe-gold-oil-bitcoin-latest-news-updates",
+              "https://gulfnews.com/world/mena/iran-warns-us-it-is-loaded-and-locked-for-fresh-attacks-1.500801633",
+              "https://gulfnews.com/world/mena/iran-warns-us-it-is-loaded-and-locked-for-fresh-attacks-1.500801633",
+              "https://indianexpress.com/article/world/iran-us-war-donald-trump-strikes-hormuz-explained-11028566/",
+              "https://www.axios.com/2026/12/30/trump-iran-meeting-national-security-team"
+            ],
+            "observed_at": "2026-12-31T14:19:00Z"
+          },
+          {
+            "edition": "2027-01-01",
+            "story_id": "s-e9e4ea04",
+            "story_title": "Trump says renewed Iran strikes are not imminent after reports of explosions",
+            "source": "chatgpt/chatgpt-rolling-0923.md",
+            "slot": "0923",
+            "matched": [
+              "Hormuz"
+            ],
+            "source_url": "https://www.jpost.com/international/article-920024",
+            "source_urls": [
+              "https://www.jpost.com/international/article-920024",
+              "https://www.jpost.com/international/article-920024",
+              "https://www.jpost.com/international/article-920024",
+              "https://aa.com.tr/en/middle-east/iran-denies-reports-of-strikes-on-bandar-abbas-airport-other-areas-in-south/4177602",
+              "https://aa.com.tr/en/middle-east/iran-denies-reports-of-strikes-on-bandar-abbas-airport-other-areas-in-south/4177602",
+              "https://aa.com.tr/en/middle-east/iran-denies-reports-of-strikes-on-bandar-abbas-airport-other-areas-in-south/4177602",
+              "https://www.mediaite.com/media/news/watch-trump-tells-reporters-at-mar-a-lago-nye-bash-iran-is-misbehaving-but-wont-say-if-strikes-are-imminent/",
+              "https://www.mediaite.com/media/news/watch-trump-tells-reporters-at-mar-a-lago-nye-bash-iran-is-misbehaving-but-wont-say-if-strikes-are-imminent/",
+              "https://www.mediaite.com/media/news/watch-trump-tells-reporters-at-mar-a-lago-nye-bash-iran-is-misbehaving-but-wont-say-if-strikes-are-imminent/",
+              "https://www.straitstimes.com/world/united-states/trump-says-no-attacks-imminent-but-iran-is-misbehaving",
+              "https://www.straitstimes.com/world/united-states/trump-says-no-attacks-imminent-but-iran-is-misbehaving",
+              "https://www.straitstimes.com/world/united-states/trump-says-no-attacks-imminent-but-iran-is-misbehaving",
+              "https://www.iranintl.com/en/202701011812",
+              "https://www.iranintl.com/en/202701011812"
+            ],
+            "observed_at": "2027-01-01T08:23:00Z"
+          }
+        ]
+      },
+      {
+        "id": "lebanon-south",
+        "name": "Southern Lebanon",
+        "lat": 33.27,
+        "lon": 35.2,
+        "opened": "2026-09-06",
+        "note": "Israel-Hezbollah strike exchange across the Litani and the Bekaa.",
+        "status": "watch",
+        "evidence_count": 1,
+        "evidence": [
+          {
+            "edition": "2027-01-01",
+            "story_id": "s-c730958c",
+            "story_title": "Lead 2: UNIFIL concludes 48-year mandate on 31 December; year-long orderly drawdown and withdrawal begins 1…",
+            "source": "grok/grok-rolling-1841.md",
+            "slot": "1841",
+            "matched": [
+              "southern Lebanon"
+            ],
+            "source_url": "https://unifil.unmissions.org/en/unifil-faqs",
+            "source_urls": [
+              "https://unifil.unmissions.org/en/unifil-faqs",
+              "https://www.un.org/sg/en/content/sg/statements/2026-12-30/statement-attributable-the-spokesperson-for-the-secretary-general-the-conclusion-of-unifils-mandate",
+              "https://www.un.org/sg/en/content/sg/statements/2026-12-30/statement-attributable-the-spokesperson-for-the-secretary-general-the-conclusion-of-unifils-mandate",
+              "https://www.un.org/sg/en/content/sg/statements/2026-12-30/statement-attributable-the-spokesperson-for-the-secretary-general-the-conclusion-of-unifils-mandate",
+              "https://www.un.org/sg/en/content/sg/statements/2026-12-30/statement-attributable-the-spokesperson-for-the-secretary-general-the-conclusion-of-unifils-mandate",
+              "https://www.un.org/sg/en/content/sg/statements/2026-12-30/statement-attributable-the-spokesperson-for-the-secretary-general-the-conclusion-of-unifils-mandate",
+              "https://www.un.org/sg/en/content/sg/statements/2026-12-30/statement-attributable-the-spokesperson-for-the-secretary-general-the-conclusion-of-unifils-mandate",
+              "https://unifil.unmissions.org/en",
+              "https://unifil.unmissions.org/en",
+              "https://news.un.org/en/story/2026/12/1169041",
+              "https://news.un.org/en/story/2026/12/1169041",
+              "https://news.un.org/en/story/2026/12/1169041"
+            ],
+            "observed_at": "2026-12-31T17:41:00Z"
+          }
+        ],
+        "watch_reason": "named by 1 qualifying story/stories today, below the open bar of 2",
+        "last_open_edition": null,
+        "prior_evidence": []
+      },
+      {
+        "id": "ukraine-russia",
+        "name": "Ukraine-Russia front",
+        "lat": 48.5,
+        "lon": 35,
+        "opened": "2026-09-06",
+        "note": "Front line, deep strikes, and the Zaporizhzhia plant.",
+        "status": "open",
+        "evidence_count": 13,
+        "evidence": [
+          {
+            "edition": "2027-01-01",
+            "story_id": "s-0378ea88",
+            "story_title": "Lead 4: Mutual accusations of New Year ceasefire violations (Russia cites 420 Ukrainian) as 1,400 POWs…",
+            "source": "grok/grok-rolling-1841.md",
+            "slot": "1841",
+            "matched": [
+              "Ukraine",
+              "Kyiv",
+              "Kharkiv"
+            ],
+            "source_url": "https://www.themoscowtimes.com/2026/12/31/russia-and-ukraine-accuse-each-other-of-violating-new-years-ceasefire-as-a812647",
+            "source_urls": [
+              "https://www.themoscowtimes.com/2026/12/31/russia-and-ukraine-accuse-each-other-of-violating-new-years-ceasefire-as-a812647",
+              "https://www.themoscowtimes.com/2026/12/31/russia-and-ukraine-accuse-each-other-of-violating-new-years-ceasefire-as-a812647",
+              "https://www.kyivpost.com/post/94303",
+              "https://www.kyivpost.com/post/94303",
+              "https://www.kyivpost.com/post/94303",
+              "https://www.kyivpost.com/post/94303",
+              "https://www.kyivpost.com/post/94303",
+              "https://www.cnn.com/2026/12/30/europe/russia-strikes-ukraine-power-new-year-ceasefire-intl-hnk",
+              "https://www.cnn.com/2026/12/30/europe/russia-strikes-ukraine-power-new-year-ceasefire-intl-hnk",
+              "https://www.cnn.com/2026/12/30/europe/russia-strikes-ukraine-power-new-year-ceasefire-intl-hnk",
+              "https://www.cnn.com/2026/12/30/europe/russia-strikes-ukraine-power-new-year-ceasefire-intl-hnk",
+              "https://www.cnn.com/2026/12/30/europe/russia-strikes-ukraine-power-new-year-ceasefire-intl-hnk"
+            ],
+            "observed_at": "2026-12-31T17:41:00Z"
+          },
+          {
+            "edition": "2027-01-01",
+            "story_id": "s-0edab53e",
+            "story_title": "Russia and Ukraine complete the remaining 350-for-350 exchange",
+            "source": "chatgpt/chatgpt-rolling-1519.md",
+            "slot": "1519",
+            "matched": [
+              "Ukraine"
+            ],
+            "source_url": "https://sputnik.by/20261231/rossiya-i-ukraina-proveli-finalnyy-etap-krupneyshego-obmena-voennoplennymi-1114273069.html",
+            "source_urls": [
+              "https://sputnik.by/20261231/rossiya-i-ukraina-proveli-finalnyy-etap-krupneyshego-obmena-voennoplennymi-1114273069.html",
+              "https://sputnik.by/20261231/rossiya-i-ukraina-proveli-finalnyy-etap-krupneyshego-obmena-voennoplennymi-1114273069.html",
+              "https://en.interfax.com.ua/news/general/1260451.html",
+              "https://en.interfax.com.ua/news/general/1260451.html",
+              "https://en.interfax.com.ua/news/general/1260451.html",
+              "https://mod.gov.ua/news/shche-350-ukrainskykh-zakhysnykiv-povernulysia-dodomu-naperedodni-novoho-roku",
+              "https://mod.gov.ua/news/shche-350-ukrainskykh-zakhysnykiv-povernulysia-dodomu-naperedodni-novoho-roku",
+              "https://mod.gov.ua/news/shche-350-ukrainskykh-zakhysnykiv-povernulysia-dodomu-naperedodni-novoho-roku",
+              "https://mod.gov.ua/news/shche-350-ukrainskykh-zakhysnykiv-povernulysia-dodomu-naperedodni-novoho-roku",
+              "https://www.rbc.ru/rbcfreenews/6b350709c565e19f7560f895",
+              "https://www.rbc.ru/rbcfreenews/6b350709c565e19f7560f895"
+            ],
+            "observed_at": "2026-12-31T14:19:00Z"
+          },
+          {
+            "edition": "2027-01-01",
+            "story_id": "s-112e2f14",
+            "story_title": "Completed Ukraine exchange returns one original Azov detachment member, prompting criticism",
+            "source": "chatgpt/chatgpt-rolling-2116.md",
+            "slot": "2116",
+            "matched": [
+              "Ukraine"
+            ],
+            "source_url": "https://mod.gov.ua/news/shche-350-ukrainskykh-zakhysnykiv-povernulysia-dodomu-naperedodni-novoho-roku",
+            "source_urls": [
+              "https://mod.gov.ua/news/shche-350-ukrainskykh-zakhysnykiv-povernulysia-dodomu-naperedodni-novoho-roku",
+              "https://mod.gov.ua/news/shche-350-ukrainskykh-zakhysnykiv-povernulysia-dodomu-naperedodni-novoho-roku",
+              "https://mod.gov.ua/news/shche-350-ukrainskykh-zakhysnykiv-povernulysia-dodomu-naperedodni-novoho-roku",
+              "https://interfax.com.ua/news/general/1260610-amp.html",
+              "https://interfax.com.ua/news/general/1260610-amp.html",
+              "https://interfax.com.ua/news/general/1260610-amp.html",
+              "https://dailylviv.com/news/viyna/sered-350-zvilnenykh-z-rosiyskoho-polonu-odyn-boyets-ozsp-azov-202339",
+              "https://dailylviv.com/news/viyna/sered-350-zvilnenykh-z-rosiyskoho-polonu-odyn-boyets-ozsp-azov-202339",
+              "https://dailylviv.com/news/viyna/sered-350-zvilnenykh-z-rosiyskoho-polonu-odyn-boyets-ozsp-azov-202339",
+              "https://dailylviv.com/news/viyna/sered-350-zvilnenykh-z-rosiyskoho-polonu-odyn-boyets-ozsp-azov-202339",
+              "https://cxid.media/news/troie-viyskovykh-korpusu-azov-povenulysia-z-polonu-pid-chas-obminu-31-hrudnia/",
+              "https://cxid.media/news/troie-viyskovykh-korpusu-azov-povenulysia-z-polonu-pid-chas-obminu-31-hrudnia/",
+              "https://cxid.media/news/troie-viyskovykh-korpusu-azov-povenulysia-z-polonu-pid-chas-obminu-31-hrudnia/"
+            ],
+            "observed_at": "2026-12-31T20:16:00Z"
+          },
+          {
+            "edition": "2027-01-01",
+            "story_id": "s-30306412",
+            "story_title": "Lead 3: Catherine Pollard assumes office as caretaker UN Secretary-General on 1 January 2027 — first woman…",
+            "source": "grok/grok-rolling-0343.md",
+            "slot": "0343",
+            "matched": [
+              "Ukraine"
+            ],
+            "source_url": "https://www.aljazeera.com/news/2026/12/23/catherine-pollard-sworn-in-as-interim-un-chief-amid-leadership-deadlock",
+            "source_urls": [
+              "https://www.aljazeera.com/news/2026/12/23/catherine-pollard-sworn-in-as-interim-un-chief-amid-leadership-deadlock",
+              "https://www.aljazeera.com/news/2026/12/23/catherine-pollard-sworn-in-as-interim-un-chief-amid-leadership-deadlock",
+              "https://www.aljazeera.com/news/2026/12/23/catherine-pollard-sworn-in-as-interim-un-chief-amid-leadership-deadlock",
+              "https://news.un.org/en/story/2026/12/1169065",
+              "https://news.un.org/en/story/2026/12/1169065",
+              "https://news.un.org/en/story/2026/12/1169065",
+              "https://news.un.org/en/story/2026/12/1169065",
+              "https://news.un.org/en/story/2026/12/1169065"
+            ],
+            "observed_at": "2027-01-01T02:43:00Z"
+          },
+          {
+            "edition": "2027-01-01",
+            "story_id": "s-37454fc3",
+            "story_title": "Lead 3: Russian Molniya drone kills 16-year-old in Kharkiv during New Year ceasefire; both sides report…",
+            "source": "grok/grok-rolling-0042.md",
+            "slot": "0042",
+            "matched": [
+              "Ukraine",
+              "Kyiv",
+              "Kharkiv"
+            ],
+            "source_url": "https://newsukraine.rbc.ua/news/russia-breaks-new-year-s-ceasefire-kills-1798722922.html",
+            "source_urls": [
+              "https://newsukraine.rbc.ua/news/russia-breaks-new-year-s-ceasefire-kills-1798722922.html",
+              "https://newsukraine.rbc.ua/news/russia-breaks-new-year-s-ceasefire-kills-1798722922.html",
+              "https://newsukraine.rbc.ua/news/russia-breaks-new-year-s-ceasefire-kills-1798722922.html",
+              "https://www.politico.eu/article/russia-drone-kills-teen-kharkiv-amid-ceasefire-ukraine-mayor/",
+              "https://www.politico.eu/article/russia-drone-kills-teen-kharkiv-amid-ceasefire-ukraine-mayor/",
+              "https://www.politico.eu/article/russia-drone-kills-teen-kharkiv-amid-ceasefire-ukraine-mayor/",
+              "https://www.politico.eu/article/russia-drone-kills-teen-kharkiv-amid-ceasefire-ukraine-mayor/",
+              "https://www.politico.eu/article/russia-drone-kills-teen-kharkiv-amid-ceasefire-ukraine-mayor/",
+              "https://www.politico.eu/article/russia-drone-kills-teen-kharkiv-amid-ceasefire-ukraine-mayor/",
+              "https://www.pravda.com.ua/eng/news/2026/12/31/8070235/",
+              "https://www.pravda.com.ua/eng/news/2026/12/31/8070235/",
+              "https://en.interfax.com.ua/news/general/1260551.html",
+              "https://en.interfax.com.ua/news/general/1260551.html"
+            ],
+            "observed_at": "2026-12-31T23:42:00Z"
+          },
+          {
+            "edition": "2027-01-01",
+            "story_id": "s-40e70bc9",
+            "story_title": "Lead 1: EU completes full ban on Russian LNG imports as of 1 January 2027",
+            "source": "grok/grok-rolling-0943.md",
+            "slot": "0943",
+            "matched": [
+              "Ukraine"
+            ],
+            "source_url": "https://eur-lex.europa.eu/EN/legal-content/summary/phase-out-of-russian-gas-imports.html",
+            "source_urls": [
+              "https://eur-lex.europa.eu/EN/legal-content/summary/phase-out-of-russian-gas-imports.html",
+              "https://eur-lex.europa.eu/EN/legal-content/summary/phase-out-of-russian-gas-imports.html",
+              "https://www.euronews.com/2027/01/01/eus-russian-lng-ban-marks-historic-break-with-moscow-but-energy-bills-will-remain-high",
+              "https://www.euronews.com/2027/01/01/eus-russian-lng-ban-marks-historic-break-with-moscow-but-energy-bills-will-remain-high",
+              "https://www.euronews.com/2027/01/01/eus-russian-lng-ban-marks-historic-break-with-moscow-but-energy-bills-will-remain-high",
+              "https://www.euronews.com/2027/01/01/eus-russian-lng-ban-marks-historic-break-with-moscow-but-energy-bills-will-remain-high",
+              "https://dpa-international.com/economics/urn:newsml:dpa.com:20090101:270101-930-225908/",
+              "https://dpa-international.com/economics/urn:newsml:dpa.com:20090101:270101-930-225908/",
+              "https://dpa-international.com/economics/urn:newsml:dpa.com:20090101:270101-930-225908/",
+              "https://dpa-international.com/economics/urn:newsml:dpa.com:20090101:270101-930-225908/",
+              "https://balticwind.eu/eu-closes-last-route-for-russian-lng-on-1-january-as-long-term-contracts-lose-exemption/",
+              "https://balticwind.eu/eu-closes-last-route-for-russian-lng-on-1-january-as-long-term-contracts-lose-exemption/",
+              "https://www.euinsider.eu/news/eu-russian-lng-ban-takes-effect-yamal-last-tanker-2027",
+              "https://www.euinsider.eu/news/eu-russian-lng-ban-takes-effect-yamal-last-tanker-2027"
+            ],
+            "observed_at": "2027-01-01T08:43:00Z"
+          },
+          {
+            "edition": "2027-01-01",
+            "story_id": "s-4ce6ba7b",
+            "story_title": "Lead 2: Ukraine’s General Staff reports 5,726 Russian violations of New Year ceasefire by early 1 January…",
+            "source": "grok/grok-rolling-0943.md",
+            "slot": "0943",
+            "matched": [
+              "Ukraine",
+              "Kharkiv"
+            ],
+            "source_url": "https://myukraineis.org/news/ukraine_reports_5_726_russian_violations_of_new_year_ceasefire_with_six_civilians_killed-1639.html",
+            "source_urls": [
+              "https://myukraineis.org/news/ukraine_reports_5_726_russian_violations_of_new_year_ceasefire_with_six_civilians_killed-1639.html",
+              "https://myukraineis.org/news/ukraine_reports_5_726_russian_violations_of_new_year_ceasefire_with_six_civilians_killed-1639.html",
+              "https://myukraineis.org/news/ukraine_reports_5_726_russian_violations_of_new_year_ceasefire_with_six_civilians_killed-1639.html",
+              "https://www.kyivpost.com/post/94314",
+              "https://www.kyivpost.com/post/94314",
+              "https://en.interfax.com.ua/news/general/1260735.html",
+              "https://en.interfax.com.ua/news/general/1260735.html",
+              "https://www.lbc.co.uk/article/ukraine-accuses-russia-violating-new-year-ceasefire-5HjdqBN_2/",
+              "https://www.lbc.co.uk/article/ukraine-accuses-russia-violating-new-year-ceasefire-5HjdqBN_2/",
+              "https://www.lbc.co.uk/article/ukraine-accuses-russia-violating-new-year-ceasefire-5HjdqBN_2/"
+            ],
+            "observed_at": "2027-01-01T08:43:00Z"
+          },
+          {
+            "edition": "2027-01-01",
+            "story_id": "s-53faac07",
+            "story_title": "Lead 2: Ukraine reports 3,940 Russian ceasefire violations, three civilians killed and 11 wounded during New…",
+            "source": "grok/grok-rolling-0343.md",
+            "slot": "0343",
+            "matched": [
+              "Ukraine",
+              "Kyiv",
+              "Kharkiv"
+            ],
+            "source_url": "https://www.aljazeera.com/news/2027/1/1/european-leaders-address-war-economic-challenges-in-new-year-messages",
+            "source_urls": [
+              "https://www.aljazeera.com/news/2027/1/1/european-leaders-address-war-economic-challenges-in-new-year-messages",
+              "https://www.rferl.org/a/ukraine-russia-holiday-ceasefire-violations-prisoner-exchange/33931418.html",
+              "https://www.rferl.org/a/ukraine-russia-holiday-ceasefire-violations-prisoner-exchange/33931418.html",
+              "https://www.rferl.org/a/ukraine-russia-holiday-ceasefire-violations-prisoner-exchange/33931418.html",
+              "https://www.afp.com/en/russia-ukraine-new-year-truce-appears-hold",
+              "https://www.afp.com/en/russia-ukraine-new-year-truce-appears-hold",
+              "https://www.afp.com/en/russia-ukraine-new-year-truce-appears-hold",
+              "https://www.afp.com/en/russia-ukraine-new-year-truce-appears-hold",
+              "https://www.afp.com/en/russia-ukraine-new-year-truce-appears-hold",
+              "https://www.bbc.com/news/articles/ckz66dxqwvqyo",
+              "https://www.bbc.com/news/articles/ckz66dxqwvqyo"
+            ],
+            "observed_at": "2027-01-01T02:43:00Z"
+          },
+          {
+            "edition": "2027-01-01",
+            "story_id": "s-5c880f41",
+            "story_title": "Lead 2: Macron’s final New Year address — “history shall judge,” voting called “an act of resistance”",
+            "source": "grok/grok-rolling-0042.md",
+            "slot": "0042",
+            "matched": [
+              "Ukraine"
+            ],
+            "source_url": "https://www.franceinfo.fr/politique/emmanuel-macron/bilan-appel-a-l-unite-soutien-a-l-ukraine-ce-qu-il-faut-retenir-des-derniers-v-ux-du-nouvel-an-d-emmanuel-macron_8351798.html",
+            "source_urls": [
+              "https://www.franceinfo.fr/politique/emmanuel-macron/bilan-appel-a-l-unite-soutien-a-l-ukraine-ce-qu-il-faut-retenir-des-derniers-v-ux-du-nouvel-an-d-emmanuel-macron_8351798.html",
+              "https://www.franceinfo.fr/politique/emmanuel-macron/bilan-appel-a-l-unite-soutien-a-l-ukraine-ce-qu-il-faut-retenir-des-derniers-v-ux-du-nouvel-an-d-emmanuel-macron_8351798.html",
+              "https://www.franceinfo.fr/politique/emmanuel-macron/bilan-appel-a-l-unite-soutien-a-l-ukraine-ce-qu-il-faut-retenir-des-derniers-v-ux-du-nouvel-an-d-emmanuel-macron_8351798.html",
+              "https://www.lemonde.fr/en/international/article/2026/12/31/voting-is-an-act-of-resistance-says-france-s-macron-in-final-new-year-address_6816847_4.html",
+              "https://www.lemonde.fr/en/international/article/2026/12/31/voting-is-an-act-of-resistance-says-france-s-macron-in-final-new-year-address_6816847_4.html",
+              "https://www.lemonde.fr/en/international/article/2026/12/31/voting-is-an-act-of-resistance-says-france-s-macron-in-final-new-year-address_6816847_4.html",
+              "https://www.lemonde.fr/en/international/article/2026/12/31/voting-is-an-act-of-resistance-says-france-s-macron-in-final-new-year-address_6816847_4.html",
+              "https://www.lemonde.fr/en/international/article/2026/12/31/voting-is-an-act-of-resistance-says-france-s-macron-in-final-new-year-address_6816847_4.html",
+              "https://www.lemonde.fr/en/international/article/2026/12/31/voting-is-an-act-of-resistance-says-france-s-macron-in-final-new-year-address_6816847_4.html",
+              "https://www.lemonde.fr/en/international/article/2026/12/31/voting-is-an-act-of-resistance-says-france-s-macron-in-final-new-year-address_6816847_4.html",
+              "https://www.lemonde.fr/en/international/article/2026/12/31/voting-is-an-act-of-resistance-says-france-s-macron-in-final-new-year-address_6816847_4.html"
+            ],
+            "observed_at": "2026-12-31T23:42:00Z"
+          },
+          {
+            "edition": "2027-01-01",
+            "story_id": "s-63721540",
+            "story_title": "Ukraine reports six civilian deaths during the New Year ceasefire",
+            "source": "chatgpt/chatgpt-rolling-0923.md",
+            "slot": "0923",
+            "matched": [
+              "Ukraine",
+              "Kyiv"
+            ],
+            "source_url": "https://hromadske.ua/viyna/276829-rosiia-5726-raziv-porushyla-novorichne-peremyria-zahynuly-shestero-tsyvilnykh-henshtab",
+            "source_urls": [
+              "https://hromadske.ua/viyna/276829-rosiia-5726-raziv-porushyla-novorichne-peremyria-zahynuly-shestero-tsyvilnykh-henshtab",
+              "https://hromadske.ua/viyna/276829-rosiia-5726-raziv-porushyla-novorichne-peremyria-zahynuly-shestero-tsyvilnykh-henshtab",
+              "https://hromadske.ua/viyna/276829-rosiia-5726-raziv-porushyla-novorichne-peremyria-zahynuly-shestero-tsyvilnykh-henshtab",
+              "https://hromadske.ua/viyna/276829-rosiia-5726-raziv-porushyla-novorichne-peremyria-zahynuly-shestero-tsyvilnykh-henshtab",
+              "https://suspilne.media/amp/1472403-vid-pocatku-drugogo-etapu-rezimu-pripinenna-vognu-zafiksovano-ponad-57-tisaci-porusen-z-boku-armii-rf-genstab-zsu/",
+              "https://suspilne.media/amp/1472403-vid-pocatku-drugogo-etapu-rezimu-pripinenna-vognu-zafiksovano-ponad-57-tisaci-porusen-z-boku-armii-rf-genstab-zsu/",
+              "https://suspilne.media/amp/1472403-vid-pocatku-drugogo-etapu-rezimu-pripinenna-vognu-zafiksovano-ponad-57-tisaci-porusen-z-boku-armii-rf-genstab-zsu/",
+              "https://suspilne.media/amp/1472403-vid-pocatku-drugogo-etapu-rezimu-pripinenna-vognu-zafiksovano-ponad-57-tisaci-porusen-z-boku-armii-rf-genstab-zsu/",
+              "https://interfax.com.ua/news/general/1260718-amp.html?utm_source=chatgpt.com",
+              "https://www.vedomosti.ru/politics/news/2026/12/31/1425420-420-narushenii",
+              "https://www.vedomosti.ru/politics/news/2026/12/31/1425420-420-narushenii",
+              "https://fakty.com.ua/ua/ukraine/20270101-novorichne-peremyr-ya-genshtab-zafiksuvav-5726-porushen-rezhymu-tyshi-z-boku-rf/",
+              "https://fakty.com.ua/ua/ukraine/20270101-novorichne-peremyr-ya-genshtab-zafiksuvav-5726-porushen-rezhymu-tyshi-z-boku-rf/",
+              "https://fakty.com.ua/ua/ukraine/20270101-novorichne-peremyr-ya-genshtab-zafiksuvav-5726-porushen-rezhymu-tyshi-z-boku-rf/"
+            ],
+            "observed_at": "2027-01-01T08:23:00Z"
+          },
+          {
+            "edition": "2027-01-01",
+            "story_id": "s-9c46c452",
+            "story_title": "Lead 3: Putin’s New Year address thanks troops as “true sons and daughters of the Fatherland,” vows…",
+            "source": "grok/grok-rolling-1841.md",
+            "slot": "1841",
+            "matched": [
+              "Ukraine"
+            ],
+            "source_url": "https://meduza.io/en/news/2026/12/31/putin-tells-russian-troops-together-we-will-win-in-new-year-s-address",
+            "source_urls": [
+              "https://meduza.io/en/news/2026/12/31/putin-tells-russian-troops-together-we-will-win-in-new-year-s-address",
+              "https://meduza.io/en/news/2026/12/31/putin-tells-russian-troops-together-we-will-win-in-new-year-s-address",
+              "https://meduza.io/en/news/2026/12/31/putin-tells-russian-troops-together-we-will-win-in-new-year-s-address",
+              "https://www.themoscowtimes.com/2026/12/31/in-new-years-address-putin-thanks-russians-for-nationwide-support-of-war-a812649",
+              "https://www.themoscowtimes.com/2026/12/31/in-new-years-address-putin-thanks-russians-for-nationwide-support-of-war-a812649",
+              "https://www.themoscowtimes.com/2026/12/31/in-new-years-address-putin-thanks-russians-for-nationwide-support-of-war-a812649",
+              "https://www.themoscowtimes.com/2026/12/31/in-new-years-address-putin-thanks-russians-for-nationwide-support-of-war-a812649"
+            ],
+            "observed_at": "2026-12-31T17:41:00Z"
+          },
+          {
+            "edition": "2027-01-01",
+            "story_id": "s-a9835b0c",
+            "story_title": "Lead 3: Russia accuses Ukraine of hundreds of New Year ceasefire violations as final day of large POW swap…",
+            "source": "grok/grok-rolling-1244.md",
+            "slot": "1244",
+            "matched": [
+              "Ukraine",
+              "Kyiv"
+            ],
+            "source_url": "https://www.devdiscourse.com/article/international/4027499-russia-accuses-ukraine-of-violating-new-year-truce-as-700-pows-are-exchanged",
+            "source_urls": [
+              "https://www.devdiscourse.com/article/international/4027499-russia-accuses-ukraine-of-violating-new-year-truce-as-700-pows-are-exchanged",
+              "https://www.devdiscourse.com/article/international/4027499-russia-accuses-ukraine-of-violating-new-year-truce-as-700-pows-are-exchanged",
+              "https://www.devdiscourse.com/article/international/4027499-russia-accuses-ukraine-of-violating-new-year-truce-as-700-pows-are-exchanged",
+              "https://www.devdiscourse.com/article/international/4027499-russia-accuses-ukraine-of-violating-new-year-truce-as-700-pows-are-exchanged",
+              "https://www.devdiscourse.com/article/international/4027499-russia-accuses-ukraine-of-violating-new-year-truce-as-700-pows-are-exchanged",
+              "https://www.devdiscourse.com/article/international/4027499-russia-accuses-ukraine-of-violating-new-year-truce-as-700-pows-are-exchanged",
+              "https://www.devdiscourse.com/article/international/4027499-russia-accuses-ukraine-of-violating-new-year-truce-as-700-pows-are-exchanged"
+            ],
+            "observed_at": "2026-12-31T11:44:00Z"
+          },
+          {
+            "edition": "2027-01-01",
+            "story_id": "s-ddd9c3af",
+            "story_title": "Lead 2: Ukraine-Russia complete 700-for-700 POW swap (350 each) in Belarus; mutual ceasefire-violation…",
+            "source": "grok/grok-rolling-2141.md",
+            "slot": "2141",
+            "matched": [
+              "Ukraine",
+              "Kharkiv"
+            ],
+            "source_url": "https://en.interfax.com.ua/news/general/1260551.html",
+            "source_urls": [
+              "https://en.interfax.com.ua/news/general/1260551.html",
+              "https://en.interfax.com.ua/news/general/1260551.html",
+              "https://www.aljazeera.com/news/2026/12/31/russia-ukraine-accuse-each-other-of-truce-breaches-swap-700-prisoners",
+              "https://www.aljazeera.com/news/2026/12/31/russia-ukraine-accuse-each-other-of-truce-breaches-swap-700-prisoners",
+              "https://www.aljazeera.com/news/2026/12/31/russia-ukraine-accuse-each-other-of-truce-breaches-swap-700-prisoners",
+              "https://www.aljazeera.com/news/2026/12/31/russia-ukraine-accuse-each-other-of-truce-breaches-swap-700-prisoners",
+              "https://www.aljazeera.com/news/2026/12/31/russia-ukraine-accuse-each-other-of-truce-breaches-swap-700-prisoners",
+              "https://www.aljazeera.com/news/2026/12/31/russia-ukraine-accuse-each-other-of-truce-breaches-swap-700-prisoners",
+              "https://www.pravda.com.ua/eng/news/2026/12/31/8070235/",
+              "https://www.pravda.com.ua/eng/news/2026/12/31/8070235/",
+              "https://www.pravda.com.ua/eng/news/2026/12/31/8070235/"
+            ],
+            "observed_at": "2026-12-31T20:41:00Z"
+          }
+        ]
+      },
+      {
+        "id": "gaza",
+        "name": "Gaza",
+        "lat": 31.5,
+        "lon": 34.45,
+        "opened": "2026-09-06",
+        "note": "Gaza strip operations and displacement.",
+        "status": "dormant",
+        "evidence_count": 0,
+        "evidence": []
+      },
+      {
+        "id": "yemen-red-sea",
+        "name": "Yemen and the Red Sea",
+        "lat": 15.35,
+        "lon": 42.9,
+        "opened": "2026-09-06",
+        "note": "Houthi shipping interdiction and the Bab el-Mandeb approach.",
+        "status": "open",
+        "evidence_count": 2,
+        "evidence": [
+          {
+            "edition": "2027-01-01",
+            "story_id": "s-39307215",
+            "story_title": "Lead 2: Iran FM Araqchi says forces “locked and loaded” / “ready for war” as Trump reportedly weighs new…",
+            "source": "grok/grok-rolling-1550.md",
+            "slot": "1550",
+            "matched": [
+              "Houthi"
+            ],
+            "source_url": "https://www.bbc.com/news/articles/c6zjjnpp0nmko",
+            "source_urls": [
+              "https://www.bbc.com/news/articles/c6zjjnpp0nmko",
+              "https://www.bbc.com/news/articles/c6zjjnpp0nmko",
+              "https://www.bbc.com/news/articles/c6zjjnpp0nmko",
+              "https://www.bbc.com/news/articles/c6zjjnpp0nmko",
+              "https://www.bbc.com/news/articles/c6zjjnpp0nmko",
+              "https://www.bbc.com/news/articles/c6zjjnpp0nmko",
+              "https://www.bbc.com/news/articles/c6zjjnpp0nmko",
+              "https://www.bbc.com/news/articles/c6zjjnpp0nmko",
+              "https://www.bbc.com/news/articles/c6zjjnpp0nmko",
+              "https://www.thehindu.com/news/international/iran-loaded-locked-as-trump-reportedly-mulls-new-strikes/article71876710.ece",
+              "https://www.thehindu.com/news/international/iran-loaded-locked-as-trump-reportedly-mulls-new-strikes/article71876710.ece",
+              "https://www.thehindu.com/news/international/iran-loaded-locked-as-trump-reportedly-mulls-new-strikes/article71876710.ece",
+              "https://www.thehindu.com/news/international/iran-loaded-locked-as-trump-reportedly-mulls-new-strikes/article71876710.ece"
+            ],
+            "observed_at": "2026-12-31T14:50:00Z"
+          },
+          {
+            "edition": "2027-01-01",
+            "story_id": "s-3b73b05d",
+            "story_title": "Brent gains 6% as Iran warns Washington against renewed strikes",
+            "source": "chatgpt/chatgpt-rolling-1519.md",
+            "slot": "1519",
+            "matched": [
+              "Houthi"
+            ],
+            "source_url": "https://www.aljazeera.com/economy/2026/12/31/oil-prices-spike-after-reports-trump-considering-new-strikes-on-iran",
+            "source_urls": [
+              "https://www.aljazeera.com/economy/2026/12/31/oil-prices-spike-after-reports-trump-considering-new-strikes-on-iran",
+              "https://www.aa.com.tr/en/economy/oil-prices-extend-gains-to-over-5-as-iran-reports-7-tanker-fires-in-strait-of-hormuz/4176887",
+              "https://www.aa.com.tr/en/economy/oil-prices-extend-gains-to-over-5-as-iran-reports-7-tanker-fires-in-strait-of-hormuz/4176887",
+              "https://live.euronext.com/en/financial-news/oil-prices-6-after-report-us-weighing-new-iran-strikes",
+              "https://live.euronext.com/en/financial-news/oil-prices-6-after-report-us-weighing-new-iran-strikes",
+              "https://live.euronext.com/en/financial-news/oil-prices-6-after-report-us-weighing-new-iran-strikes",
+              "https://www.theguardian.com/business/live/2026/dec/31/stock-markets-2926-ftse-100-wall-street-europe-gold-oil-bitcoin-latest-news-updates",
+              "https://gulfnews.com/world/mena/iran-warns-us-it-is-loaded-and-locked-for-fresh-attacks-1.500801633",
+              "https://gulfnews.com/world/mena/iran-warns-us-it-is-loaded-and-locked-for-fresh-attacks-1.500801633",
+              "https://indianexpress.com/article/world/iran-us-war-donald-trump-strikes-hormuz-explained-11028566/",
+              "https://www.axios.com/2026/12/30/trump-iran-meeting-national-security-team"
+            ],
+            "observed_at": "2026-12-31T14:19:00Z"
+          }
+        ]
+      },
+      {
+        "id": "venezuela-caribbean",
+        "name": "Venezuela and the Caribbean",
+        "lat": 10.5,
+        "lon": -66.9,
+        "opened": "2026-09-06",
+        "note": "US maritime interdiction campaign in the southern Caribbean.",
+        "status": "dormant",
+        "evidence_count": 0,
+        "evidence": []
+      },
+      {
+        "id": "taiwan-strait",
+        "name": "Taiwan Strait",
+        "lat": 24,
+        "lon": 119.5,
+        "opened": "2026-09-06",
+        "note": "Cross-strait military and blockade risk.",
+        "status": "watch",
+        "evidence_count": 1,
+        "evidence": [
+          {
+            "edition": "2027-01-01",
+            "story_id": "s-c3c7145e",
+            "story_title": "Taiwan’s Lai answers Trump and Xi with a defence of the status quo",
+            "source": "chatgpt/chatgpt-rolling-0923.md",
+            "slot": "0923",
+            "matched": [
+              "Taiwan"
+            ],
+            "source_url": "https://www.president.gov.tw/News/40564",
+            "source_urls": [
+              "https://www.president.gov.tw/News/40564",
+              "https://www.cna.com.tw/news/aipl/202701010044.aspx?utm_source=chatgpt.com",
+              "https://news.pts.org.tw/article/842621",
+              "https://english.news.cn/20261231/b5f7f533f265491a97e83dbe10734a22/c.html",
+              "https://focustaiwan.tw/politics/202701010010",
+              "https://focustaiwan.tw/politics/202701010010",
+              "https://focustaiwan.tw/politics/202701010010",
+              "https://focustaiwan.tw/politics/202701010010",
+              "https://focustaiwan.tw/politics/202701010010",
+              "https://focustaiwan.tw/politics/202701010010",
+              "https://apnews.com/article/taiwan-president-new-year-speech-china-fa20009cd3acf4046fdb10996effae67",
+              "https://apnews.com/article/taiwan-president-new-year-speech-china-fa20009cd3acf4046fdb10996effae67",
+              "https://apnews.com/article/taiwan-president-new-year-speech-china-fa20009cd3acf4046fdb10996effae67"
+            ],
+            "observed_at": "2027-01-01T08:23:00Z"
+          }
+        ],
+        "watch_reason": "named by 1 qualifying story/stories today, below the open bar of 2",
+        "last_open_edition": null,
+        "prior_evidence": []
+      },
+      {
+        "id": "south-china-sea",
+        "name": "South China Sea",
+        "lat": 15,
+        "lon": 115,
+        "opened": "2026-09-06",
+        "note": "Reef and shoal confrontations on the Philippine claim lines.",
+        "status": "dormant",
+        "evidence_count": 0,
+        "evidence": []
+      },
+      {
+        "id": "korea-peninsula",
+        "name": "Korean peninsula",
+        "lat": 38,
+        "lon": 127,
+        "opened": "2026-09-06",
+        "note": "DPRK launches and the inter-Korean line.",
+        "status": "watch",
+        "evidence_count": 1,
+        "evidence": [
+          {
+            "edition": "2027-01-01",
+            "story_id": "s-c8c3a713",
+            "story_title": "Lead 3: Trump signs Connected Vehicle Security Act banning Chinese (and certain other) cars until at least…",
+            "source": "grok/grok-rolling-2141.md",
+            "slot": "2141",
+            "matched": [
+              "North Korea"
+            ],
+            "source_url": "https://www.theguardian.com/world/2026/dec/31/us-bans-chinese-car-sales-until-at-least-2042-trump-signs-bill",
+            "source_urls": [
+              "https://www.theguardian.com/world/2026/dec/31/us-bans-chinese-car-sales-until-at-least-2042-trump-signs-bill",
+              "https://www.theguardian.com/world/2026/dec/31/us-bans-chinese-car-sales-until-at-least-2042-trump-signs-bill",
+              "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o",
+              "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o",
+              "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o",
+              "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o",
+              "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o",
+              "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o",
+              "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o"
+            ],
+            "observed_at": "2026-12-31T20:41:00Z"
+          }
+        ],
+        "watch_reason": "named by 1 qualifying story/stories today, below the open bar of 2",
+        "last_open_edition": null,
+        "prior_evidence": []
+      },
+      {
+        "id": "sahel",
+        "name": "The Sahel",
+        "lat": 14,
+        "lon": 0,
+        "opened": "2026-09-06",
+        "note": "Junta belt insurgency across Mali, Burkina Faso and Niger.",
+        "status": "dormant",
+        "evidence_count": 0,
+        "evidence": []
+      },
+      {
+        "id": "sudan",
+        "name": "Sudan",
+        "lat": 15.5,
+        "lon": 32.5,
+        "opened": "2026-09-06",
+        "note": "SAF-RSF civil war and the Darfur famine belt.",
+        "status": "watch",
+        "evidence_count": 1,
+        "evidence": [
+          {
+            "edition": "2027-01-01",
+            "story_id": "s-44e0cc5c",
+            "story_title": "Lead 3: Al Jazeera cameraman Eltayib Hassan killed in drone strike on Gadarif hotel; RSF and Ethiopia…",
+            "source": "grok/grok-rolling-1550.md",
+            "slot": "1550",
+            "matched": [
+              "Sudan"
+            ],
+            "source_url": "https://www.aljazeera.com/news/2026/12/31/al-jazeera-cameraman-killed-in-drone-strike-on-hotel-in-eastern-sudan",
+            "source_urls": [
+              "https://www.aljazeera.com/news/2026/12/31/al-jazeera-cameraman-killed-in-drone-strike-on-hotel-in-eastern-sudan",
+              "https://www.aljazeera.com/news/2026/12/31/al-jazeera-cameraman-killed-in-drone-strike-on-hotel-in-eastern-sudan",
+              "https://www.aljazeera.com/news/2026/12/31/al-jazeera-cameraman-killed-in-drone-strike-on-hotel-in-eastern-sudan",
+              "https://www.aljazeera.com/news/2026/12/31/al-jazeera-cameraman-killed-in-drone-strike-on-hotel-in-eastern-sudan",
+              "https://www.aljazeera.com/news/2026/12/31/al-jazeera-cameraman-killed-in-drone-strike-on-hotel-in-eastern-sudan",
+              "https://www.aljazeera.com/news/2026/12/31/al-jazeera-cameraman-killed-in-drone-strike-on-hotel-in-eastern-sudan",
+              "https://www.aljazeera.com/news/2026/12/31/al-jazeera-cameraman-killed-in-drone-strike-on-hotel-in-eastern-sudan",
+              "https://cpj.org/2026/12/al-jazeera-cameraman-eltayib-hassan-killed-in-drone-strike-in-sudan/",
+              "https://cpj.org/2026/12/al-jazeera-cameraman-eltayib-hassan-killed-in-drone-strike-in-sudan/",
+              "https://cpj.org/2026/12/al-jazeera-cameraman-eltayib-hassan-killed-in-drone-strike-in-sudan/",
+              "https://cpj.org/2026/12/al-jazeera-cameraman-eltayib-hassan-killed-in-drone-strike-in-sudan/",
+              "https://cpj.org/2026/12/al-jazeera-cameraman-eltayib-hassan-killed-in-drone-strike-in-sudan/",
+              "https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o",
+              "https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o"
+            ],
+            "observed_at": "2026-12-31T14:50:00Z"
+          }
+        ],
+        "watch_reason": "named by 1 qualifying story/stories today, below the open bar of 2",
+        "last_open_edition": null,
+        "prior_evidence": []
+      },
+      {
+        "id": "kashmir",
+        "name": "Kashmir line of control",
+        "lat": 34,
+        "lon": 74.8,
+        "opened": "2026-09-06",
+        "note": "India-Pakistan exchanges across the line of control.",
+        "status": "open",
+        "evidence_count": 8,
+        "evidence": [
+          {
+            "edition": "2027-01-01",
+            "story_id": "s-62e93d51",
+            "story_title": "Lead 5: Gurez avalanche (material update): Army teams reach remote village overnight; recovered dead revised…",
+            "source": "grok/grok-rolling-0651.md",
+            "slot": "0651",
+            "matched": [
+              "Kashmir",
+              "Line of Control"
+            ],
+            "source_url": "https://english.zeenews.com/india/article-jk-gurez-avalanche-30-bodies-recovered-107-rescued-26-missing-indian-army-chinar-corps-3166394",
+            "source_urls": [
+              "https://english.zeenews.com/india/article-jk-gurez-avalanche-30-bodies-recovered-107-rescued-26-missing-indian-army-chinar-corps-3166394",
+              "https://english.zeenews.com/india/article-jk-gurez-avalanche-30-bodies-recovered-107-rescued-26-missing-indian-army-chinar-corps-3166394",
+              "https://english.zeenews.com/india/article-jk-gurez-avalanche-30-bodies-recovered-107-rescued-26-missing-indian-army-chinar-corps-3166394",
+              "https://english.zeenews.com/india/article-jk-gurez-avalanche-30-bodies-recovered-107-rescued-26-missing-indian-army-chinar-corps-3166394",
+              "https://english.zeenews.com/india/article-jk-gurez-avalanche-30-bodies-recovered-107-rescued-26-missing-indian-army-chinar-corps-3166394",
+              "https://www.thehindu.com/news/national/jammu-and-kashmir/avalanche-in-gurez-rescue-operations-gund-gul-sheikh-village-january-1-2027/article71879022.ece",
+              "https://www.thehindu.com/news/national/jammu-and-kashmir/avalanche-in-gurez-rescue-operations-gund-gul-sheikh-village-january-1-2027/article71879022.ece",
+              "https://www.thehindu.com/news/national/jammu-and-kashmir/avalanche-in-gurez-rescue-operations-gund-gul-sheikh-village-january-1-2027/article71879022.ece",
+              "https://www.thehindu.com/news/national/jammu-and-kashmir/avalanche-in-gurez-rescue-operations-gund-gul-sheikh-village-january-1-2027/article71879022.ece",
+              "https://www.thehindu.com/news/national/jammu-and-kashmir/avalanche-in-gurez-rescue-operations-gund-gul-sheikh-village-january-1-2027/article71879022.ece"
+            ],
+            "observed_at": "2027-01-01T05:51:00Z"
+          },
+          {
+            "edition": "2027-01-01",
+            "story_id": "s-8000a0e3",
+            "story_title": "Lead 4 (update): Avalanche in Gund Gul Sheikh (Gurez Valley, Bandipora) — reports now place death toll at 31…",
+            "source": "grok/grok-rolling-0343.md",
+            "slot": "0343",
+            "matched": [
+              "Kashmir",
+              "Line of Control"
+            ],
+            "source_url": "https://indianexpress.com/article/india/jammu-kashmir-gurez-avalanche-rescue-operation-updates-11028831/",
+            "source_urls": [
+              "https://indianexpress.com/article/india/jammu-kashmir-gurez-avalanche-rescue-operation-updates-11028831/",
+              "https://indianexpress.com/article/india/jammu-kashmir-gurez-avalanche-rescue-operation-updates-11028831/",
+              "https://indianexpress.com/article/india/jammu-kashmir-gurez-avalanche-rescue-operation-updates-11028831/",
+              "https://www.thehindu.com/news/national/jammu-and-kashmir/jammu-kashmir-bandipora-gurez-avalanche-death-toll-rescue-operations-weather-today-live-updates-january-1-2027/article71878842.ece",
+              "https://www.thehindu.com/news/national/jammu-and-kashmir/jammu-kashmir-bandipora-gurez-avalanche-death-toll-rescue-operations-weather-today-live-updates-january-1-2027/article71878842.ece",
+              "https://www.thehindu.com/news/national/jammu-and-kashmir/jammu-kashmir-bandipora-gurez-avalanche-death-toll-rescue-operations-weather-today-live-updates-january-1-2027/article71878842.ece",
+              "https://www.thehindu.com/news/national/jammu-and-kashmir/jammu-kashmir-bandipora-gurez-avalanche-death-toll-rescue-operations-weather-today-live-updates-january-1-2027/article71878842.ece",
+              "https://www.thehindu.com/news/national/jammu-and-kashmir/jammu-kashmir-bandipora-gurez-avalanche-death-toll-rescue-operations-weather-today-live-updates-january-1-2027/article71878842.ece"
+            ],
+            "observed_at": "2027-01-01T02:43:00Z"
+          },
+          {
+            "edition": "2027-01-01",
+            "story_id": "s-a10e1d03",
+            "story_title": "Lead 1: Gurez avalanche confirmed at 31 dead, 25 missing; child rescued, IAF evacuates 36, officials seek…",
+            "source": "grok/grok-rolling-1841.md",
+            "slot": "1841",
+            "matched": [
+              "Kashmir",
+              "Line of Control"
+            ],
+            "source_url": "https://kashmirdotcom.in/2026/12/31/gurez-avalanche-31-bodies-recovered-25-still-missing-child-rescued-alive-says-police/",
+            "source_urls": [
+              "https://kashmirdotcom.in/2026/12/31/gurez-avalanche-31-bodies-recovered-25-still-missing-child-rescued-alive-says-police/",
+              "https://kashmirdotcom.in/2026/12/31/gurez-avalanche-31-bodies-recovered-25-still-missing-child-rescued-alive-says-police/",
+              "https://www.thehindu.com/news/national/jammu-and-kashmir/jammu-kashmir-bandipora-avalanche-weather-today-live-updates-december-31-2026/article71875826.ece",
+              "https://www.thehindu.com/news/national/jammu-and-kashmir/jammu-kashmir-bandipora-avalanche-weather-today-live-updates-december-31-2026/article71875826.ece",
+              "https://www.thehindu.com/news/national/jammu-and-kashmir/jammu-kashmir-bandipora-avalanche-weather-today-live-updates-december-31-2026/article71875826.ece",
+              "https://www.thehindu.com/news/national/jammu-and-kashmir/jammu-kashmir-bandipora-avalanche-weather-today-live-updates-december-31-2026/article71875826.ece",
+              "https://www.thehindu.com/news/national/jammu-and-kashmir/jammu-kashmir-bandipora-avalanche-weather-today-live-updates-december-31-2026/article71875826.ece",
+              "https://www.thehindu.com/news/national/jammu-and-kashmir/jammu-kashmir-bandipora-avalanche-weather-today-live-updates-december-31-2026/article71875826.ece",
+              "https://www.bbc.com/news/articles/cwlyy8dexke3o",
+              "https://www.bbc.com/news/articles/cwlyy8dexke3o",
+              "https://www.bbc.com/news/articles/cwlyy8dexke3o",
+              "https://www.bbc.com/news/articles/cwlyy8dexke3o",
+              "https://www.bbc.com/news/articles/cwlyy8dexke3o",
+              "https://www.outlookindia.com/national/gurez-avalanche-death-toll-at-31-25-still-missing-iaf-evacuates-36",
+              "https://www.outlookindia.com/national/gurez-avalanche-death-toll-at-31-25-still-missing-iaf-evacuates-36"
+            ],
+            "observed_at": "2026-12-31T17:41:00Z"
+          },
+          {
+            "edition": "2027-01-01",
+            "story_id": "s-bdec5e47",
+            "story_title": "Indian Army reaches avalanche-hit Gurez and revises the missing count",
+            "source": "chatgpt/chatgpt-rolling-0923.md",
+            "slot": "0923",
+            "matched": [
+              "Kashmir"
+            ],
+            "source_url": "https://kashmirlife.net/gurez-avalanche-30-bodies-recovered-26-missing-107-rescued-468195/",
+            "source_urls": [
+              "https://kashmirlife.net/gurez-avalanche-30-bodies-recovered-26-missing-107-rescued-468195/",
+              "https://kashmirlife.net/gurez-avalanche-30-bodies-recovered-26-missing-107-rescued-468195/",
+              "https://kashmirlife.net/gurez-avalanche-30-bodies-recovered-26-missing-107-rescued-468195/",
+              "https://kashmirlife.net/gurez-avalanche-30-bodies-recovered-26-missing-107-rescued-468195/",
+              "https://www.newindianexpress.com/india/2027/Jan/01/army-teams-rescue-107-avalanche-hit-gurez-in-jk-death-toll-reaches-30-as-26-still-missing",
+              "https://www.newindianexpress.com/india/2027/Jan/01/army-teams-rescue-107-avalanche-hit-gurez-in-jk-death-toll-reaches-30-as-26-still-missing",
+              "https://www.newindianexpress.com/india/2027/Jan/01/army-teams-rescue-107-avalanche-hit-gurez-in-jk-death-toll-reaches-30-as-26-still-missing",
+              "https://www.newindianexpress.com/india/2027/Jan/01/army-teams-rescue-107-avalanche-hit-gurez-in-jk-death-toll-reaches-30-as-26-still-missing",
+              "https://www.newindianexpress.com/india/2027/Jan/01/army-teams-rescue-107-avalanche-hit-gurez-in-jk-death-toll-reaches-30-as-26-still-missing",
+              "https://english.zeenews.com/india/article-jk-gurez-avalanche-30-bodies-recovered-107-rescued-26-missing-indian-army-chinar-corps-3166394",
+              "https://english.zeenews.com/india/article-jk-gurez-avalanche-30-bodies-recovered-107-rescued-26-missing-indian-army-chinar-corps-3166394",
+              "https://english.zeenews.com/india/article-jk-gurez-avalanche-30-bodies-recovered-107-rescued-26-missing-indian-army-chinar-corps-3166394",
+              "https://timesofindia.indiatimes.com/city/srinagar/chinook-mi-17-v5-and-cheetal-helicopters-deployed-for-relief-operations-in-kashmir-and-ladakh-iaf-evacuates-195-civilians-airlifts-580-kg-of-rations-and-supports-medical-transfers-in-remote-areas/articleshow/137217901.cms",
+              "https://timesofindia.indiatimes.com/city/srinagar/chinook-mi-17-v5-and-cheetal-helicopters-deployed-for-relief-operations-in-kashmir-and-ladakh-iaf-evacuates-195-civilians-airlifts-580-kg-of-rations-and-supports-medical-transfers-in-remote-areas/articleshow/137217901.cms",
+              "https://indianexpress.com/article/india/jammu-kashmir-gurez-avalanche-rescue-operation-updates-11028831/",
+              "https://indianexpress.com/article/india/jammu-kashmir-gurez-avalanche-rescue-operation-updates-11028831/",
+              "https://indianexpress.com/article/india/jammu-kashmir-gurez-avalanche-rescue-operation-updates-11028831/",
+              "https://indianexpress.com/article/india/jammu-kashmir-gurez-avalanche-rescue-operation-updates-11028831/"
+            ],
+            "observed_at": "2027-01-01T08:23:00Z"
+          },
+          {
+            "edition": "2027-01-01",
+            "story_id": "s-c8f63c60",
+            "story_title": "Lead 1: Gurez avalanche confirmed recoveries rise to 31 dead (25 missing per police); higher figures cited…",
+            "source": "grok/grok-rolling-1550.md",
+            "slot": "1550",
+            "matched": [
+              "Kashmir",
+              "Line of Control"
+            ],
+            "source_url": "https://www.bbc.co.uk/news/articles/cwlyy8dexke3o",
+            "source_urls": [
+              "https://www.bbc.co.uk/news/articles/cwlyy8dexke3o",
+              "https://www.bbc.co.uk/news/articles/cwlyy8dexke3o",
+              "https://www.bbc.co.uk/news/articles/cwlyy8dexke3o",
+              "https://www.bbc.co.uk/news/articles/cwlyy8dexke3o",
+              "https://www.bbc.co.uk/news/articles/cwlyy8dexke3o",
+              "https://kashmirlife.net/gurez-avalanche-death-toll-mounts-to-31-25-still-missing-child-rescued-alive-468127/",
+              "https://kashmirlife.net/gurez-avalanche-death-toll-mounts-to-31-25-still-missing-child-rescued-alive-468127/",
+              "https://kashmirlife.net/gurez-avalanche-death-toll-mounts-to-31-25-still-missing-child-rescued-alive-468127/",
+              "https://kashmirlife.net/gurez-avalanche-death-toll-mounts-to-31-25-still-missing-child-rescued-alive-468127/",
+              "https://kashmirvision.in/2026/12/31/police-recover-31-bodies-from-gurez-avalanche-site-release-list-of-deceased-25-still-missing/",
+              "https://kashmirvision.in/2026/12/31/police-recover-31-bodies-from-gurez-avalanche-site-release-list-of-deceased-25-still-missing/",
+              "https://kashmirvision.in/2026/12/31/police-recover-31-bodies-from-gurez-avalanche-site-release-list-of-deceased-25-still-missing/"
+            ],
+            "observed_at": "2026-12-31T14:50:00Z"
+          },
+          {
+            "edition": "2027-01-01",
+            "story_id": "s-e18f12d0",
+            "story_title": "Lead 1: Gurez avalanche confirmed deaths rise to at least 31 with 25 missing; higher official estimates of…",
+            "source": "grok/grok-rolling-2141.md",
+            "slot": "2141",
+            "matched": [
+              "Kashmir",
+              "Line of Control"
+            ],
+            "source_url": "https://www.thehindu.com/news/national/jammu-and-kashmir/jammu-kashmir-bandipora-avalanche-weather-today-live-updates-december-31-2026/article71875826.ece",
+            "source_urls": [
+              "https://www.thehindu.com/news/national/jammu-and-kashmir/jammu-kashmir-bandipora-avalanche-weather-today-live-updates-december-31-2026/article71875826.ece",
+              "https://www.thehindu.com/news/national/jammu-and-kashmir/jammu-kashmir-bandipora-avalanche-weather-today-live-updates-december-31-2026/article71875826.ece",
+              "https://www.thehindu.com/news/national/jammu-and-kashmir/jammu-kashmir-bandipora-avalanche-weather-today-live-updates-december-31-2026/article71875826.ece",
+              "https://www.bbc.co.uk/news/articles/cwlyy8dexke3o",
+              "https://www.bbc.co.uk/news/articles/cwlyy8dexke3o",
+              "https://www.bbc.co.uk/news/articles/cwlyy8dexke3o",
+              "https://www.bbc.co.uk/news/articles/cwlyy8dexke3o",
+              "https://indianexpress.com/article/india/jammu-kashmir-gurez-avalanche-tulail-rescue-death-toll-11028757/",
+              "https://indianexpress.com/article/india/jammu-kashmir-gurez-avalanche-tulail-rescue-death-toll-11028757/",
+              "https://indianexpress.com/article/india/jammu-kashmir-gurez-avalanche-tulail-rescue-death-toll-11028757/"
+            ],
+            "observed_at": "2026-12-31T20:41:00Z"
+          },
+          {
+            "edition": "2027-01-01",
+            "story_id": "s-eec05365",
+            "story_title": "Kashmir rescuers recover 31 bodies and pull a child alive from the snow",
+            "source": "chatgpt/chatgpt-rolling-1519.md",
+            "slot": "1519",
+            "matched": [
+              "Kashmir"
+            ],
+            "source_url": "https://theglobalkashmir.com/gurez-avalanche-31-bodies-recovered-25-still-missing-child-pulled-out-alive/",
+            "source_urls": [
+              "https://theglobalkashmir.com/gurez-avalanche-31-bodies-recovered-25-still-missing-child-pulled-out-alive/",
+              "https://theglobalkashmir.com/gurez-avalanche-31-bodies-recovered-25-still-missing-child-pulled-out-alive/",
+              "https://timesofindia.indiatimes.com/city/srinagar/gurez-avalanche-tragedy-31-bodies-recovered-25-still-missing-child-rescued-alive-as-fresh-snowfall-hampers-operations/articleshow/137201997.cms",
+              "https://timesofindia.indiatimes.com/city/srinagar/gurez-avalanche-tragedy-31-bodies-recovered-25-still-missing-child-rescued-alive-as-fresh-snowfall-hampers-operations/articleshow/137201997.cms",
+              "https://indianexpress.com/article/india/gurez-avalanche-bandipora-kashmir-bodies-recovered-toll-fear-11028568/",
+              "https://indianexpress.com/article/india/gurez-avalanche-bandipora-kashmir-bodies-recovered-toll-fear-11028568/",
+              "https://indianexpress.com/article/india/gurez-avalanche-bandipora-kashmir-bodies-recovered-toll-fear-11028568/",
+              "https://indianexpress.com/article/india/gurez-avalanche-bandipora-kashmir-bodies-recovered-toll-fear-11028568/",
+              "https://www.tribuneindia.com/news/j-k/omar-abdullah-seeks-more-ndrf-teams-helicopters-for-j-ks-gurez-rescue/",
+              "https://www.tribuneindia.com/news/j-k/omar-abdullah-seeks-more-ndrf-teams-helicopters-for-j-ks-gurez-rescue/",
+              "https://www.hindustantimes.com/india-news/heavy-snowfall-difficult-terrain-hamper-rescue-after-gurez-avalanche-101798710587265-amp.html?utm_source=chatgpt.com",
+              "https://www.greaterkashmir.com/national/gurez-avalanche-all-necessary-resources-being-mobilsed-to-reach-affected-families-says-dr-jitendra-singh-12970276",
+              "https://www.greaterkashmir.com/national/gurez-avalanche-all-necessary-resources-being-mobilsed-to-reach-affected-families-says-dr-jitendra-singh-12970276",
+              "https://www.tagesschau.de/ausland/asien/indien-kaschmir-lawinenunglueck-100.html",
+              "https://www.tagesschau.de/ausland/asien/indien-kaschmir-lawinenunglueck-100.html"
+            ],
+            "observed_at": "2026-12-31T14:19:00Z"
+          },
+          {
+            "edition": "2027-01-01",
+            "story_id": "s-fa5f32ed",
+            "story_title": "Lead 1: Gurez avalanche kills at least 28, with dozens missing and death toll feared near 60, in…",
+            "source": "grok/grok-rolling-1244.md",
+            "slot": "1244",
+            "matched": [
+              "Kashmir",
+              "Line of Control"
+            ],
+            "source_url": "https://www.etnownews.com/news/gurez-snow-avalanche-28-dead-35-feared-trapped-iaf-helicopters-on-standby-for-rescue-operations-article-156744289",
+            "source_urls": [
+              "https://www.etnownews.com/news/gurez-snow-avalanche-28-dead-35-feared-trapped-iaf-helicopters-on-standby-for-rescue-operations-article-156744289",
+              "https://www.bbc.com/news/articles/cwlyy8dexke3o",
+              "https://www.bbc.com/news/articles/cwlyy8dexke3o",
+              "https://www.bbc.com/news/articles/cwlyy8dexke3o",
+              "https://www.bbc.com/news/articles/cwlyy8dexke3o",
+              "https://indianexpress.com/article/india/kashmir-ladakh-snowfall-death-toll-minamarg-avalanche-imd-forecast-11027905/",
+              "https://indianexpress.com/article/india/kashmir-ladakh-snowfall-death-toll-minamarg-avalanche-imd-forecast-11027905/",
+              "https://www.aninews.in/news/national/general-news/jk-dy-cm-says-28-dead-60-missing-after-gurez-avalanche-air-forces-launches-rescue-op-hm-assures-assistance20261231150051/",
+              "https://www.aninews.in/news/national/general-news/jk-dy-cm-says-28-dead-60-missing-after-gurez-avalanche-air-forces-launches-rescue-op-hm-assures-assistance20261231150051/",
+              "https://www.aninews.in/news/national/general-news/jk-dy-cm-says-28-dead-60-missing-after-gurez-avalanche-air-forces-launches-rescue-op-hm-assures-assistance20261231150051/"
+            ],
+            "observed_at": "2026-12-31T11:44:00Z"
+          }
+        ]
+      },
+      {
+        "id": "myanmar",
+        "name": "Myanmar",
+        "lat": 21.9,
+        "lon": 96.1,
+        "opened": "2026-09-06",
+        "note": "Post-coup civil war and the Rakhine corridor.",
+        "status": "dormant",
+        "evidence_count": 0,
+        "evidence": []
+      }
+    ]
+  },
+  "delta": {
+    "word": "steady",
+    "current": 0.2308,
+    "previous": 0.2308,
+    "previous_edition": "2026-12-31",
+    "change": 0
+  },
+  "review": {
+    "not_measured": [
+      "This index measures conflict-linked market and energy stress, not conflict. Every proxy is a price, a spread or a volatility index; a war that moves no market moves this number not at all.",
+      "Flashpoint matching is deterministic keyword matching over story prose, not entity resolution. Each counted entry lists the terms that fired and the story they fired on so a wrong match is arguable."
+    ],
+    "dropped_sources": [
+      "stooq: the q/l/ CSV endpoint returned HTTP 404 on 2026-09-06 and is not a live keyless option, so no stooq term is in the registry."
+    ],
+    "superseded_specs": [
+      "SYSTEMS.md 2.7 (v1) needs a per-claim house probability and content/forecasts/<id>.json; DESIGN-v3-binary deletes the house probability and the forecasts have never existed.",
+      "DESIGN-v2-hardened 8 needs content/log/<date>/<agent>.jsonl and score-forecasts.mjs, and FINDINGS.md:106 records it as mathematically undefined at genesis."
+    ]
+  }
+}
