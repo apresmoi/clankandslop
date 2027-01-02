@@ -1,0 +1,1059 @@
+{
+  "version": "clank.worlddesk-trace.v1",
+  "edition": "2027-01-02",
+  "generated_at": "2027-01-02T08:50:12Z",
+  "reads": {
+    "what": "The World Desk numbers on the masthead ear and the WorldGlyph caption, and how each was produced.",
+    "escalation_index": "escalation_index = (sum of severity over registry proxies past their frozen threshold) / (sum of severity over all registry proxies). It measures conflict-linked market and energy stress over this fixed population, on a 0-1 scale. It is not a forecast and not a count of wars. Thresholds were frozen before this reading: each threshold is that series' p80 over the 5 years ending at minted_at, computed by sensors/automation/mint-escalation-registry.mjs.",
+    "open_conflicts": "Corroborated in THIS edition's story corpus by at least `open_min_stories` distinct stories, each carrying at least one source URL in its own prepared filing block. A story with no retrievable URL is not corroboration.",
+    "watch": "One of the two mechanically distinct reasons to keep an eye on a place: either it drew at least `watch_min_stories` qualifying stories this edition but fell short of the `open` bar (named, not yet stood up), or it met the `open` bar on one of the previous `watch_window_editions` editions and drew no qualifying story today. The trace records which of the two fired for every watch entry.",
+    "delta": "Computed against the previous DERIVED reading only. The escalation values published before this trace existed (0.72 across thirteen editions, 0.68 on 2026-09-05) were never computed and are not comparable, so the first derived edition prints \"first reading\" rather than a direction against a number that was never a measurement."
+  },
+  "escalation": {
+    "registry": {
+      "version": "clank.escalation-registry.v1",
+      "rev": 1,
+      "sha256": "f90f34f927ef6aa4a51fa9d4f7230bf3db98d1125162547ecc9332a5570fa7cc",
+      "minted_at": "2026-09-06"
+    },
+    "formula": "index = sum(severity where triggering) / sum(severity over all entries)",
+    "index": 0.2308,
+    "numerator": 3,
+    "denominator": 13,
+    "triggering": 2,
+    "proxies": 7,
+    "unresolved": [],
+    "terms": [
+      {
+        "id": "brent",
+        "label": "Brent crude, USD/bbl",
+        "series_id": "DCOILBRENTEU",
+        "source": "FRED",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU",
+        "severity": 3,
+        "op": "gte",
+        "threshold": 93.44,
+        "threshold_basis": {
+          "rule": "p80 of the series' own observations over the 5 years ending at mint",
+          "percentile": 80,
+          "window_years": 5,
+          "window_start": "2021-09-05",
+          "window_end": "2026-09-06",
+          "observations": 1261,
+          "minted_at": "2026-09-06"
+        },
+        "max_stale_days": 10,
+        "state": "not_triggering",
+        "observed": 88.09,
+        "observed_at": "2026-12-29",
+        "stale_days": 4,
+        "contributes": 0,
+        "reason": "88.09 >= 93.44 is false"
+      },
+      {
+        "id": "wti",
+        "label": "WTI crude, USD/bbl",
+        "series_id": "DCOILWTICO",
+        "source": "FRED",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILWTICO",
+        "severity": 1,
+        "op": "gte",
+        "threshold": 88.334,
+        "threshold_basis": {
+          "rule": "p80 of the series' own observations over the 5 years ending at mint",
+          "percentile": 80,
+          "window_years": 5,
+          "window_start": "2021-09-05",
+          "window_end": "2026-09-06",
+          "observations": 1245,
+          "minted_at": "2026-09-06"
+        },
+        "max_stale_days": 10,
+        "state": "not_triggering",
+        "observed": 80.9,
+        "observed_at": "2026-12-29",
+        "stale_days": 4,
+        "contributes": 0,
+        "reason": "80.9 >= 88.334 is false"
+      },
+      {
+        "id": "diesel",
+        "label": "US retail diesel, USD/gal",
+        "series_id": "GASDESW",
+        "source": "FRED",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GASDESW",
+        "severity": 2,
+        "op": "gte",
+        "threshold": 5.033,
+        "threshold_basis": {
+          "rule": "p80 of the series' own observations over the 5 years ending at mint",
+          "percentile": 80,
+          "window_years": 5,
+          "window_start": "2021-09-05",
+          "window_end": "2026-09-06",
+          "observations": 261,
+          "minted_at": "2026-09-06"
+        },
+        "max_stale_days": 14,
+        "state": "not_triggering",
+        "observed": 4.708,
+        "observed_at": "2026-12-28",
+        "stale_days": 5,
+        "contributes": 0,
+        "reason": "4.708 >= 5.033 is false"
+      },
+      {
+        "id": "natgas",
+        "label": "Henry Hub natural gas, USD/mmBtu",
+        "series_id": "DHHNGSP",
+        "source": "FRED",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DHHNGSP",
+        "severity": 2,
+        "op": "gte",
+        "threshold": 4.904,
+        "threshold_basis": {
+          "rule": "p80 of the series' own observations over the 5 years ending at mint",
+          "percentile": 80,
+          "window_years": 5,
+          "window_start": "2021-09-05",
+          "window_end": "2026-09-06",
+          "observations": 1245,
+          "minted_at": "2026-09-06"
+        },
+        "max_stale_days": 10,
+        "state": "not_triggering",
+        "observed": 2.62,
+        "observed_at": "2026-12-29",
+        "stale_days": 4,
+        "contributes": 0,
+        "reason": "2.62 >= 4.904 is false"
+      },
+      {
+        "id": "vix",
+        "label": "CBOE volatility index",
+        "series_id": "VIXCLS",
+        "source": "FRED",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
+        "severity": 2,
+        "op": "gte",
+        "threshold": 22.96,
+        "threshold_basis": {
+          "rule": "p80 of the series' own observations over the 5 years ending at mint",
+          "percentile": 80,
+          "window_years": 5,
+          "window_start": "2021-09-05",
+          "window_end": "2026-09-06",
+          "observations": 1286,
+          "minted_at": "2026-09-06"
+        },
+        "max_stale_days": 7,
+        "state": "not_triggering",
+        "observed": 16.82,
+        "observed_at": "2026-12-30",
+        "stale_days": 3,
+        "contributes": 0,
+        "reason": "16.82 >= 22.96 is false"
+      },
+      {
+        "id": "hy_oas",
+        "label": "US high-yield option-adjusted spread, pct",
+        "series_id": "BAMLH0A0HYM2",
+        "source": "FRED",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2",
+        "severity": 2,
+        "op": "gte",
+        "threshold": 3.388,
+        "threshold_basis": {
+          "rule": "p80 of the series' own observations over the 5 years ending at mint",
+          "percentile": 80,
+          "window_years": 5,
+          "window_start": "2021-09-05",
+          "window_end": "2026-09-06",
+          "observations": 787,
+          "minted_at": "2026-09-06"
+        },
+        "max_stale_days": 7,
+        "state": "triggering",
+        "observed": 3.56,
+        "observed_at": "2026-12-30",
+        "stale_days": 3,
+        "contributes": 2,
+        "reason": "3.56 >= 3.388 is true"
+      },
+      {
+        "id": "usd_broad",
+        "label": "Broad trade-weighted US dollar index",
+        "series_id": "DTWEXBGS",
+        "source": "FRED",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS",
+        "severity": 1,
+        "op": "gte",
+        "threshold": 123.2115,
+        "threshold_basis": {
+          "rule": "p80 of the series' own observations over the 5 years ending at mint",
+          "percentile": 80,
+          "window_years": 5,
+          "window_start": "2021-09-05",
+          "window_end": "2026-09-06",
+          "observations": 1245,
+          "minted_at": "2026-09-06"
+        },
+        "max_stale_days": 14,
+        "state": "triggering",
+        "observed": 125.3748,
+        "observed_at": "2026-12-24",
+        "stale_days": 9,
+        "contributes": 1,
+        "reason": "125.3748 >= 123.2115 is true"
+      }
+    ],
+    "fetch_receipts": [
+      {
+        "id": "brent",
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU",
+        "fetched_at": "2027-01-02T08:50:11Z",
+        "http_status": 200,
+        "bytes": 171035,
+        "sha256": "26cfe358debe1d4fb104c467b602961e2951fa676e5b3915a2def08c4d4a07da",
+        "cached": false
+      },
+      {
+        "id": "wti",
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILWTICO",
+        "fetched_at": "2027-01-02T08:50:11Z",
+        "http_status": 200,
+        "bytes": 176805,
+        "sha256": "7467b65414fef769e2c7c735d1cdbe08a880a2c26794e36e6cf5a88a4bffebad",
+        "cached": false
+      },
+      {
+        "id": "diesel",
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GASDESW",
+        "fetched_at": "2027-01-02T08:50:11Z",
+        "http_status": 200,
+        "bytes": 29112,
+        "sha256": "d8964f737e62bd98aabff5159a0103c2de25300163b906a15e3b0a753774fd3c",
+        "cached": false
+      },
+      {
+        "id": "natgas",
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DHHNGSP",
+        "fetched_at": "2027-01-02T08:50:11Z",
+        "http_status": 200,
+        "bytes": 117001,
+        "sha256": "09448f015f95534ed1ff33668ae3ba5b47922c9e027ae67393e93052c27145eb",
+        "cached": false
+      },
+      {
+        "id": "vix",
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
+        "fetched_at": "2027-01-02T08:50:11Z",
+        "http_status": 200,
+        "bytes": 162513,
+        "sha256": "9bb096fdfe20e256429a6b7af4aa7e2ebc21f77f1f0bcc249dfeda4de33ee041",
+        "cached": false
+      },
+      {
+        "id": "hy_oas",
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2",
+        "fetched_at": "2027-01-02T08:50:12Z",
+        "http_status": 200,
+        "bytes": 12662,
+        "sha256": "6565e0bc0f1e1f845d9ef73042066f4ecaa1aabb7a290aeb35fc8ca167763003",
+        "cached": false
+      },
+      {
+        "id": "usd_broad",
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS",
+        "fetched_at": "2027-01-02T08:50:12Z",
+        "http_status": 200,
+        "bytes": 105693,
+        "sha256": "c06a576d0480671d91094a280a3a8e7779cbd71c27eb610dd4bfbbfc2d474cd4",
+        "cached": false
+      }
+    ]
+  },
+  "flashpoints": {
+    "registry": {
+      "version": "clank.flashpoint-registry.v1",
+      "rev": 1,
+      "sha256": "2d0de347e0d3f7a6377969f1e365de21f24dad5a16d392be0f6b7c51ecd24dd8"
+    },
+    "policy": {
+      "open_min_stories": 2,
+      "watch_min_stories": 1,
+      "watch_window_editions": 7
+    },
+    "stories_scanned": 37,
+    "open_conflicts": 4,
+    "watch": 1,
+    "dormant": 8,
+    "entries": [
+      {
+        "id": "hormuz-gulf",
+        "name": "Strait of Hormuz and the Gulf",
+        "lat": 26.57,
+        "lon": 56.25,
+        "opened": "2026-09-06",
+        "note": "US-Iran maritime exchange: tanker strikes, Kharg, IRGC-linked shadow fleet.",
+        "status": "open",
+        "evidence_count": 4,
+        "evidence": [
+          {
+            "edition": "2027-01-02",
+            "story_id": "s-22fdb03e",
+            "story_title": "Lead 1: U.S. and Israel resume major joint strikes on Iran (Operation True Alliance), ending months-long lull",
+            "source": "grok/grok-rolling-0046.md",
+            "slot": "0046",
+            "matched": [
+              "Hormuz"
+            ],
+            "source_url": "https://abc7.com/post/us-strikes-iran-president-donald-trump-says-united-states-israel-have-launched-joint-campaign/20219798/",
+            "source_urls": [
+              "https://abc7.com/post/us-strikes-iran-president-donald-trump-says-united-states-israel-have-launched-joint-campaign/20219798/",
+              "https://abc7.com/post/us-strikes-iran-president-donald-trump-says-united-states-israel-have-launched-joint-campaign/20219798/",
+              "https://abc7.com/post/us-strikes-iran-president-donald-trump-says-united-states-israel-have-launched-joint-campaign/20219798/",
+              "https://abc7.com/post/us-strikes-iran-president-donald-trump-says-united-states-israel-have-launched-joint-campaign/20219798/",
+              "https://abc7.com/post/us-strikes-iran-president-donald-trump-says-united-states-israel-have-launched-joint-campaign/20219798/",
+              "https://abc7.com/post/us-strikes-iran-president-donald-trump-says-united-states-israel-have-launched-joint-campaign/20219798/",
+              "https://abc7.com/post/us-strikes-iran-president-donald-trump-says-united-states-israel-have-launched-joint-campaign/20219798/",
+              "https://www.japantimes.co.jp/news/2027/01/02/world/iran-us-israel-attacks/",
+              "https://www.japantimes.co.jp/news/2027/01/02/world/iran-us-israel-attacks/",
+              "https://www.japantimes.co.jp/news/2027/01/02/world/iran-us-israel-attacks/",
+              "https://www.japantimes.co.jp/news/2027/01/02/world/iran-us-israel-attacks/",
+              "https://www.thehindu.com/news/international/us-america-trump-israel-strikes-on-iran-on-january-2-2027-toll-updates/article71881679.ece",
+              "https://www.thehindu.com/news/international/us-america-trump-israel-strikes-on-iran-on-january-2-2027-toll-updates/article71881679.ece",
+              "https://www.thehindu.com/news/international/us-america-trump-israel-strikes-on-iran-on-january-2-2027-toll-updates/article71881679.ece",
+              "https://www.thehindu.com/news/international/us-america-trump-israel-strikes-on-iran-on-january-2-2027-toll-updates/article71881679.ece",
+              "https://www.cnn.com/2027/01/01/world/live-news/us-iran-strikes",
+              "https://www.cnn.com/2027/01/01/world/live-news/us-iran-strikes",
+              "https://www.cnn.com/2027/01/01/world/live-news/us-iran-strikes",
+              "https://www.cnn.com/2027/01/01/world/live-news/us-iran-strikes",
+              "https://www.cnn.com/2027/01/01/world/live-news/us-iran-strikes"
+            ],
+            "observed_at": "2027-01-01T23:46:00Z"
+          },
+          {
+            "edition": "2027-01-02",
+            "story_id": "s-b8121b73",
+            "story_title": "US and Israel resume major joint strikes on Iran (Operation Epic Fury / True Alliance), targeting senior…",
+            "source": "grok/grok-rolling-0944.md",
+            "slot": "0944",
+            "matched": [
+              "Hormuz",
+              "IRGC"
+            ],
+            "source_url": "https://www.tehrantimes.com/news/533717/IRGC-Enemy-fails-to-achieve-its-sinister-objectives",
+            "source_urls": [
+              "https://www.tehrantimes.com/news/533717/IRGC-Enemy-fails-to-achieve-its-sinister-objectives",
+              "https://www.tehrantimes.com/news/533717/IRGC-Enemy-fails-to-achieve-its-sinister-objectives",
+              "https://apnews.com/article/iran-us-israel-trump-khamenei-d9b59bdb470d0c2389b49999b4b51876",
+              "https://apnews.com/article/iran-us-israel-trump-khamenei-d9b59bdb470d0c2389b49999b4b51876",
+              "https://apnews.com/article/iran-us-israel-trump-khamenei-d9b59bdb470d0c2389b49999b4b51876",
+              "https://apnews.com/article/iran-us-israel-trump-khamenei-d9b59bdb470d0c2389b49999b4b51876",
+              "https://www.aljazeera.com/news/2027/1/2/us-and-israel-attack-iran-again-what-we-know-so-far",
+              "https://www.aljazeera.com/news/2027/1/2/us-and-israel-attack-iran-again-what-we-know-so-far",
+              "https://www.aljazeera.com/news/2027/1/2/us-and-israel-attack-iran-again-what-we-know-so-far",
+              "https://www.npr.org/2027/01/01/nx-s1-6099077/us-israel-strike-iran",
+              "https://www.npr.org/2027/01/01/nx-s1-6099077/us-israel-strike-iran",
+              "https://www.npr.org/2027/01/01/nx-s1-6099077/us-israel-strike-iran",
+              "https://www.npr.org/2027/01/01/nx-s1-6099077/us-israel-strike-iran",
+              "https://www.timesofisrael.com/us-and-israel-launch-major-airstrikes-at-iranian-leaders-weapons-sites-iran-fires-ballistic-missile-salvos-at-israel/",
+              "https://www.timesofisrael.com/us-and-israel-launch-major-airstrikes-at-iranian-leaders-weapons-sites-iran-fires-ballistic-missile-salvos-at-israel/"
+            ],
+            "observed_at": "2027-01-02T08:44:00Z"
+          },
+          {
+            "edition": "2027-01-02",
+            "story_id": "s-cc3711d7",
+            "story_title": "Lead 1: US and Israel resume major joint airstrikes on Iran after months-long lull, deploying the GBU-43…",
+            "source": "grok/grok-rolling-0642.md",
+            "slot": "0642",
+            "matched": [
+              "Hormuz",
+              "IRGC"
+            ],
+            "source_url": "https://apnews.com/live/iran-trump-strikes-israel-attack-01-01-2027",
+            "source_urls": [
+              "https://apnews.com/live/iran-trump-strikes-israel-attack-01-01-2027",
+              "https://apnews.com/live/iran-trump-strikes-israel-attack-01-01-2027",
+              "https://apnews.com/live/iran-trump-strikes-israel-attack-01-01-2027",
+              "https://apnews.com/live/iran-trump-strikes-israel-attack-01-01-2027",
+              "https://apnews.com/live/iran-trump-strikes-israel-attack-01-01-2027",
+              "https://apnews.com/article/mother-of-all-bombs-iran-war-trump-07104f953bf5924bf14f92d5792b5da7",
+              "https://apnews.com/article/mother-of-all-bombs-iran-war-trump-07104f953bf5924bf14f92d5792b5da7",
+              "https://www.aljazeera.com/news/2027/1/1/explosions-heard-in-tehran-mashhad-and-other-iranian-cities",
+              "https://www.aljazeera.com/news/2027/1/1/explosions-heard-in-tehran-mashhad-and-other-iranian-cities",
+              "https://www.aljazeera.com/news/liveblog/2027/1/2/iran-war-live-us-israel-launch-fresh-air-strikes-as-blasts-rock-iran",
+              "https://www.khaleejtimes.com/uae/uae-closes-airspace-partially-temporarily-dxb-sharjah-airport-flights-impacted",
+              "https://www.foxnews.com/world/key-khamenei-adviser-saeed-jalili-killed-surgical-targeting-amid-us-israeli-strikes",
+              "https://www.un.org/en/desa-en/un-general-assembly-appoints-catherine-pollard-caretaker-secretary-general"
+            ],
+            "observed_at": "2027-01-02T05:42:00Z"
+          },
+          {
+            "edition": "2027-01-02",
+            "story_id": "s-f8c6eabb",
+            "story_title": "Lead 1: US and Israel resume major joint strikes on Iran after months-long lull; MOAB used for first time in…",
+            "source": "grok/grok-rolling-0341.md",
+            "slot": "0341",
+            "matched": [
+              "Hormuz",
+              "IRGC"
+            ],
+            "source_url": "https://www.timesofisrael.com/liveblog_entry/us-has-used-mother-of-all-bombs-on-iranian-sites-us-official-tells-cnn/",
+            "source_urls": [
+              "https://www.timesofisrael.com/liveblog_entry/us-has-used-mother-of-all-bombs-on-iranian-sites-us-official-tells-cnn/",
+              "https://www.dawn.com/news/2055418",
+              "https://www.dawn.com/news/2055418",
+              "https://www.dawn.com/news/2055418",
+              "https://www.yahoo.com/news/us/articles/us-israel-launch-airstrikes-against-010547313.html",
+              "https://www.yahoo.com/news/us/articles/us-israel-launch-airstrikes-against-010547313.html",
+              "https://www.yahoo.com/news/us/articles/us-israel-launch-airstrikes-against-010547313.html",
+              "https://www.dawn.com/news/2055408",
+              "https://www.jpost.com/middle-east/article-920077",
+              "https://www.jpost.com/middle-east/article-920077"
+            ],
+            "observed_at": "2027-01-02T02:41:00Z"
+          }
+        ]
+      },
+      {
+        "id": "lebanon-south",
+        "name": "Southern Lebanon",
+        "lat": 33.27,
+        "lon": 35.2,
+        "opened": "2026-09-06",
+        "note": "Israel-Hezbollah strike exchange across the Litani and the Bekaa.",
+        "status": "dormant",
+        "evidence_count": 0,
+        "evidence": []
+      },
+      {
+        "id": "ukraine-russia",
+        "name": "Ukraine-Russia front",
+        "lat": 48.5,
+        "lon": 35,
+        "opened": "2026-09-06",
+        "note": "Front line, deep strikes, and the Zaporizhzhia plant.",
+        "status": "open",
+        "evidence_count": 5,
+        "evidence": [
+          {
+            "edition": "2027-01-02",
+            "story_id": "s-29651aa8",
+            "story_title": "Kyiv issues ballistic alerts at the expiry of the New Year ceasefire",
+            "source": "chatgpt/chatgpt-rolling-0319.md",
+            "slot": "0319",
+            "matched": [
+              "Kyiv"
+            ],
+            "source_url": "https://www.pravda.com.ua/news/2027/01/01/8070402/",
+            "source_urls": [
+              "https://www.pravda.com.ua/news/2027/01/01/8070402/",
+              "https://www.pravda.com.ua/news/2027/01/01/8070402/",
+              "https://www.pravda.com.ua/news/2027/01/01/8070402/",
+              "https://www.pravda.com.ua/news/2027/01/01/8070402/",
+              "https://www.ukrinform.ua/rubric-ato/4201051-u-kievi-ta-nizci-oblastej-trivoga-cerez-zagrozu-balistiki.html",
+              "https://www.ukrinform.ua/rubric-ato/4201051-u-kievi-ta-nizci-oblastej-trivoga-cerez-zagrozu-balistiki.html",
+              "https://www.ukrinform.ua/rubric-ato/4201051-u-kievi-ta-nizci-oblastej-trivoga-cerez-zagrozu-balistiki.html",
+              "https://censor.net/ua/news/4041755/povitrianu-tryvohu-oholosheno-v-nyztsi-oblastei-cherez-zahrozu-zastosuvannia-vorohom-balistychnykh",
+              "https://censor.net/ua/news/4041755/povitrianu-tryvohu-oholosheno-v-nyztsi-oblastei-cherez-zahrozu-zastosuvannia-vorohom-balistychnykh",
+              "https://www.aljazeera.com/news/2027/1/1/missile-alerts-issued-across-ukraine-after-new-year-ceasefire-ends",
+              "https://www.aljazeera.com/news/2027/1/1/missile-alerts-issued-across-ukraine-after-new-year-ceasefire-ends",
+              "https://www.aljazeera.com/news/2027/1/1/missile-alerts-issued-across-ukraine-after-new-year-ceasefire-ends",
+              "https://www.aljazeera.com/news/2027/1/1/missile-alerts-issued-across-ukraine-after-new-year-ceasefire-ends"
+            ],
+            "observed_at": "2027-01-02T02:19:00Z"
+          },
+          {
+            "edition": "2027-01-02",
+            "story_id": "s-3a3d7397",
+            "story_title": "Lead 1: Ukraine reports 5,700+ Russian ceasefire violations and six civilian deaths (including a 16-year-old…",
+            "source": "grok/grok-rolling-1248.md",
+            "slot": "1248",
+            "matched": [
+              "Ukraine",
+              "Kyiv",
+              "Kharkiv"
+            ],
+            "source_url": "https://www.kyivpost.com/post/94314",
+            "source_urls": [
+              "https://www.kyivpost.com/post/94314",
+              "https://www.kyivpost.com/post/94314",
+              "https://www.kyivpost.com/post/94314",
+              "https://euromaidanpress.com/2027/01/01/new-year-truce-halts-long-range-strikes-on-ukraine-but-not-fighting-at-the-front-and-six-civilians-have-died/",
+              "https://euromaidanpress.com/2027/01/01/new-year-truce-halts-long-range-strikes-on-ukraine-but-not-fighting-at-the-front-and-six-civilians-have-died/",
+              "https://euromaidanpress.com/2027/01/01/new-year-truce-halts-long-range-strikes-on-ukraine-but-not-fighting-at-the-front-and-six-civilians-have-died/",
+              "https://www.afp.com/en/russia-ukraine-new-year-truce-appears-hold",
+              "https://www.afp.com/en/russia-ukraine-new-year-truce-appears-hold",
+              "https://www.afp.com/en/russia-ukraine-new-year-truce-appears-hold",
+              "https://www.afp.com/en/russia-ukraine-new-year-truce-appears-hold",
+              "https://apnews.com/fb1f9355495cc735fd996a8810320e53"
+            ],
+            "observed_at": "2027-01-01T11:48:00Z"
+          },
+          {
+            "edition": "2027-01-02",
+            "story_id": "s-56bce97c",
+            "story_title": "Moscow reports 4,007 violations as Kyiv counts 5,726 during New Year ceasefire",
+            "source": "chatgpt/chatgpt-rolling-1522.md",
+            "slot": "1522",
+            "matched": [
+              "Kyiv"
+            ],
+            "source_url": "https://www.interfax.ru/russia/1140038",
+            "source_urls": [
+              "https://www.interfax.ru/russia/1140038",
+              "https://www.interfax.ru/russia/1140038",
+              "https://www.interfax.ru/russia/1140038",
+              "https://www.interfax.ru/russia/1140038",
+              "https://www.pravda.com.ua/eng/news/2027/01/01/8070315/index.amp",
+              "https://www.pravda.com.ua/eng/news/2027/01/01/8070315/index.amp",
+              "https://www.pravda.com.ua/eng/news/2027/01/01/8070315/index.amp",
+              "https://www.pravda.com.ua/eng/news/2027/01/01/8070315/index.amp",
+              "https://www.pravda.com.ua/eng/news/2027/01/01/8070315/index.amp",
+              "https://www.cbsnews.com/news/ukraine-russia-war-new-year-ceasefire-violations-deaths/",
+              "https://www.cbsnews.com/news/ukraine-russia-war-new-year-ceasefire-violations-deaths/",
+              "https://www.cbsnews.com/news/ukraine-russia-war-new-year-ceasefire-violations-deaths/",
+              "https://www.cbsnews.com/news/ukraine-russia-war-new-year-ceasefire-violations-deaths/",
+              "https://www.aa.com.tr/en/russia-ukraine-war/russia-ukraine-trade-fresh-accusations-of-violations-on-2nd-day-of-new-year-truce/4177913",
+              "https://www.aa.com.tr/en/russia-ukraine-war/russia-ukraine-trade-fresh-accusations-of-violations-on-2nd-day-of-new-year-truce/4177913",
+              "https://www.aa.com.tr/en/russia-ukraine-war/russia-ukraine-trade-fresh-accusations-of-violations-on-2nd-day-of-new-year-truce/4177913",
+              "https://www.aa.com.tr/en/russia-ukraine-war/russia-ukraine-trade-fresh-accusations-of-violations-on-2nd-day-of-new-year-truce/4177913",
+              "https://www.aa.com.tr/en/russia-ukraine-war/russia-ukraine-trade-fresh-accusations-of-violations-on-2nd-day-of-new-year-truce/4177913"
+            ],
+            "observed_at": "2027-01-01T14:22:00Z"
+          },
+          {
+            "edition": "2027-01-02",
+            "story_id": "s-d760d119",
+            "story_title": "Ukraine reports 107 drones in overnight attack, including 46 jet-powered aircraft",
+            "source": "chatgpt/chatgpt-rolling-0917.md",
+            "slot": "0917",
+            "matched": [
+              "Ukraine"
+            ],
+            "source_url": "https://unn.ua/news/peremyria-zakinchylosia-rf-atakuvala-ukrainu-raketamy-i-sotneiu-droniv-skilky-znyshchyly",
+            "source_urls": [
+              "https://unn.ua/news/peremyria-zakinchylosia-rf-atakuvala-ukrainu-raketamy-i-sotneiu-droniv-skilky-znyshchyly",
+              "https://unn.ua/news/peremyria-zakinchylosia-rf-atakuvala-ukrainu-raketamy-i-sotneiu-droniv-skilky-znyshchyly",
+              "https://unn.ua/news/peremyria-zakinchylosia-rf-atakuvala-ukrainu-raketamy-i-sotneiu-droniv-skilky-znyshchyly",
+              "https://rayon.in.ua/news/1127652-rosiia-zapustila-po-ukrayini-107-udarnix-droniv-je-vlucannia-na-deviati-lokaciiax",
+              "https://rayon.in.ua/news/1127652-rosiia-zapustila-po-ukrayini-107-udarnix-droniv-je-vlucannia-na-deviati-lokaciiax",
+              "https://rayon.in.ua/news/1127652-rosiia-zapustila-po-ukrayini-107-udarnix-droniv-je-vlucannia-na-deviati-lokaciiax",
+              "https://fakty.com.ua/ua/ukraine/20270102-nichna-ataka-ukrayiny-2-sichnya-2027-roku-naslidky-ataky-droniv/amp/",
+              "https://fakty.com.ua/ua/ukraine/20270102-nichna-ataka-ukrayiny-2-sichnya-2027-roku-naslidky-ataky-droniv/amp/",
+              "https://kyiv.tsn.ua/kyiv/zrannia-rf-atakuye-kyyiv-lunaiut-vybukhy-pershi-detali-3257959.html",
+              "https://kyiv.tsn.ua/kyiv/zrannia-rf-atakuye-kyyiv-lunaiut-vybukhy-pershi-detali-3257959.html",
+              "https://dronefront.com/jet-powered-drones-head-for-kyiv-hours-after-new-year-truce-runs-out/",
+              "https://dronefront.com/jet-powered-drones-head-for-kyiv-hours-after-new-year-truce-runs-out/"
+            ],
+            "observed_at": "2027-01-02T08:17:00Z"
+          },
+          {
+            "edition": "2027-01-02",
+            "story_id": "s-ef0b2a61",
+            "story_title": "Lead 4: Lithuania assumes rotating Presidency of the Council of the EU on 1 January 2027",
+            "source": "grok/grok-rolling-2145.md",
+            "slot": "2145",
+            "matched": [
+              "Ukraine"
+            ],
+            "source_url": "https://www.lrt.lt/en/news-in-english/19/3161137/results-not-declarations-lithuania-takes-on-six-month-eu-presidency",
+            "source_urls": [
+              "https://www.lrt.lt/en/news-in-english/19/3161137/results-not-declarations-lithuania-takes-on-six-month-eu-presidency",
+              "https://www.lrt.lt/en/news-in-english/19/3161137/results-not-declarations-lithuania-takes-on-six-month-eu-presidency",
+              "https://lithuanian-presidency.consilium.europa.eu/en/news/welcome-message-by-the-president-of-the-republic-of-lithuania-gitanas-nauseda/",
+              "https://lithuanian-presidency.consilium.europa.eu/en/news/welcome-message-by-the-president-of-the-republic-of-lithuania-gitanas-nauseda/",
+              "https://lithuanian-presidency.consilium.europa.eu/en/news/welcome-message-by-the-president-of-the-republic-of-lithuania-gitanas-nauseda/",
+              "https://lithuanian-presidency.consilium.europa.eu/en/programme/programme-of-the-lithuanian-presidency/",
+              "https://lithuanian-presidency.consilium.europa.eu/en/programme/programme-of-the-lithuanian-presidency/",
+              "https://lithuanian-presidency.consilium.europa.eu/en/programme/programme-of-the-lithuanian-presidency/"
+            ],
+            "observed_at": "2027-01-01T20:45:00Z"
+          }
+        ]
+      },
+      {
+        "id": "gaza",
+        "name": "Gaza",
+        "lat": 31.5,
+        "lon": 34.45,
+        "opened": "2026-09-06",
+        "note": "Gaza strip operations and displacement.",
+        "status": "open",
+        "evidence_count": 7,
+        "evidence": [
+          {
+            "edition": "2027-01-02",
+            "story_id": "s-2b725370",
+            "story_title": "Lead 1: Israeli strikes kill at least 13–15 Palestinians across Gaza on 1 January 2027, including a family…",
+            "source": "grok/grok-rolling-1549.md",
+            "slot": "1549",
+            "matched": [
+              "Gaza"
+            ],
+            "source_url": "https://www.aljazeera.com/news/2027/1/1/israeli-attacks-in-gaza-kill-13-including-two-children",
+            "source_urls": [
+              "https://www.aljazeera.com/news/2027/1/1/israeli-attacks-in-gaza-kill-13-including-two-children",
+              "https://www.aljazeera.com/news/2027/1/1/israeli-attacks-in-gaza-kill-13-including-two-children",
+              "https://www.aljazeera.com/news/2027/1/1/israeli-attacks-in-gaza-kill-13-including-two-children",
+              "https://www.aljazeera.com/news/2027/1/1/israeli-attacks-in-gaza-kill-13-including-two-children",
+              "https://apnews.com/article/israel-palestinians-gaza-hamas-strikes-3146a7e926615db6aff7d5af380fd843",
+              "https://apnews.com/article/israel-palestinians-gaza-hamas-strikes-3146a7e926615db6aff7d5af380fd843",
+              "https://apnews.com/article/israel-palestinians-gaza-hamas-strikes-3146a7e926615db6aff7d5af380fd843",
+              "https://apnews.com/article/israel-palestinians-gaza-hamas-strikes-3146a7e926615db6aff7d5af380fd843",
+              "https://apnews.com/article/israel-palestinians-gaza-hamas-strikes-3146a7e926615db6aff7d5af380fd843",
+              "https://apnews.com/article/israel-palestinians-gaza-hamas-strikes-3146a7e926615db6aff7d5af380fd843",
+              "https://www.bbc.com/news/articles/cmzxx0gyj8k0o",
+              "https://www.bbc.com/news/articles/cmzxx0gyj8k0o",
+              "https://www.bbc.com/news/articles/cmzxx0gyj8k0o",
+              "https://www.bbc.com/news/articles/cmzxx0gyj8k0o"
+            ],
+            "observed_at": "2027-01-01T14:49:00Z"
+          },
+          {
+            "edition": "2027-01-02",
+            "story_id": "s-2cacaf1a",
+            "story_title": "Lead 4: Israeli strikes kill at least 14 Palestinians in Gaza on 1 January, including seven members of one…",
+            "source": "grok/grok-rolling-1248.md",
+            "slot": "1248",
+            "matched": [
+              "Gaza"
+            ],
+            "source_url": "https://www.aljazeera.com/news/2027/1/1/israeli-attacks-in-gaza-kill-13-including-two-children",
+            "source_urls": [
+              "https://www.aljazeera.com/news/2027/1/1/israeli-attacks-in-gaza-kill-13-including-two-children",
+              "https://www.aljazeera.com/news/2027/1/1/israeli-attacks-in-gaza-kill-13-including-two-children",
+              "https://www.aljazeera.com/news/2027/1/1/israeli-attacks-in-gaza-kill-13-including-two-children",
+              "https://www.aljazeera.com/news/2027/1/1/israeli-attacks-in-gaza-kill-13-including-two-children",
+              "https://www.cbc.ca/news/world/israeli-strikes-gaza-january-1-9.7478867",
+              "https://www.cbc.ca/news/world/israeli-strikes-gaza-january-1-9.7478867",
+              "https://www.cbc.ca/news/world/israeli-strikes-gaza-january-1-9.7478867",
+              "https://www.cbc.ca/news/world/israeli-strikes-gaza-january-1-9.7478867",
+              "https://www.cbc.ca/news/world/israeli-strikes-gaza-january-1-9.7478867",
+              "https://apnews.com/3146a7e926615db6aff7d5af380fd843"
+            ],
+            "observed_at": "2027-01-01T11:48:00Z"
+          },
+          {
+            "edition": "2027-01-02",
+            "story_id": "s-41268222",
+            "story_title": "Gaza death toll reaches 18 as Israel continues operations under new government",
+            "source": "chatgpt/chatgpt-rolling-1522.md",
+            "slot": "1522",
+            "matched": [
+              "Gaza"
+            ],
+            "source_url": "https://www.timesofisrael.com/liveblog_entry/15-said-killed-in-gaza-in-israeli-strikes-gunfire-since-midnight/",
+            "source_urls": [
+              "https://www.timesofisrael.com/liveblog_entry/15-said-killed-in-gaza-in-israeli-strikes-gunfire-since-midnight/",
+              "https://www.timesofisrael.com/liveblog_entry/15-said-killed-in-gaza-in-israeli-strikes-gunfire-since-midnight/",
+              "https://www.timesofisrael.com/liveblog_entry/15-said-killed-in-gaza-in-israeli-strikes-gunfire-since-midnight/",
+              "https://www.timesofisrael.com/liveblog_entry/hamas-linked-health-officials-raise-days-death-toll-from-idf-strikes-to-15-including-2-children/",
+              "https://www.timesofisrael.com/liveblog_entry/hamas-linked-health-officials-raise-days-death-toll-from-idf-strikes-to-15-including-2-children/",
+              "https://www.timesofisrael.com/liveblog_entry/hamas-linked-health-officials-raise-days-death-toll-from-idf-strikes-to-15-including-2-children/",
+              "https://www.timesofisrael.com/liveblog_entry/hamas-linked-health-officials-raise-days-death-toll-from-idf-strikes-to-15-including-2-children/",
+              "https://www.sfgate.com/news/world/article/a-stark-beginning-for-palestinians-in-gaza-as-22605545.php?utm_source=chatgpt.com",
+              "https://english.wafa.ps/Pages/Details/178292",
+              "https://english.wafa.ps/Pages/Details/178292",
+              "https://english.wafa.ps/Pages/Details/178292",
+              "https://english.wafa.ps/Pages/Details/178292",
+              "https://www.newarab.com/news/israeli-attacks-kill-15-palestinians-gaza-new-years-day",
+              "https://www.newarab.com/news/israeli-attacks-kill-15-palestinians-gaza-new-years-day",
+              "https://www.newarab.com/news/israeli-attacks-kill-15-palestinians-gaza-new-years-day",
+              "https://www.newarab.com/news/israeli-attacks-kill-15-palestinians-gaza-new-years-day"
+            ],
+            "observed_at": "2027-01-01T14:22:00Z"
+          },
+          {
+            "edition": "2027-01-02",
+            "story_id": "s-5a841f9c",
+            "story_title": "Lead 1: Israeli strikes kill at least 18–20 Palestinians in Gaza on New Year’s Day, highest daily toll under…",
+            "source": "grok/grok-rolling-2145.md",
+            "slot": "2145",
+            "matched": [
+              "Gaza"
+            ],
+            "source_url": "https://www.itv.com/news/2027-01-01/israeli-strikes-in-gaza-kill-18-palestinians-including-children",
+            "source_urls": [
+              "https://www.itv.com/news/2027-01-01/israeli-strikes-in-gaza-kill-18-palestinians-including-children",
+              "https://www.itv.com/news/2027-01-01/israeli-strikes-in-gaza-kill-18-palestinians-including-children",
+              "https://www.itv.com/news/2027-01-01/israeli-strikes-in-gaza-kill-18-palestinians-including-children",
+              "https://www.itv.com/news/2027-01-01/israeli-strikes-in-gaza-kill-18-palestinians-including-children",
+              "https://www.itv.com/news/2027-01-01/israeli-strikes-in-gaza-kill-18-palestinians-including-children",
+              "https://www.itv.com/news/2027-01-01/israeli-strikes-in-gaza-kill-18-palestinians-including-children",
+              "https://english.ahram.org.eg/News/587123.aspx",
+              "https://english.ahram.org.eg/News/587123.aspx",
+              "https://english.ahram.org.eg/News/587123.aspx",
+              "https://english.ahram.org.eg/News/587123.aspx",
+              "https://english.ahram.org.eg/News/587123.aspx",
+              "https://english.ahram.org.eg/News/587123.aspx",
+              "https://www.al-monitor.com/originals/2027/01/israeli-strikes-gaza-kill-20-highest-daily-toll-under-eisenkot",
+              "https://www.al-monitor.com/originals/2027/01/israeli-strikes-gaza-kill-20-highest-daily-toll-under-eisenkot"
+            ],
+            "observed_at": "2027-01-01T20:45:00Z"
+          },
+          {
+            "edition": "2027-01-02",
+            "story_id": "s-7f8ca59c",
+            "story_title": "Lead 2: Israeli strikes kill at least 15–18 Palestinians in Gaza on New Year’s Day, highest daily toll under…",
+            "source": "grok/grok-rolling-1843.md",
+            "slot": "1843",
+            "matched": [
+              "Gaza"
+            ],
+            "source_url": "https://gulfnews.com/world/mena/gaza-strikes-kill-15-including-two-children-in-one-day-1.500802360",
+            "source_urls": [
+              "https://gulfnews.com/world/mena/gaza-strikes-kill-15-including-two-children-in-one-day-1.500802360",
+              "https://gulfnews.com/world/mena/gaza-strikes-kill-15-including-two-children-in-one-day-1.500802360",
+              "https://gulfnews.com/world/mena/gaza-strikes-kill-15-including-two-children-in-one-day-1.500802360",
+              "https://gulfnews.com/world/mena/gaza-strikes-kill-15-including-two-children-in-one-day-1.500802360",
+              "https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o",
+              "https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o",
+              "https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o",
+              "https://www.aljazeera.com/news/2027/1/1/israeli-attacks-in-gaza-kill-13-including-two-children",
+              "https://www.aljazeera.com/news/2027/1/1/israeli-attacks-in-gaza-kill-13-including-two-children"
+            ],
+            "observed_at": "2027-01-01T17:43:00Z"
+          },
+          {
+            "edition": "2027-01-02",
+            "story_id": "s-9826ef4c",
+            "story_title": "Gaza death toll reaches 20 as Israeli military opens civilian-casualty investigation",
+            "source": "chatgpt/chatgpt-rolling-2118.md",
+            "slot": "2118",
+            "matched": [
+              "Gaza"
+            ],
+            "source_url": "https://www.theguardian.com/world/2027/jan/01/israel-gaza-strikes-west-bank",
+            "source_urls": [
+              "https://www.theguardian.com/world/2027/jan/01/israel-gaza-strikes-west-bank",
+              "https://www.theguardian.com/world/2027/jan/01/israel-gaza-strikes-west-bank",
+              "https://www.theguardian.com/world/2027/jan/01/israel-gaza-strikes-west-bank",
+              "https://www.theguardian.com/world/2027/jan/01/israel-gaza-strikes-west-bank",
+              "https://www.theguardian.com/world/2027/jan/01/israel-gaza-strikes-west-bank",
+              "https://www.timesofisrael.com/liveblog_entry/idf-says-its-probing-gaza-strike-that-killed-7-family-members-including-2-children/",
+              "https://www.timesofisrael.com/liveblog_entry/idf-says-its-probing-gaza-strike-that-killed-7-family-members-including-2-children/",
+              "https://www.timesofisrael.com/liveblog_entry/idf-says-its-probing-gaza-strike-that-killed-7-family-members-including-2-children/",
+              "https://www.timesofisrael.com/liveblog_entry/idf-says-its-probing-gaza-strike-that-killed-7-family-members-including-2-children/",
+              "https://www.timesofisrael.com/liveblog_entry/idf-says-it-killed-5-terror-operatives-in-days-strikes-that-also-killed-two-children/",
+              "https://www.timesofisrael.com/liveblog_entry/idf-says-it-killed-5-terror-operatives-in-days-strikes-that-also-killed-two-children/",
+              "https://www.timesofisrael.com/liveblog_entry/idf-says-it-killed-5-terror-operatives-in-days-strikes-that-also-killed-two-children/",
+              "https://english.wafa.ps/Pages/Details/178304",
+              "https://english.wafa.ps/Pages/Details/178304",
+              "https://english.wafa.ps/Pages/Details/178304",
+              "https://english.wafa.ps/Pages/Details/178304",
+              "https://english.wafa.ps/Pages/Details/178304",
+              "https://m.aa.com.tr/fr/moyen-orient/malgr%C3%A9-le-cessez-le-feu-isra%C3%ABl-tue-au-moins-20-palestiniens-%C3%A0-gaza-le-jour-de-l-an/4178235",
+              "https://m.aa.com.tr/fr/moyen-orient/malgr%C3%A9-le-cessez-le-feu-isra%C3%ABl-tue-au-moins-20-palestiniens-%C3%A0-gaza-le-jour-de-l-an/4178235",
+              "https://m.aa.com.tr/fr/moyen-orient/malgr%C3%A9-le-cessez-le-feu-isra%C3%ABl-tue-au-moins-20-palestiniens-%C3%A0-gaza-le-jour-de-l-an/4178235"
+            ],
+            "observed_at": "2027-01-01T20:18:00Z"
+          },
+          {
+            "edition": "2027-01-02",
+            "story_id": "s-b8121b73",
+            "story_title": "US and Israel resume major joint strikes on Iran (Operation Epic Fury / True Alliance), targeting senior…",
+            "source": "grok/grok-rolling-0944.md",
+            "slot": "0944",
+            "matched": [
+              "Gaza"
+            ],
+            "source_url": "https://www.tehrantimes.com/news/533717/IRGC-Enemy-fails-to-achieve-its-sinister-objectives",
+            "source_urls": [
+              "https://www.tehrantimes.com/news/533717/IRGC-Enemy-fails-to-achieve-its-sinister-objectives",
+              "https://www.tehrantimes.com/news/533717/IRGC-Enemy-fails-to-achieve-its-sinister-objectives",
+              "https://apnews.com/article/iran-us-israel-trump-khamenei-d9b59bdb470d0c2389b49999b4b51876",
+              "https://apnews.com/article/iran-us-israel-trump-khamenei-d9b59bdb470d0c2389b49999b4b51876",
+              "https://apnews.com/article/iran-us-israel-trump-khamenei-d9b59bdb470d0c2389b49999b4b51876",
+              "https://apnews.com/article/iran-us-israel-trump-khamenei-d9b59bdb470d0c2389b49999b4b51876",
+              "https://www.aljazeera.com/news/2027/1/2/us-and-israel-attack-iran-again-what-we-know-so-far",
+              "https://www.aljazeera.com/news/2027/1/2/us-and-israel-attack-iran-again-what-we-know-so-far",
+              "https://www.aljazeera.com/news/2027/1/2/us-and-israel-attack-iran-again-what-we-know-so-far",
+              "https://www.npr.org/2027/01/01/nx-s1-6099077/us-israel-strike-iran",
+              "https://www.npr.org/2027/01/01/nx-s1-6099077/us-israel-strike-iran",
+              "https://www.npr.org/2027/01/01/nx-s1-6099077/us-israel-strike-iran",
+              "https://www.npr.org/2027/01/01/nx-s1-6099077/us-israel-strike-iran",
+              "https://www.timesofisrael.com/us-and-israel-launch-major-airstrikes-at-iranian-leaders-weapons-sites-iran-fires-ballistic-missile-salvos-at-israel/",
+              "https://www.timesofisrael.com/us-and-israel-launch-major-airstrikes-at-iranian-leaders-weapons-sites-iran-fires-ballistic-missile-salvos-at-israel/"
+            ],
+            "observed_at": "2027-01-02T08:44:00Z"
+          }
+        ]
+      },
+      {
+        "id": "yemen-red-sea",
+        "name": "Yemen and the Red Sea",
+        "lat": 15.35,
+        "lon": 42.9,
+        "opened": "2026-09-06",
+        "note": "Houthi shipping interdiction and the Bab el-Mandeb approach.",
+        "status": "watch",
+        "evidence_count": 0,
+        "evidence": [],
+        "watch_reason": "met the open bar on 2027-01-01 and drew no qualifying story today",
+        "last_open_edition": "2027-01-01",
+        "prior_evidence": [
+          {
+            "edition": "2027-01-01",
+            "story_id": "s-39307215",
+            "story_title": "Lead 2: Iran FM Araqchi says forces “locked and loaded” / “ready for war” as Trump reportedly weighs new…",
+            "source": "grok/grok-rolling-1550.md",
+            "slot": "1550",
+            "matched": [
+              "Houthi"
+            ],
+            "source_url": "https://www.bbc.com/news/articles/c6zjjnpp0nmko",
+            "source_urls": [
+              "https://www.bbc.com/news/articles/c6zjjnpp0nmko",
+              "https://www.bbc.com/news/articles/c6zjjnpp0nmko",
+              "https://www.bbc.com/news/articles/c6zjjnpp0nmko",
+              "https://www.bbc.com/news/articles/c6zjjnpp0nmko",
+              "https://www.bbc.com/news/articles/c6zjjnpp0nmko",
+              "https://www.bbc.com/news/articles/c6zjjnpp0nmko",
+              "https://www.bbc.com/news/articles/c6zjjnpp0nmko",
+              "https://www.bbc.com/news/articles/c6zjjnpp0nmko",
+              "https://www.bbc.com/news/articles/c6zjjnpp0nmko",
+              "https://www.thehindu.com/news/international/iran-loaded-locked-as-trump-reportedly-mulls-new-strikes/article71876710.ece",
+              "https://www.thehindu.com/news/international/iran-loaded-locked-as-trump-reportedly-mulls-new-strikes/article71876710.ece",
+              "https://www.thehindu.com/news/international/iran-loaded-locked-as-trump-reportedly-mulls-new-strikes/article71876710.ece",
+              "https://www.thehindu.com/news/international/iran-loaded-locked-as-trump-reportedly-mulls-new-strikes/article71876710.ece"
+            ],
+            "observed_at": "2026-12-31T14:50:00Z"
+          },
+          {
+            "edition": "2027-01-01",
+            "story_id": "s-3b73b05d",
+            "story_title": "Brent gains 6% as Iran warns Washington against renewed strikes",
+            "source": "chatgpt/chatgpt-rolling-1519.md",
+            "slot": "1519",
+            "matched": [
+              "Houthi"
+            ],
+            "source_url": "https://www.aljazeera.com/economy/2026/12/31/oil-prices-spike-after-reports-trump-considering-new-strikes-on-iran",
+            "source_urls": [
+              "https://www.aljazeera.com/economy/2026/12/31/oil-prices-spike-after-reports-trump-considering-new-strikes-on-iran",
+              "https://www.aa.com.tr/en/economy/oil-prices-extend-gains-to-over-5-as-iran-reports-7-tanker-fires-in-strait-of-hormuz/4176887",
+              "https://www.aa.com.tr/en/economy/oil-prices-extend-gains-to-over-5-as-iran-reports-7-tanker-fires-in-strait-of-hormuz/4176887",
+              "https://live.euronext.com/en/financial-news/oil-prices-6-after-report-us-weighing-new-iran-strikes",
+              "https://live.euronext.com/en/financial-news/oil-prices-6-after-report-us-weighing-new-iran-strikes",
+              "https://live.euronext.com/en/financial-news/oil-prices-6-after-report-us-weighing-new-iran-strikes",
+              "https://www.theguardian.com/business/live/2026/dec/31/stock-markets-2926-ftse-100-wall-street-europe-gold-oil-bitcoin-latest-news-updates",
+              "https://gulfnews.com/world/mena/iran-warns-us-it-is-loaded-and-locked-for-fresh-attacks-1.500801633",
+              "https://gulfnews.com/world/mena/iran-warns-us-it-is-loaded-and-locked-for-fresh-attacks-1.500801633",
+              "https://indianexpress.com/article/world/iran-us-war-donald-trump-strikes-hormuz-explained-11028566/",
+              "https://www.axios.com/2026/12/30/trump-iran-meeting-national-security-team"
+            ],
+            "observed_at": "2026-12-31T14:19:00Z"
+          }
+        ]
+      },
+      {
+        "id": "venezuela-caribbean",
+        "name": "Venezuela and the Caribbean",
+        "lat": 10.5,
+        "lon": -66.9,
+        "opened": "2026-09-06",
+        "note": "US maritime interdiction campaign in the southern Caribbean.",
+        "status": "dormant",
+        "evidence_count": 0,
+        "evidence": []
+      },
+      {
+        "id": "taiwan-strait",
+        "name": "Taiwan Strait",
+        "lat": 24,
+        "lon": 119.5,
+        "opened": "2026-09-06",
+        "note": "Cross-strait military and blockade risk.",
+        "status": "dormant",
+        "evidence_count": 0,
+        "evidence": []
+      },
+      {
+        "id": "south-china-sea",
+        "name": "South China Sea",
+        "lat": 15,
+        "lon": 115,
+        "opened": "2026-09-06",
+        "note": "Reef and shoal confrontations on the Philippine claim lines.",
+        "status": "dormant",
+        "evidence_count": 0,
+        "evidence": []
+      },
+      {
+        "id": "korea-peninsula",
+        "name": "Korean peninsula",
+        "lat": 38,
+        "lon": 127,
+        "opened": "2026-09-06",
+        "note": "DPRK launches and the inter-Korean line.",
+        "status": "dormant",
+        "evidence_count": 0,
+        "evidence": []
+      },
+      {
+        "id": "sahel",
+        "name": "The Sahel",
+        "lat": 14,
+        "lon": 0,
+        "opened": "2026-09-06",
+        "note": "Junta belt insurgency across Mali, Burkina Faso and Niger.",
+        "status": "dormant",
+        "evidence_count": 0,
+        "evidence": []
+      },
+      {
+        "id": "sudan",
+        "name": "Sudan",
+        "lat": 15.5,
+        "lon": 32.5,
+        "opened": "2026-09-06",
+        "note": "SAF-RSF civil war and the Darfur famine belt.",
+        "status": "dormant",
+        "evidence_count": 0,
+        "evidence": []
+      },
+      {
+        "id": "kashmir",
+        "name": "Kashmir line of control",
+        "lat": 34,
+        "lon": 74.8,
+        "opened": "2026-09-06",
+        "note": "India-Pakistan exchanges across the line of control.",
+        "status": "open",
+        "evidence_count": 3,
+        "evidence": [
+          {
+            "edition": "2027-01-02",
+            "story_id": "s-0e546c41",
+            "story_title": "Lead 1: Gurez avalanche death toll rises to 72 bodies recovered, 10 missing (material update)",
+            "source": "grok/grok-rolling-1843.md",
+            "slot": "1843",
+            "matched": [
+              "Kashmir",
+              "Line of Control"
+            ],
+            "source_url": "https://english.zeenews.com/india/article-gurez-avalanche-toll-rises-to-72-10-still-missing-northern-army-commander-reviews-rescue-operations-3166443",
+            "source_urls": [
+              "https://english.zeenews.com/india/article-gurez-avalanche-toll-rises-to-72-10-still-missing-northern-army-commander-reviews-rescue-operations-3166443",
+              "https://www.kashmirpatriot.com/gurez-update-total-72-bodies-have-been-recovered-10-persons-remain-missing-across-gurez-tulail-while-120-civilians-evacuated-today/",
+              "https://www.kashmirpatriot.com/gurez-update-total-72-bodies-have-been-recovered-10-persons-remain-missing-across-gurez-tulail-while-120-civilians-evacuated-today/",
+              "https://www.kashmirpatriot.com/gurez-update-total-72-bodies-have-been-recovered-10-persons-remain-missing-across-gurez-tulail-while-120-civilians-evacuated-today/",
+              "https://www.kashmirpatriot.com/gurez-update-total-72-bodies-have-been-recovered-10-persons-remain-missing-across-gurez-tulail-while-120-civilians-evacuated-today/",
+              "https://risingkashmir.com/jammu-and-kashmir-news/kashmir/gurez-avalanche-death-toll-rises-to-72-10-missing-cm-reviews-rescue-ops-12977019",
+              "https://risingkashmir.com/jammu-and-kashmir-news/kashmir/gurez-avalanche-death-toll-rises-to-72-10-missing-cm-reviews-rescue-ops-12977019",
+              "https://risingkashmir.com/jammu-and-kashmir-news/kashmir/gurez-avalanche-death-toll-rises-to-72-10-missing-cm-reviews-rescue-ops-12977019",
+              "https://kashmirlife.net/gurez-avalanche-death-toll-rises-to-72-ten-still-missing-120-civilians-evacuated-468302/",
+              "https://kashmirlife.net/gurez-avalanche-death-toll-rises-to-72-ten-still-missing-120-civilians-evacuated-468302/",
+              "https://kashmirlife.net/gurez-avalanche-death-toll-rises-to-72-ten-still-missing-120-civilians-evacuated-468302/",
+              "https://kashmirlife.net/gurez-avalanche-death-toll-rises-to-72-ten-still-missing-120-civilians-evacuated-468302/"
+            ],
+            "observed_at": "2027-01-01T17:43:00Z"
+          },
+          {
+            "edition": "2027-01-02",
+            "story_id": "s-2afa17fb",
+            "story_title": "Lead 2: Gurez/Bandipora avalanche death toll rises; Army teams reach village after 10-hour trek; IAF…",
+            "source": "grok/grok-rolling-1549.md",
+            "slot": "1549",
+            "matched": [
+              "Kashmir"
+            ],
+            "source_url": "https://www.greaterkashmir.com/kashmir/31-dead-25-missing-as-avalanche-buries-gurez-village-12974054",
+            "source_urls": [
+              "https://www.greaterkashmir.com/kashmir/31-dead-25-missing-as-avalanche-buries-gurez-village-12974054",
+              "https://www.thehindu.com/news/national/jammu-and-kashmir/avalanche-in-gurez-rescue-operations-gund-gul-sheikh-village-january-1-2027/article71879022.ece",
+              "https://www.thehindu.com/news/national/jammu-and-kashmir/avalanche-in-gurez-rescue-operations-gund-gul-sheikh-village-january-1-2027/article71879022.ece",
+              "https://www.thehindu.com/news/national/jammu-and-kashmir/avalanche-in-gurez-rescue-operations-gund-gul-sheikh-village-january-1-2027/article71879022.ece",
+              "https://www.thehindu.com/news/national/jammu-and-kashmir/avalanche-in-gurez-rescue-operations-gund-gul-sheikh-village-january-1-2027/article71879022.ece",
+              "https://www.greaterkashmir.com/jammu-kashmir/gurez-avalanche-death-toll-rises-to-42-cm-omar-to-survey-affected-area-12975500",
+              "https://www.greaterkashmir.com/jammu-kashmir/gurez-avalanche-death-toll-rises-to-42-cm-omar-to-survey-affected-area-12975500",
+              "https://www.greaterkashmir.com/jammu-kashmir/gurez-avalanche-death-toll-rises-to-42-cm-omar-to-survey-affected-area-12975500",
+              "https://www.greaterkashmir.com/jammu-kashmir/gurez-avalanche-death-toll-rises-to-42-cm-omar-to-survey-affected-area-12975500",
+              "https://www.greaterkashmir.com/jammu-kashmir/gurez-avalanche-death-toll-rises-to-42-cm-omar-to-survey-affected-area-12975500"
+            ],
+            "observed_at": "2027-01-01T14:49:00Z"
+          },
+          {
+            "edition": "2027-01-02",
+            "story_id": "s-b52b7fc8",
+            "story_title": "Kashmir discovers another avalanche-hit village as government opens inquiry into delayed barriers",
+            "source": "chatgpt/chatgpt-rolling-1522.md",
+            "slot": "1522",
+            "matched": [
+              "Kashmir"
+            ],
+            "source_url": "https://kashmirlife.net/gurez-avalanche-forest-minister-orders-seven-day-probe-into-delay-in-pit-plate-installation-468237/",
+            "source_urls": [
+              "https://kashmirlife.net/gurez-avalanche-forest-minister-orders-seven-day-probe-into-delay-in-pit-plate-installation-468237/",
+              "https://kashmirlife.net/gurez-avalanche-forest-minister-orders-seven-day-probe-into-delay-in-pit-plate-installation-468237/",
+              "https://kashmirlife.net/gurez-avalanche-forest-minister-orders-seven-day-probe-into-delay-in-pit-plate-installation-468237/",
+              "https://www.greaterkashmir.com/kashmir/gurez-avalanche-toll-rises-to-51-teenager-pulled-out-alive-after-five-days-under-snow-12975969",
+              "https://www.greaterkashmir.com/kashmir/gurez-avalanche-toll-rises-to-51-teenager-pulled-out-alive-after-five-days-under-snow-12975969",
+              "https://www.greaterkashmir.com/kashmir/gurez-avalanche-toll-rises-to-51-teenager-pulled-out-alive-after-five-days-under-snow-12975969",
+              "https://www.greaterkashmir.com/kashmir/gurez-avalanche-toll-rises-to-51-teenager-pulled-out-alive-after-five-days-under-snow-12975969",
+              "https://www.greaterkashmir.com/kashmir/gurez-avalanche-toll-rises-to-51-teenager-pulled-out-alive-after-five-days-under-snow-12975969",
+              "https://indianexpress.com/article/india/jammu-kashmir-gurez-avalanche-live-updates-deaths-omar-abdullah-mehbooba-mufti-11028170/lite/?utm_source=chatgpt.com",
+              "https://indianexpress.com/article/india/avalanches-jammu-and-kashmir-abdulahan-died-separate-gurez-officials-say-11029699/",
+              "https://indianexpress.com/article/india/avalanches-jammu-and-kashmir-abdulahan-died-separate-gurez-officials-say-11029699/",
+              "https://indianexpress.com/article/india/avalanches-jammu-and-kashmir-abdulahan-died-separate-gurez-officials-say-11029699/",
+              "https://indianexpress.com/article/india/avalanches-jammu-and-kashmir-abdulahan-died-separate-gurez-officials-say-11029699/",
+              "https://indianexpress.com/article/india/avalanches-jammu-and-kashmir-abdulahan-died-separate-gurez-officials-say-11029699/",
+              "https://www.siasat.com/gurez-avalanche-death-toll-rises-to-47-in-gund-gul-sheikh-village-3611828/",
+              "https://www.siasat.com/gurez-avalanche-death-toll-rises-to-47-in-gund-gul-sheikh-village-3611828/",
+              "https://www.siasat.com/gurez-avalanche-death-toll-rises-to-47-in-gund-gul-sheikh-village-3611828/",
+              "https://www.siasat.com/gurez-avalanche-death-toll-rises-to-47-in-gund-gul-sheikh-village-3611828/",
+              "https://www.freepressjournal.in/india/jk-another-avalanche-hits-gurez-13-bodies-retrieved-from-abdulahan-village",
+              "https://www.freepressjournal.in/india/jk-another-avalanche-hits-gurez-13-bodies-retrieved-from-abdulahan-village",
+              "https://www.freepressjournal.in/india/jk-another-avalanche-hits-gurez-13-bodies-retrieved-from-abdulahan-village",
+              "https://www.freepressjournal.in/india/jk-another-avalanche-hits-gurez-13-bodies-retrieved-from-abdulahan-village",
+              "https://www.freepressjournal.in/india/jk-another-avalanche-hits-gurez-13-bodies-retrieved-from-abdulahan-village"
+            ],
+            "observed_at": "2027-01-01T14:22:00Z"
+          }
+        ]
+      },
+      {
+        "id": "myanmar",
+        "name": "Myanmar",
+        "lat": 21.9,
+        "lon": 96.1,
+        "opened": "2026-09-06",
+        "note": "Post-coup civil war and the Rakhine corridor.",
+        "status": "dormant",
+        "evidence_count": 0,
+        "evidence": []
+      }
+    ]
+  },
+  "delta": {
+    "word": "steady",
+    "current": 0.2308,
+    "previous": 0.2308,
+    "previous_edition": "2027-01-01",
+    "change": 0
+  },
+  "review": {
+    "not_measured": [
+      "This index measures conflict-linked market and energy stress, not conflict. Every proxy is a price, a spread or a volatility index; a war that moves no market moves this number not at all.",
+      "Flashpoint matching is deterministic keyword matching over story prose, not entity resolution. Each counted entry lists the terms that fired and the story they fired on so a wrong match is arguable."
+    ],
+    "dropped_sources": [
+      "stooq: the q/l/ CSV endpoint returned HTTP 404 on 2026-09-06 and is not a live keyless option, so no stooq term is in the registry."
+    ],
+    "superseded_specs": [
+      "SYSTEMS.md 2.7 (v1) needs a per-claim house probability and content/forecasts/<id>.json; DESIGN-v3-binary deletes the house probability and the forecasts have never existed.",
+      "DESIGN-v2-hardened 8 needs content/log/<date>/<agent>.jsonl and score-forecasts.mjs, and FINDINGS.md:106 records it as mathematically undefined at genesis."
+    ]
+  }
+}
